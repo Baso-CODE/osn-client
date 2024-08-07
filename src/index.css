@@ -1,0 +1,24 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Honk&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .footer_title {
+    @apply text-xl text-white mb-6;
+  }
+
+  .footer_link {
+    @apply text-white text-[15px] opacity-90 mb-4 w-fit cursor-pointer hover:text-[#FAAE17];
+  }
+}
+
+/* src/index.css */
+@font-face {
+  font-family: "Super Pencil";
+  src: url("./assets/font/Super-Pencil.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
