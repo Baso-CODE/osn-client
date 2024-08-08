@@ -2,11 +2,15 @@ import { Helmet } from "react-helmet";
 import Hero from "./components/Hero";
 import JumlahSiswa from "./components/JumlahSiswa";
 import MengapaHarusEdumatrix from "./components/MengapaHarusEdumatrix";
+import Pengajar from "./components/Pengajar";
 import Pilihan from "./components/Pilihan";
-import OurTeachers from "./components/ProfesionalMaster";
 import Program from "./components/Program";
 import SuccessStory from "./components/SuccesStory";
 import TingkatPendidikan from "./components/TingkatPendidikan";
+import AsalSekolahSiswaEdumatrix from "./components/AsalSekolahSiswaEdumatrix";
+import Promo from "./components/Promo";
+import ContactCs from "./components/ContactCs";
+import MediaMassa from "./components/MediaMassa";
 
 const Home = () => {
   return (
@@ -48,10 +52,22 @@ const Home = () => {
       <Pilihan />
       {/* mengapa harus edumatrix */}
       <MengapaHarusEdumatrix />
-      {/* profesional master */}
-      <OurTeachers />
+      {/* Pengajar */}
+      <Pengajar />
+
       {/* succes story  */}
       <SuccessStory />
+
+      {/* asal sekolah siswa */}
+      <AsalSekolahSiswaEdumatrix />
+
+      {/* promo */}
+      <Promo />
+
+      {/* Contact */}
+      <ContactCs />
+      {/* Media massa */}
+      <MediaMassa />
     </>
   );
 };
