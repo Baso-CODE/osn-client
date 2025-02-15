@@ -1,10 +1,25 @@
 import { Helmet } from "react-helmet";
+import HeroOurProgram from "./components/HeroOurProgram";
+
+import Promo from "../home/components/Promo";
+import MediaMassa from "../../components/MediaMassa";
+import Accordion from "../../components/AccordionFAQ";
+import ContactCs from "../home/components/ContactCs";
 
 const OurProgram = () => {
   return (
-    <div>
+    <div className="overflow-hidden">
       <Helmet>
         <title>Our Program | OSN Edumatrix</title>
+        <meta
+          property="og:url"
+          content={"https://olimpiade.edumatrix-indonesia.com/program"}
+        />
+        <meta property="og:type" content="website" />
+        <link
+          rel="canonical"
+          href={"https://olimpiade.edumatrix-indonesia.com/program"}
+        />
         <meta
           name="description"
           content="Jelajahi berbagai program yang ditawarkan oleh Edumatrix Indonesia. Temukan cara kami membantu siswa mencapai potensi penuh mereka melalui program-program inovatif kami."
@@ -18,21 +33,35 @@ const OurProgram = () => {
           property="og:description"
           content="Jelajahi berbagai program yang ditawarkan oleh Edumatrix Indonesia. Temukan cara kami membantu siswa mencapai potensi penuh mereka melalui program-program inovatif kami."
         />
-        <meta property="og:image" content="URL_IMAGE_THUMBNAIL" />
-        <meta property="og:url" content="URL_Halaman_OurProgram" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          property="og:image"
+          content="https://olimpiade.edumatrix-indonesia.com/images/learning-methode/promise.webp"
+        />
+        <meta
+          property="og:url"
+          content="https://olimpiade.edumatrix-indonesia.com/program"
+        />
+        <meta
+          name="twitter:card"
+          content="https://olimpiade.edumatrix-indonesia.com/images/learning-methode/promise.webp"
+        />
         <meta name="twitter:title" content="Our Program | OSN Edumatrix" />
         <meta
           name="twitter:description"
           content="Jelajahi berbagai program yang ditawarkan oleh Edumatrix Indonesia. Temukan cara kami membantu siswa mencapai potensi penuh mereka melalui program-program inovatif kami."
         />
-        <meta name="twitter:image" content="URL_IMAGE_THUMBNAIL" />
+        <meta
+          name="twitter:image"
+          content="https://olimpiade.edumatrix-indonesia.com/images/learning-methode/promise.webp"
+        />
       </Helmet>
-      <section className="min-h-screen bg-[#04397D] flex items-center justify-center">
-        <h1 className=" font-bold text-[60px] text-white font-title">
-          Our Program Edumatrix Indonesia
-        </h1>
-      </section>
+      {/* hero about */}
+      <HeroOurProgram />
+
+      <Accordion />
+      <Promo />
+      <ContactCs />
+      <MediaMassa />
     </div>
   );
 };

@@ -1,10 +1,16 @@
 import { Helmet } from "react-helmet";
+import AllContactCS from "./component/AllContactCS";
+import HeroContactCS from "./component/HeroContactCS";
 
 const ContactUs = () => {
   return (
-    <div>
+    <div className="overflow-hidden">
       <Helmet>
         <title>Contact Us | OSN Edumatrix</title>
+        <meta property="og:url" content={window.location.href} />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href={window.location.href} />
+
         <meta
           name="description"
           content="Hubungi kami untuk mendapatkan informasi lebih lanjut tentang Edumatrix Indonesia. Kami siap membantu Anda dengan pertanyaan atau kebutuhan terkait program kami."
@@ -28,10 +34,10 @@ const ContactUs = () => {
         />
         <meta name="twitter:image" content="URL_IMAGE_THUMBNAIL" />
       </Helmet>
-      <section className="min-h-screen bg-[#04397D] flex items-center justify-center">
-        <h1 className=" font-bold text-[60px] text-white font-title">
-          Our Contact Edumatrix Indonesia
-        </h1>
+
+      <section className="min-h-screen bg-[#04397D] ">
+        <HeroContactCS />
+        <AllContactCS />
       </section>
     </div>
   );

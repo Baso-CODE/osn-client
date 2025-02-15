@@ -1,10 +1,25 @@
 import { Helmet } from "react-helmet";
+import HeroAbout from "./components/HeroAbout";
+import LearnhingMethode from "./components/LearnhingMethode";
+import ProfesionalTeam from "./components/ProfesionalTeam";
+import Promo from "../home/components/Promo";
+import MediaMassa from "../../components/MediaMassa";
 
 const About = () => {
   return (
-    <div>
+    <div className="overflow-hidden">
       <Helmet>
         <title>About Us | OSN Edumatrix</title>
+        <meta
+          property="og:url"
+          content={"https://olimpiade.edumatrix-indonesia.com/about"}
+        />
+        <meta property="og:type" content="website" />
+        <link
+          rel="canonical"
+          href={"https://olimpiade.edumatrix-indonesia.com/about"}
+        />
+
         <meta
           name="description"
           content="Pelajari lebih lanjut tentang Edumatrix Indonesia, visi, misi, dan tim kami. Temukan bagaimana kami mendukung pendidikan dan perkembangan siswa."
@@ -18,21 +33,41 @@ const About = () => {
           property="og:description"
           content="Pelajari lebih lanjut tentang Edumatrix Indonesia, visi, misi, dan tim kami. Temukan bagaimana kami mendukung pendidikan dan perkembangan siswa."
         />
-        <meta property="og:image" content="URL_IMAGE_THUMBNAIL" />
-        <meta property="og:url" content="URL_Halaman_About" />
-        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          property="og:image"
+          content="https://olimpiade.edumatrix-indonesia.com/images/hero-aboutus.webp"
+        />
+        <meta
+          property="og:url"
+          content="https://olimpiade.edumatrix-indonesia.com/about"
+        />
+        <meta
+          name="twitter:card"
+          content="https://olimpiade.edumatrix-indonesia.com/images/hero-aboutus.webp"
+        />
         <meta name="twitter:title" content="About Us | OSN Edumatrix" />
         <meta
           name="twitter:description"
           content="Pelajari lebih lanjut tentang Edumatrix Indonesia, visi, misi, dan tim kami. Temukan bagaimana kami mendukung pendidikan dan perkembangan siswa."
         />
-        <meta name="twitter:image" content="URL_IMAGE_THUMBNAIL" />
+        <meta
+          name="twitter:image"
+          content="https://olimpiade.edumatrix-indonesia.com/images/hero-aboutus.webp"
+        />
       </Helmet>
-      <div className="min-h-screen bg-[#04397D] flex items-center justify-center">
-        <h1 className=" font-bold text-[60px] text-white font-title">
-          About Edumatrix Indonesia
-        </h1>
-      </div>
+      {/* hero about */}
+      <HeroAbout />
+
+      {/* learnhin methode */}
+      <LearnhingMethode />
+
+      <ProfesionalTeam />
+
+      {/* promo */}
+      <Promo />
+
+      {/* Media massa */}
+      <MediaMassa />
     </div>
   );
 };

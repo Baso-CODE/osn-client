@@ -1,27 +1,63 @@
+import Tilt from "react-parallax-tilt";
+
 const Hero = () => {
   return (
     <section className="relative bg-[#04397D] flex items-center justify-center">
-      <div className="py-24 px-4 mt-16 text-white max-w-[1240px] min-h-screen  lg:min-h-[60vh]">
+      <div className="py-24 px-2 mt-16 text-white max-w-[1240px] xl:h-screen lg:h-[55vh] ">
         <div className="flex flex-col lg:flex-row gap-14">
-          <div className="lg:w-1/2 mt-[50px]">
-            <h1 className="text-[40px] uppercase font-bold leading-10 font-title">
+          <div className="lg:w-1/2 mt-[15px]">
+            <h1
+              className="text-[40px] uppercase font-bold leading-10 font-title"
+              data-aos="fade-down">
               Butuh persiapan lebih
             </h1>
-            <h1 className="uppercase text-[40px] font-bold font-title text-[#faae17] mb-8">
+
+            {/* Ubah dari h1 ke h2, namun tampilan tetap sama */}
+            <h2
+              data-aos="fade-down"
+              aria-hidden="true"
+              className="uppercase text-[40px] font-bold font-title text-[#faae17] mb-4">
               untuk OSN
-            </h1>
-            <p className=" mb-8 font-desc text-[16px] leading-[19px] font-bold">
-              Lorem ipsum dolor sit amet consectetur. Malesuada facilisis
-              volutpat nulla ultrices velit. Lacus senectus magna est egestas.
-              Nullam massa viverra tempus orci accumsan mauris sed ut nisi.
-              Gravida id molestie condimentum habitant.
+            </h2>
+            <p
+              className=" mb-8 font-desc text-[14px] md:text-[16px] leading-[19px] font-bold"
+              data-aos="fade-right">
+              Edumatrix Indonesia bangga mendukung generasi muda Indonesia dalam
+              meraih prestasi di Olimpiade Sains Nasional. Program kami
+              dirancang untuk mempersiapkan siswa dengan pengetahuan mendalam
+              dan keterampilan analitis yang tajam, memastikan mereka siap
+              menghadapi tantangan kompetisi sains terbesar di tanah air.
+              <br />
+              Melalui bimbingan intensif dan metode belajar yang inovatif, kami
+              membantu setiap peserta mencapai potensi maksimalnya, mengukir
+              prestasi gemilang, dan membawa nama harum bagi sekolah dan bangsa.
+              Bersama Edumatrix Indonesia, jadilah bagian dari perjalanan menuju
+              puncak prestasi di OSN!
             </p>
-            <button className="font-desc bg-[#F68507] hover:bg-[#04397D] px-3 py-1 hover:text-yellow-500 text-[#FFFFFF] font-bold text-[16px] rounded-md shadow-2xl ">
-              Konsultasi sekarang
+
+            <button
+              data-aos="fade-up"
+              className="z-50 font-desc bg-[#F68507] hover:bg-[#04397D] px-3 py-1 hover:text-yellow-500 text-[#FFFFFF] font-bold text-[16px] rounded-md shadow-2xl">
+              <a
+                className="flex items-center cursor-pointer z-10 "
+                href="https://api.whatsapp.com/send?phone=6282174144728&text=Halo%20Kak%20Iva%20https://osn.edumatrix-indonesia.com,%20Saya%20ingin%20tanya%20program%20belajar%20OSN%20yang%20ada%20di%20Edumatrix.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket"
+                target="_blank"
+                rel="noopener noreferrer">
+                Daftar Sekarang
+              </a>
             </button>
           </div>
-          <div className="lg:w-1/2 flex justify-center items-center">
-            <img src="/images/hero.png" alt="OSN" className="w-full h-full" />
+
+          <div
+            className="lg:w-1/2 flex justify-center items-center"
+            data-aos="fade-left">
+            <Tilt>
+              <img
+                src="/images/image-preview-landing-page.webp"
+                alt="OSN"
+                className="w-full h-full"
+              />
+            </Tilt>
           </div>
         </div>
       </div>

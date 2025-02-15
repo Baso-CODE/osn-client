@@ -1,66 +1,81 @@
-import { useState } from "react";
+import { motion } from "framer-motion";
 import detailContent from "./DetailContentPendidikan";
 
 const TingkatPendidikan = () => {
-  const [selectedLevel, setSelectedLevel] = useState(null);
-
-  const handleButtonClick = (level) => {
-    setSelectedLevel(level === selectedLevel ? null : level);
+  const getButtonClass = () => {
+    return "bg-[#133B79] text-white font-bold font-title w-[328px] sm:w-[380px] text-[40px] py-2 rounded-[28px]";
   };
 
-  const getButtonClass = (level) => {
-    return selectedLevel === level
-      ? "bg-[#FEB137] text-white font-bold font-title w-[380px] text-[40px] py-2 rounded-[28px] mt-[-10px]"
-      : "bg-[#133B79] text-white font-bold font-title w-[380px] text-[40px] py-2 rounded-[28px] mt-[-10px]";
+  const getImageClass = () => {
+    return "w-[266px] h-[352px] object-contain";
   };
 
   return (
-    <section className="flex flex-col py-8 items-center min-h-[130vh] xl:min-h-[120vh] lg:min-h-screen bg-white container mx-auto">
-      <div className="max-w-[1240px] w-full px-4">
-        <div className="flex justify-center items-center mb-[135px]">
-          <h1 className="text-[40px] font-bold font-title  text-center  leading-10  text-blue-900">
+    <section className="flex flex-col py-8 items-center  xl:min-h-[125vh] bg-white container mx-auto">
+      <div className="max-w-[1240px] w-full px-2">
+        {/* <div className="flex justify-center items-center mb-4">
+          <h2 className="text-[40px] font-bold font-title text-center leading-10 text-blue-900">
             Pilih Tingkat Pendidikanmu
-          </h1>
-        </div>
+          </h2>
+        </div> */}
+
         <div className="flex gap-6 mt-8 w-full flex-wrap xl:flex-nowrap justify-center">
-          <div className="flex flex-col items-center flex-1">
+          <div
+            className="flex flex-col items-center flex-1"
+            data-aos="fade-right">
             <img
-              src="/images/tingkat-pendidikan/sd.png"
+              src="/images/tingkat-pendidikan/sd.webp"
               alt="SD"
-              className="w-[247px] h-[352px]"
+              className={getImageClass()}
+              width="497"
+              height="704"
             />
-            <button
-              onClick={() => handleButtonClick("SD")}
-              className={getButtonClass("SD")}>
-              SD
-            </button>
-            {selectedLevel === "SD" && detailContent.SD}
+            <button className={getButtonClass()}>SD</button>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="mt-4">
+              {detailContent.SD}
+            </motion.div>
           </div>
-          <div className="flex flex-col items-center flex-1">
+
+          <div className="flex flex-col items-center flex-1" data-aos="fade-up">
             <img
-              src="/images/tingkat-pendidikan/smp.png"
+              src="/images/tingkat-pendidikan/smp.webp"
               alt="SMP"
-              className="w-[190px] h-[352px] object-contain"
+              className={getImageClass()}
+              width="380"
+              height="704"
             />
-            <button
-              onClick={() => handleButtonClick("SMP")}
-              className={getButtonClass("SMP")}>
-              SMP
-            </button>
-            {selectedLevel === "SMP" && detailContent.SMP}
+            <button className={getButtonClass()}>SMP</button>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="mt-4">
+              {detailContent.SMP}
+            </motion.div>
           </div>
-          <div className="flex flex-col items-center flex-1 lg:w-full">
+
+          <div
+            className="flex flex-col items-center flex-1"
+            data-aos="fade-left">
             <img
-              src="/images/tingkat-pendidikan/sma.png"
+              src="/images/tingkat-pendidikan/sma.webp"
               alt="SMA"
-              className="w-[266px] h-[352px]"
+              className={getImageClass()}
+              width="532"
+              height="704"
             />
-            <button
-              onClick={() => handleButtonClick("SMA")}
-              className={getButtonClass("SMA")}>
-              SMA
-            </button>
-            {selectedLevel === "SMA" && detailContent.SMA}
+            <button className={getButtonClass()}>SMA</button>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="mt-4">
+              {detailContent.SMA}
+            </motion.div>
           </div>
         </div>
       </div>
