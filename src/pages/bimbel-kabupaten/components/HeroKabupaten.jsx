@@ -48,6 +48,7 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
             className="lg:w-1/2 flex justify-center items-center"
             data-aos="fade-left">
             <img
+              loading="lazy"
               src="/images/hero-image-kabupaten-page.webp"
               alt={` Bimbingan belajar OSN terbaik di ${namaKabupaten} yang diselenggarakan oleh Edumatrix Indonesia, menampilkan suasana kelas yang interaktif dan mendalam. Program ini menawarkan pelatihan Olimpiade Sains Nasional dengan dukungan pengajar berpengalaman untuk membantu siswa meraih prestasi di kompetisi tingkat nasional.`}
               className="w-full h-full"

@@ -9,6 +9,7 @@ const ProfesionalTeam = () => {
             </h1>
             <div className="mt-8">
               <img
+                loading="lazy"
                 src="/images/staff/karyawan-edumatrix-indonesia.webp"
                 alt="Tim profesional di EDUMATRIX Indonesia yang terdiri dari mentor berpengalaman di bidangnya, siap mendukung perjalanan pendidikan dan kesuksesan setiap siswa dengan pendekatan terbaik."
                 className="max-w-full h-auto"

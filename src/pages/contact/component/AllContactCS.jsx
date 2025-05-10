@@ -47,6 +47,7 @@ const AllContactCS = () => {
           </div>
           <div className="lg:w-1/2 md:mt-0 mt-5 flex justify-center relative">
             <img
+              loading="eager"
               src="/images/heroContact.webp"
               alt="Edumatrix Indonesia - Solusi Terbaik untuk Bimbingan Belajar dan Konsultasi Pendidikan. Hubungi Kami Sekarang untuk Informasi Lebih Lanjut!"
               className="w-auto h-[70%] object-cover"

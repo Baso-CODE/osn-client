@@ -23,6 +23,7 @@ const MobileNav = ({ closeNav, showNav }) => {
               className="w-[90px] h-[30px] sm:w-[107px] sm:h-[40px]"
               width="214"
               height="80"
+              loading="lazy"
             />
           </Link>
           {/* Close button */}

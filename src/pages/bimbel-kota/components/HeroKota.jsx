@@ -49,6 +49,7 @@ const HeroKota = ({ kotaData }) => {
             className="lg:w-1/2 flex justify-center items-center"
             data-aos="fade-left">
             <img
+              loading="eager"
               src={`${imageUrlClient}/kota-images/${
                 kotaData?.foto_kota || "/images/nusantara.webp"
               }`}

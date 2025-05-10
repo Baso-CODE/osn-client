@@ -38,6 +38,7 @@ const SekolahSiswa = () => {
                 className="inline-block mx-1 rounded-md"
                 width={image.width}
                 height={image.height}
+                loading="lazy"
               />
             ))}
           </Marquee>

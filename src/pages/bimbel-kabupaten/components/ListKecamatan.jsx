@@ -32,6 +32,7 @@ const KecamatanList = () => {
       <div className="container mx-auto flex flex-col items-center p-4 max-w-[1240px] my-6">
         <div className=" relative flex justify-center">
           <img
+            loading="lazy"
             src="/images/cabang-edumatrix-indonesia.webp"
             alt="Kawasan kabupaten di Indonesia yang mewakili berbagai daerah di mana Edumatrix Indonesia menyediakan layanan bimbingan belajar terbaik, termasuk program Olimpiade Sains Nasional (OSN), IMO, JISMO, ISO, dan KSN untuk mempersiapkan siswa mencapai prestasi maksimal."
             className="w-full h-full mb-8 rounded-md"

@@ -77,6 +77,7 @@ const BlogPage = () => {
         ) : (
           <div className="flex flex-col justify-center items-center h-[60vh] text-white space-y-4">
             <img
+              loading="eager"
               src="/images/no-article-icon-blog-page.webp"
               alt="Logo atau simbol yang mewakili Edumatrix Indonesia, yang mencerminkan komitmen perusahaan dalam memberikan pendidikan berkualitas dan informasi terkini untuk para siswa dan orang tua."
               className="w-40 h-auto object-contain"

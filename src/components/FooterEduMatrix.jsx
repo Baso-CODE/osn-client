@@ -101,6 +101,7 @@ const FooterEduMatrix = () => {
                 alt="Mitra terpercaya dalam les privat dan bimbingan belajar profesional untuk Olimpiade Sains Nasional (OSN) dan program pendidikan unggulan lainnya."
                 className=" w-[40%] h-[40%] rounded-md"
                 width="300"
+                loading="lazy"
                 height="177"
               />
             </h3>
@@ -111,6 +112,7 @@ const FooterEduMatrix = () => {
             </h3>
             <div className=" items-center">
               <img
+                loading="lazy"
                 src="/images/negara/negara.webp"
                 alt="Layanan les privat berkualitas untuk siswa dari berbagai negara, mencakup program nasional dan internasional yang berfokus pada kesuksesan akademik."
                 className="w-full h-full"

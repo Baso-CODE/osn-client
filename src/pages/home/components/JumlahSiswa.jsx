@@ -27,6 +27,7 @@ const JumlahSiswa = () => {
               className="lg:w-1/2 flex justify-center items-center mt-[-50px] lg:mt-[-90px] relative"
               data-aos="fade-up-right">
               <img
+                loading="eager"
                 src="/images/presentase-siswa-master-teacher-edumatrix.webp"
                 alt="hero awan"
                 className="w-[480px] h-[448px] z-10"

@@ -1,8 +1,9 @@
 /* eslint-disable react/prop-types */
 // src/components/Accordion.js
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 // import { AccordionData } from "../pages/home/data/AccrodionFAQData";
-import { useData } from "../context/ReactContext";
+import { useEffect } from "react";
+import { getAllFAQIsDeleted } from "../request/faq/getAllIsDeletedFAQ";
 
 const AccordionFAQ = ({ title, content }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -49,7 +50,20 @@ const AccordionFAQ = ({ title, content }) => {
 };
 
 const Accordion = () => {
-  const { faqs } = useData();
+  // const { faqs } = useData();
+
+  const [faqsData, setFaqsData] = useState([]);
+  useEffect(() => {
+    const fetchFaqsData = async () => {
+      try {
+        const result = await getAllFAQIsDeleted();
+        setFaqsData(result.data);
+      } catch (error) {
+        console.error("Error fetching FAQs data:", error);
+      }
+    };
+    fetchFaqsData();
+  });
 
   return (
     <>
@@ -61,7 +75,7 @@ const Accordion = () => {
             </h2>
 
             <div className="bg-gray-50 rounded-lg shadow-lg w-full">
-              {faqs.map((item, index) => (
+              {faqsData?.map((item, index) => (
                 <AccordionFAQ
                   key={index}
                   title={item.pertanyaan}

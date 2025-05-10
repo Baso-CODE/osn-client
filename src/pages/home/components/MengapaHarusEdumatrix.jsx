@@ -9,6 +9,7 @@ const MengapaHarusEdumatrix = () => {
           <ul className="list-none pl-8">
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -22,6 +23,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -34,6 +36,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -46,6 +49,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -58,6 +62,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -70,6 +75,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -82,6 +88,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -94,6 +101,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -106,6 +114,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"
@@ -118,6 +127,7 @@ const MengapaHarusEdumatrix = () => {
             </li>
             <li className="mb-1 flex items-center">
               <img
+                loading="lazy"
                 src="/images/icon_ceklis-mengapa-harus-edumatrix.png"
                 className="w-[23px] h-[23px] mr-2"
                 alt="Ceklis"

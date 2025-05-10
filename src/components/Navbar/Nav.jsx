@@ -64,6 +64,7 @@ const Nav = ({ openNav }) => {
               className="w-[107px] h-[40px]"
               width="214"
               height="80"
+              loading="eager"
             />
           </Link>
           {/* nav links */}

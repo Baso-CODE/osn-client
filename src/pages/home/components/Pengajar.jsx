@@ -1,8 +1,22 @@
-import { useData } from "../../../context/ReactContext";
+import { useEffect, useState } from "react";
+import { getAllPengajarIsDeleted } from "../../../request/pengajar/getAllIsDeletedPengajar";
 import { imageUrlClient } from "../../../utils/imageUrlClient";
 
 const Pengajar = () => {
-  const { teachers } = useData();
+  // const { teachers } = useData();
+  const [pengajarData, setPengajarData] = useState([]);
+
+  useEffect(() => {
+    const fetchPengajarData = async () => {
+      try {
+        const result = await getAllPengajarIsDeleted();
+        setPengajarData(result.data);
+      } catch (error) {
+        console.error("Error fetching pengajar data:", error);
+      }
+    };
+    fetchPengajarData();
+  });
 
   return (
     <div className=" flex justify-center min-h-screen">
@@ -11,11 +25,12 @@ const Pengajar = () => {
           Our Professional Master Teacher
         </h2>
         <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 ">
-          {teachers.map((teacher, index) => (
+          {pengajarData?.map((teacher, index) => (
             <div
               key={index}
               className="text-center p-4 border rounded-lg shadow-lg">
               <img
+                loading="lazy"
                 src={`${imageUrlClient}/pengajar-images${teacher.foto_pengajar}`}
                 alt={teacher.nama_pengajar}
                 className="w-[130px] h-[130px] rounded-full mx-auto mb-2 border-4 border-white shadow-md"

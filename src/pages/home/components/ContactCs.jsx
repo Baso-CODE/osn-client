@@ -1,10 +1,25 @@
-import { useData } from "../../../context/ReactContext";
-import { UAParser } from "ua-parser-js";
-import { TrackCTAClickRequest } from "../../../request/trackFloatingCTA/addInfoClickFloatingCTARequest";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { UAParser } from "ua-parser-js";
+import { getAllContactCsIsDeleted } from "../../../request/contact/getAllIsDeletedContactCs";
+import { TrackCTAClickRequest } from "../../../request/trackFloatingCTA/addInfoClickFloatingCTARequest";
 
 const ContactCs = () => {
-  const { contactCs } = useData();
+  // const { contactCs } = useData();
+  const [contactCsData, setContactCsData] = useState([]);
+
+  useEffect(() => {
+    const fetchContactCs = async () => {
+      try {
+        const contactCsResult = await getAllContactCsIsDeleted();
+        setContactCsData(contactCsResult.data);
+      } catch (error) {
+        console.error("Error fetching contact CS data:", error);
+      }
+    };
+    fetchContactCs();
+  },[]);
+
   const handleClick = async () => {
     try {
       // Mendapatkan device type menggunakan UAParser.js
@@ -50,7 +65,7 @@ const ContactCs = () => {
             Siswa atau konsultasikan kebutuhan Anda, segera hubungi:
           </p>
           <div className="space-y-4">
-            {contactCs.map((contact, index) => (
+            {contactCsData?.map((contact, index) => (
               <div key={index}>
                 <Link
                   to={contact.link_cta}
@@ -67,6 +82,7 @@ const ContactCs = () => {
         </div>
         <div className="lg:w-1/2 md:mt-0 mt-5 flex justify-center relative">
           <img
+            loading="lazy"
             src={"/images/background-contactCs.webp"}
             alt="Student with Trophy"
             className="rounded-md xl:w-[388px] h-auto object-cover"

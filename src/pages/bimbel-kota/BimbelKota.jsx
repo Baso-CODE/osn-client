@@ -46,15 +46,15 @@ const BimbelKota = () => {
     <div className="overflow-hidden">
       <Helmet>
         <title>
-          Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN • SD-SMP-SMA di{" "}
-          {nameKota} Terbaik #1 - Edumatrix Indonesia
+          Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN SD-SMP-SMA di{" "}
+          {nameKota} Terbaik #1 Edumatrix Indonesia
         </title>
         <meta property="og:url" content={window.location.href} />
         <meta property="og:type" content="website" />
         <link rel="canonical" href={window.location.href} />
         <meta
           name="description"
-          content={`Jasa Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN untuk SD - SMP - SMA di ${nameKota}, dibimbing oleh Pengajar Muda dan Berpengalaman #1 Terbaik - Edumatrix Indonesia`}
+          content={`Jasa Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN untuk SD - SMP - SMA di ${nameKota}, dibimbing oleh Pengajar Muda dan Berpengalaman #1 Terbaik  Edumatrix Indonesia`}
         />
         <meta
           name="keywords"
@@ -73,11 +73,11 @@ const BimbelKota = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content={`Bimbel dan Les Privat di ${nameKota} - Edumatrix Indonesia`}
+          content={`Bimbel dan Les Privat di ${nameKota} Edumatrix Indonesia`}
         />
         <meta
           name="twitter:description"
-          content={`Jasa Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN di ${nameKota}, Terbaik #1 untuk SD - SMP - SMA - Edumatrix Indonesia`}
+          content={`Jasa Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN di ${nameKota}, Terbaik #1 untuk SD SMP SMA Edumatrix Indonesia`}
         />
         <meta name="twitter:image" content={imageUrl} />
       </Helmet>

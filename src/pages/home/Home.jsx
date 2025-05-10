@@ -24,8 +24,8 @@ const Home = () => {
     <div className="overflow-hidden">
       <Helmet>
         <title>
-          Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN • SD-SMP-SMA Terbaik
-          #1 - Edumatrix Indonesia
+          Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN SD-SMP-SMA Terbaik #1
+          Edumatrix Indonesia
         </title>
         <meta property="og:url" content={window.location.href} />
         <meta property="og:type" content="website" />
@@ -39,7 +39,7 @@ const Home = () => {
           name="keywords"
           content="homepage, program Bimbel olimpiade sains nasional sd,smp,sma , siswa, cerita sukses, pendidikan"
         />
-        <meta property="og:title" content="Home | OSN Edumatrix" />
+        <meta property="og:title" content="Home OSN Edumatrix" />
         <meta
           property="og:description"
           content="Selamat datang di homepage kami. Temukan informasi terbaru tentang program Bimbel olimpiade sains nasional sd,smp,sma , siswa, dan cerita sukses di website kami."

@@ -1,6 +1,21 @@
+import { useEffect, useState } from "react";
 import Tilt from "react-parallax-tilt";
+import { getSingleContactCsIsDeleted } from "../../../request/contact/getSingleIsDeletedContactCs";
 
 const Hero = () => {
+  const [loopContactData, setLoopContactData] = useState(null);
+
+  useEffect(() => {
+    const fetchContactData = async () => {
+      try {
+        const response = await getSingleContactCsIsDeleted();
+        setLoopContactData(response?.data);
+      } catch (error) {
+        console.error("Error fetching contact data:", error);
+      }
+    };
+    fetchContactData();
+  }, []);
   return (
     <section className="relative bg-[#04397D] flex items-center justify-center">
       <div className="py-24 px-2 mt-16 text-white max-w-[1240px] xl:h-screen lg:h-[55vh] ">
@@ -40,7 +55,7 @@ const Hero = () => {
               className="z-50 font-desc bg-[#F68507] hover:bg-[#04397D] px-3 py-1 hover:text-yellow-500 text-[#FFFFFF] font-bold text-[16px] rounded-md shadow-2xl">
               <a
                 className="flex items-center cursor-pointer z-10 "
-                href="https://api.whatsapp.com/send?phone=6282174144728&text=Halo%20Kak%20Iva%20https://osn.edumatrix-indonesia.com,%20Saya%20ingin%20tanya%20program%20belajar%20OSN%20yang%20ada%20di%20Edumatrix.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket"
+                href={loopContactData?.link_cta}
                 target="_blank"
                 rel="noopener noreferrer">
                 Daftar Sekarang
@@ -53,6 +68,7 @@ const Hero = () => {
             data-aos="fade-left">
             <Tilt>
               <img
+                loading="eager"
                 src="/images/image-preview-landing-page.webp"
                 alt="OSN"
                 className="w-full h-full"

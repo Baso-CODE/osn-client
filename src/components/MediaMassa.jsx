@@ -50,6 +50,7 @@ const MediaMassa = () => {
           className="flex">
           {images.map((image, index) => (
             <img
+              loading="lazy"
               key={index}
               src={image.src}
               alt={image.alt}
@@ -68,6 +69,7 @@ const MediaMassa = () => {
           className="flex">
           {images.map((image, index) => (
             <img
+              loading="lazy"
               key={index}
               src={image.src}
               alt={image.alt}

@@ -4,6 +4,7 @@ const ServerError = ({ message }) => {
     <div className="relative h-screen overflow-hidden bg-gray-900">
       {/* Background Image */}
       <img
+        loading="lazy"
         src="/images/server-error.png"
         alt="Background"
         className="absolute inset-0 h-full w-full object-cover"

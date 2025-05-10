@@ -39,8 +39,8 @@ const BimbelKabupaten = () => {
     fetchKotaData();
   }, [kabupatenSlug]);
 
-  const pageTitle = `Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN • SD-SMP-SMA di ${nameKabupatenKota} Terbaik #1 - Edumatrix Indonesia`;
-  const description = `Jasa Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN untuk SD - SMP - SMA di ${nameKabupatenKota}, dibimbing oleh Pengajar Muda dan Berpengalaman #1 Terbaik - Edumatrix Indonesia`;
+  const pageTitle = `Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN SD-SMP-SMA di ${nameKabupatenKota} Terbaik #1 Edumatrix Indonesia`;
+  const description = `Jasa Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN untuk SD - SMP - SMA di ${nameKabupatenKota}, dibimbing oleh Pengajar Muda dan Berpengalaman #1 Terbaik Edumatrix Indonesia`;
 
   return (
     <div className="overflow-hidden">

@@ -47,6 +47,7 @@ const HeroKecamatan = ({ dataKecamatan }) => {
             className="lg:w-1/2 flex justify-center items-center"
             data-aos="fade-left">
             <img
+              loading="eager"
               src="/images/hero-image-kecamatan-page.webp"
               alt={` Bimbingan belajar OSN di kecamatan ${namaKecamatan}, yang menunjukkan komitmen Edumatrix Indonesia dalam menyediakan program persiapan Olimpiade Sains Nasional (OSN) terbaik bagi siswa di tingkat kecamatan. Program ini bertujuan untuk membantu siswa meraih prestasi maksimal dalam ajang OSN di tingkat daerah dan nasional.`}
               className="w-full h-full"

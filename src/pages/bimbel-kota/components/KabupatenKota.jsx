@@ -32,6 +32,7 @@ const KabupatenKota = () => {
       <div className="container mx-auto flex flex-col items-center p-4 max-w-[1240px] my-6">
         <div className=" relative flex justify-center">
           <img
+            loading="eager"
             src="/images/cabang-edumatrix-indonesia.webp"
             alt="Bukti yang menggambarkan cakupan luas Edumatrix Indonesia dalam memberikan layanan bimbingan untuk Olimpiade Sains Nasional (OSN), termasuk program-program di berbagai kota dan kabupaten di seluruh Indonesia. Ini mencerminkan komitmen Edumatrix untuk membantu siswa meraih kesuksesan dalam kompetisi OSN di tingkat daerah maupun nasional."
             className=" w-full h-full mb-8 rounded-md"

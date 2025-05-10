@@ -39,6 +39,7 @@ const CarouselHight = () => {
                 className="w-full h-full rounded-lg object-fill"
                 width="4015"
                 height="2101"
+                loading="lazy"
               />
             </a>
           </div>
@@ -50,6 +51,7 @@ const CarouselHight = () => {
                 className="w-full h-full rounded-lg object-fill"
                 width="4015"
                 height="2101"
+                loading="lazy"
               />
             </a>
           </div>
@@ -61,6 +63,7 @@ const CarouselHight = () => {
                 className="w-full h-full rounded-lg object-fill"
                 width="4015"
                 height="2101"
+                loading="lazy"
               />
             </a>
           </div>

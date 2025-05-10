@@ -3,9 +3,7 @@ import "aos/dist/aos.css";
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import FooterEduMatrix from "./components/FooterEduMatrix";
-import LoadingSpinner from "./components/LoadingSpinner";
 import ResponsiveNav from "./components/Navbar/ResponsiveNav";
-import { useData } from "./context/ReactContext";
 import About from "./pages/about/About";
 import ScrollToTop from "./pages/about/components/ScrollToTop";
 import BimbelKabupaten from "./pages/bimbel-kabupaten/BimbelKabupaten";
@@ -25,7 +23,7 @@ const TRACKING_ID = "G-YRW8GE9BC5";
 ReactGA.initialize(TRACKING_ID);
 
 function App() {
-  const { loading } = useData();
+  // const { loading } = useData();
   const location = useLocation(); // Mengambil informasi lokasi
 
   useEffect(() => {
@@ -35,9 +33,9 @@ function App() {
     });
   }, []);
 
-  if (loading) {
-    return <LoadingSpinner />;
-  }
+  // if (loading) {
+  //   return <LoadingSpinner />;
+  // }
 
   // Cek apakah URL adalah untuk halaman DetailBlog
   const isDetailBlog = location.pathname.includes("/blog/detail-blog");
