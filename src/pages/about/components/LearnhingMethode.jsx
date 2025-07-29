@@ -38,6 +38,7 @@ const LearnhingMethode = () => {
                     <Tilt className="bg-[#F6FAFF] shadow-md rounded-lg p-6 sm:p-6 text-center">
                       <img
                         src={card.img}
+                        loading="lazy"
                         alt="learnhing methode"
                         className="mx-auto mb-4"
                       />

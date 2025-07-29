@@ -45,12 +45,14 @@ const SearchBlog = ({ selectedTag, onSearch }) => {
         <Breadcrumb selectedTag={categories[activeIndex]?.name || "All"} />
         <div className="flex flex-col items-center">
           <img
+            loading="lazy"
             src="/images/hero-blog-edm.webp"
             className="rounded-2xl w-full  md:hidden"
             alt="Edumatrix Indonesia - Bimbingan Belajar Terbaik dengan Fokus pada Persiapan OSN untuk Siswa Berprestasi. Platform Mobile yang Mudah Diakses dan Efisien."
           />
 
           <img
+            loading="lazy"
             src="/images/hero-blog-edm.webp"
             className="rounded-2xl w-full hidden md:block"
             alt="Edumatrix Indonesia - Bimbel Unggulan untuk Olimpiade Sains Nasional (OSN). Menyediakan Program Khusus dengan Materi Berkualitas Tinggi di Platform Web."

@@ -8,7 +8,8 @@ import {
 } from "react-icons/ai";
 import { TbMessageCircleQuestion } from "react-icons/tb";
 
-import { useData } from "../../../context/ReactContext";
+import { useEffect, useState } from "react";
+import { getAllProgramBelajarIsDeleted } from "../../../request/program/getAllIsDeletedProgram";
 import { imageUrlClient } from "../../../utils/imageUrlClient";
 
 const icons = [
@@ -21,7 +22,20 @@ const icons = [
 ];
 
 const Program = () => {
-  const { programs } = useData();
+  // const { programs } = useData();
+  const [programData, setProgramData] = useState([]);
+
+  useEffect(() => {
+    const fetchProgramData = async () => {
+      try {
+        const programResult = await getAllProgramBelajarIsDeleted();
+        setProgramData(programResult.data);
+      } catch (error) {
+        console.error("Error fetching program data:", error);
+      }
+    };
+    fetchProgramData();
+  });
 
   const animations = [
     "fade-down-right",
@@ -43,7 +57,7 @@ const Program = () => {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-            {programs.map((item, index) => (
+            {programData?.map((item, index) => (
               <div
                 key={item.id}
                 className={`${colors[index % 2]} rounded-3xl p-8 text-white`}
@@ -59,6 +73,7 @@ const Program = () => {
                 <div className="flex justify-center">
                   <div className="flex flex-col md:flex-row gap-2">
                     <img
+                      loading="lazy"
                       src={`${imageUrlClient}/programBelajar-images/${item.foto_icon}`}
                       alt={item.judul_fitur}
                       className="w-[112px] h-[112px] flex-shrink-0 self-center"

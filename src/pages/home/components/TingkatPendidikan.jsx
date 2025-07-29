@@ -24,6 +24,7 @@ const TingkatPendidikan = () => {
             className="flex flex-col items-center flex-1"
             data-aos="fade-right">
             <img
+              loading="lazy"
               src="/images/tingkat-pendidikan/sd.webp"
               alt="SD"
               className={getImageClass()}
@@ -42,6 +43,7 @@ const TingkatPendidikan = () => {
 
           <div className="flex flex-col items-center flex-1" data-aos="fade-up">
             <img
+              loading="lazy"
               src="/images/tingkat-pendidikan/smp.webp"
               alt="SMP"
               className={getImageClass()}
@@ -62,6 +64,7 @@ const TingkatPendidikan = () => {
             className="flex flex-col items-center flex-1"
             data-aos="fade-left">
             <img
+              loading="lazy"
               src="/images/tingkat-pendidikan/sma.webp"
               alt="SMA"
               className={getImageClass()}

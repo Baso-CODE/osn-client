@@ -76,6 +76,7 @@ const FloatingCTALooping = () => {
                     src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/598px-WhatsApp_icon.png?20200503174721"
                     alt="WhatsApp"
                     className="w-10 h-10"
+                    loading="lazy"
                   />
                   <a
                     href={`https://api.whatsapp.com/send?phone=${cs.phone}&text=Halo%20${cs.name}%20https://app.edumatrix-indonesia.com,%20Saya%20ingin%20tanya%20program%20belajar%20yang%20ada%20di%20Edumatrix.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket%20sesinya?`}

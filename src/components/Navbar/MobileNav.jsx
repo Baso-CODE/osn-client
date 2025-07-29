@@ -1,6 +1,4 @@
 /* eslint-disable react/prop-types */
-import { CgClose } from "react-icons/cg";
-import { navLinks } from "./NavLink";
 import { Link } from "react-router-dom";
 
 const MobileNav = ({ closeNav, showNav }) => {
@@ -23,17 +21,18 @@ const MobileNav = ({ closeNav, showNav }) => {
               className="w-[90px] h-[30px] sm:w-[107px] sm:h-[40px]"
               width="214"
               height="80"
+              loading="lazy"
             />
           </Link>
           {/* Close button */}
-          <CgClose
+          {/* <CgClose
             onClick={closeNav}
             className="sm:w-8 w-6 h-6 text-white cursor-pointer"
-          />
+          /> */}
         </div>
 
         {/* navlinks */}
-        <div className="flex flex-col space-y-9">
+        {/* <div className="flex flex-col space-y-9">
           {navLinks.map((link) => (
             <Link
               key={link.id}
@@ -45,7 +44,7 @@ const MobileNav = ({ closeNav, showNav }) => {
               </p>
             </Link>
           ))}
-        </div>
+        </div> */}
       </div>
     </div>
   );

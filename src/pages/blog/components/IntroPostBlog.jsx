@@ -11,6 +11,7 @@ const IntroPostBlog = ({ post }) => {
   md:grid-cols-2 mt-10 px-2 md:px-[1.5rem] lg:px-32 gap-8"
       onClick={() => navigate("detail-blog/" + post.slug)}>
       <img
+        loading="lazy"
         src={`${imageUrlClient}/articlequill-images/${post.mainImage}`}
         className="
      rounded-2xl object-cover w-full h-full"
@@ -31,6 +32,7 @@ const IntroPostBlog = ({ post }) => {
         </h4>
         <div className="flex items-center mt-5">
           <img
+            loading="eager"
             src="/images/logo_edm.webp"
             className="w-[50px] rounded-full"
             alt="Logo resmi Edumatrix Indonesia, penyedia layanan les privat OSN dan pendidikan berkualitas terbaik dengan metode inovatif untuk siswa berprestasi."

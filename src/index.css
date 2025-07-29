@@ -55,11 +55,13 @@
 
 .custom-scrollbar {
   scrollbar-width: thin;
+  border-radius: 10px;
   scrollbar-color: #04397d #f1f1f1;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
   width: 12px;
+  border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -73,6 +75,7 @@
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #03396c;
+  border-radius: 10px;
 }
 
 /* Tailwind Configuration */

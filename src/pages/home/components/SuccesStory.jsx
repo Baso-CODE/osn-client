@@ -67,6 +67,7 @@ function SuccessStory() {
             {succesStories.map((story, index) => (
               <SwiperSlide key={index}>
                 <img
+                  loading="lazy"
                   src={`${imageUrlClient}/succesStory-images/${story.image}`}
                   alt={`Succes story Siswa OSN Edumatirix Indonesia atas nama ${story.participantName}`}
                   className=" w-full h-full object-cover rounded-md"

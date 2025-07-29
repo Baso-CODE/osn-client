@@ -17,6 +17,7 @@ const BlogsCard = ({ posts }) => {
               className="m-4 cursor-pointer"
               onClick={() => navigate("detail-blog/" + item.slug)}>
               <img
+                loading="eager"
                 src={`${imageUrlClient}/articlequill-images/${item.mainImage}`}
                 className="w-full rounded-2xl
          object-cover h-[200px]"
@@ -34,6 +35,7 @@ const BlogsCard = ({ posts }) => {
               </h3>
               <div className="flex items-center mt-5">
                 <img
+                  loading="eager"
                   src="/images/logo_edm.webp"
                   alt="Logo Edumatrix Indonesia, platform pendidikan untuk siswa dengan berbagai layanan dan artikel edukatif"
                   className="w-[35px] rounded-full"

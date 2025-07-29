@@ -41,6 +41,7 @@ const HeroAbout = () => {
               src="/images/hero-aboutus.webp"
               alt="Lembaga bimbingan belajar unggulan untuk persiapan masuk PTN, Kedokteran, dan Kedinasan dengan pendekatan terbaik"
               className="w-full h-full object-cover"
+              loading="eager"
             />
             <div className="absolute bottom-[-1px] left-0 right-0 h-[100px] bg-gradient-to-t from-[#04397D] to-transparent"></div>
           </div>

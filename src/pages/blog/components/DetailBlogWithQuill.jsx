@@ -89,6 +89,7 @@ const DetailBlogArticleWithQuill = () => {
         </h1>
         <div className="flex items-center mt-5">
           <img
+            loading="eager"
             src="/images/logo_edm.webp"
             className="w-[35px] rounded-full"
             alt="Logo Edumatrix Indonesia, lembaga pendidikan terkemuka yang menyediakan les privat berkualitas tinggi untuk berbagai program, termasuk OSN, dengan pengajaran terbaik dan pendekatan yang disesuaikan untuk membantu siswa meraih prestasi akademik maksimal di tingkat nasional dan internasional"
@@ -104,6 +105,7 @@ const DetailBlogArticleWithQuill = () => {
           </div>
         </div>
         <img
+          loading="eager"
           src={`${imageUrlClient}/articlequill-images/${post.mainImage}`}
           className="rounded-2xl mt-5 mb-5 w-full"
           alt={`Gambar utama artikel Edumatrix Indonesia berjudul "${post.title}", yang membahas topik pendidikan inovatif, tips belajar efektif, dan les privat terbaik untuk persiapan OSN, dengan pendekatan modern untuk membantu siswa mencapai prestasi luar biasa`}

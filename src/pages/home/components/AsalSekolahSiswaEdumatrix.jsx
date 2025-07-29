@@ -14,7 +14,6 @@ const AsalSekolahSiswaEdumatrix = () => {
                 <div
                   key={index}
                   className="flex items-center gap-2 whitespace-nowrap font-medium font-desc">
-                  {/* Bulatan sebagai indikator */}
                   <span className="w-1.5 h-1.5 bg-[#003b6d] rounded-full flex-shrink-0"></span>
                   {school}
                 </div>

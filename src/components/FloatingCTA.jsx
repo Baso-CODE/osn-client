@@ -1,102 +1,77 @@
-import { FaWhatsapp } from "react-icons/fa";
+/* eslint-disable react/prop-types */
 import { motion } from "framer-motion";
-
+import { useState } from "react";
+import { FaWhatsapp } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { UAParser } from "ua-parser-js";
 import { TrackCTAClickRequest } from "../request/trackFloatingCTA/addInfoClickFloatingCTARequest";
-import { Link } from "react-router-dom";
-
-import { useEffect, useState } from "react";
-import { getSingleContactCsIsDeleted } from "../request/contact/getSingleIsDeletedContactCs";
+import { useAppSelector } from "../lib/hooks";
+import { selectContactCsData } from "../lib/features/contactCsSlice";
 
 const Floatingcta = () => {
-  const [contactData, setContactData] = useState(null);
+  const contactData = useAppSelector(selectContactCsData);
+  const [unreadMessages, setUnreadMessages] = useState(2);
 
-  useEffect(() => {
-    const fetchContactData = async () => {
-      try {
-        const response = await getSingleContactCsIsDeleted();
-
-        setContactData(response?.data);
-      } catch (error) {
-        console.error("Error during fetching contact data:", error);
-      }
-    };
-
-    fetchContactData();
-  }, []);
   const handleClick = async () => {
     try {
-      // Mendapatkan device type menggunakan UAParser.js
       const parser = new UAParser();
-      const deviceType = parser.getDevice().type || "desktop"; // Default ke desktop jika tidak terdeteksi
-      const userAgent = navigator.userAgent; // Mendapatkan user agent dari browser
-      const referrer = document.referrer; // Mendapatkan URL referrer
+      const deviceType = parser.getDevice().type || "desktop";
+      const userAgent = navigator.userAgent;
+      const referrer = document.referrer;
 
-      // Memanggil fungsi untuk melacak klik
       await TrackCTAClickRequest({
         deviceType,
         userAgent,
         referrer,
-        // ipAddress,
       });
+
+      // Setelah diklik, hapus notifikasi (bisa disesuaikan dengan backend)
+      setUnreadMessages(0);
     } catch (error) {
       console.error("Error tracking CTA click:", error);
     }
   };
 
-  // Fungsi untuk mendapatkan IP Address menggunakan API eksternal
-  // const getIPAddress = async () => {
-  //   try {
-  //     const response = await fetch("https://api.ipify.org?format=json");
-  //     const data = await response.json();
-  //     return data.ip;
-  //   } catch (error) {
-  //     console.error("Error fetching IP Address:", error);
-  //     return "unknown";
-  //   }
-  // };
-
   return (
-    <div className="fixed bottom-4 xl:left-[78%] lg:left-[76%] md:left-[72%] left-[45%] z-10 p-2 flex justify-center items-center gap-4">
+    <div className="fixed bottom-20 lg:bottom-16 xl:left-[78%] lg:left-[76%] md:left-[72%] right-4 z-10 p-2 flex justify-center items-center gap-4">
       <div className="flex items-center gap-2 cursor-pointer">
         <label className="bg-gray-300 text-gray-800 text-sm font-semibold px-3 py-1 rounded-md">
           Chat With Us
         </label>
         <div className="flex items-center justify-center" onClick={handleClick}>
           <Link
-            to={contactData?.link_cta || "#"} // Gunakan nilai default jika null
+            to={contactData?.link_cta || "#"}
             target="_blank"
             rel="noopener noreferrer">
             <div className="relative">
-              {/* Shadow effect */}
+              {/* Efek Bayangan */}
               <motion.div
                 className="absolute inset-x-0 bottom-[-10px] bg-gray-900 rounded-b-3xl shadow-custom"
                 style={{ height: "5px" }}
-                animate={{
-                  scaleX: [1, 1.5, 1],
-                  scaleY: [1, 0.8, 1],
-                }}
+                animate={{ scaleX: [1, 1.5, 1], scaleY: [1, 0.8, 1] }}
                 transition={{
                   duration: 1,
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
               />
-              {/* Button */}
+              {/* Tombol WhatsApp */}
               <motion.button
                 className="bg-green-600 text-white text-base font-sans px-4 py-4 rounded-full shadow-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 relative"
-                animate={{
-                  y: [0, -15, 0],
-                }}
+                animate={{ y: [0, -15, 0] }}
                 transition={{
                   duration: 1,
                   repeat: Infinity,
                   repeatType: "loop",
                   ease: "easeInOut",
-                }}
-                whileHover={{ scale: 1.1 }} // Efek hover tambahan
-              >
+                }}>
                 <FaWhatsapp className="text-white text-3xl" />
+                {/* Notifikasi jika ada pesan baru */}
+                {unreadMessages > 0 && (
+                  <motion.span className="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full animate-bounce">
+                    {unreadMessages}
+                  </motion.span>
+                )}
               </motion.button>
             </div>
           </Link>

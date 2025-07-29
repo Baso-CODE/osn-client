@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { Helmet } from "react-helmet";
 import Accordion from "../../components/AccordionFAQ";
 import CarouselHight from "../../components/CarouselHight";
@@ -8,70 +9,82 @@ import Hero from "./components/Hero";
 import JumlahSiswa from "./components/JumlahSiswa";
 import Kota from "./components/Kota";
 
+import CustomCarousel from "../../components/Carousel";
+import MediaMassa from "../../components/MediaMassa";
+import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
+import Gallery from "./components/Gallery";
 import MengapaHarusEdumatrix from "./components/MengapaHarusEdumatrix";
 import Pengajar from "./components/Pengajar";
 import Pilihan from "./components/Pilihan";
 import Program from "./components/Program";
 import Promo from "./components/Promo";
-import SuccessStory from "./components/SuccesStory";
 import TingkatPendidikan from "./components/TingkatPendidikan";
-import CustomCarousel from "../../components/Carousel";
-import Gallery from "./components/Gallery";
-import MediaMassa from "../../components/MediaMassa";
+import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
+import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 
 const Home = () => {
+  const currentUrl =
+    typeof window !== "undefined"
+      ? window.location.href
+      : "https://olimpiade.edumatrix-indonesia.com/";
+  const ogImage =
+    "https://olimpiade.edumatrix-indonesia.com/images/images-cta.webp";
+
   return (
     <div className="overflow-hidden">
       <Helmet>
+        {/* Title Tag */}
         <title>
-          Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN • SD-SMP-SMA Terbaik
-          #1 - Edumatrix Indonesia
+          📚 Les Privat Olimpiade • OSN IMO ISO Unggulan | Edumatrix
         </title>
-        <meta property="og:url" content={window.location.href} />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href={window.location.href} />
 
+        {/* Canonical URL & OG URL */}
+        <meta property="og:url" content={currentUrl} />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href={currentUrl} />
+
+        {/* Description Meta Tag */}
         <meta
           name="description"
-          content="Selamat datang di homepage kami. Temukan informasi terbaru tentang program Bimbel olimpiade sains nasional sd,smp,sma , siswa, dan cerita sukses di website kami."
+          content="Kursus Les Privat Olimpiade Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami..."
         />
+
+        {/* Keywords Meta Tag */}
         <meta
           name="keywords"
-          content="homepage, program Bimbel olimpiade sains nasional sd,smp,sma , siswa, cerita sukses, pendidikan"
+          content="bimbel OSN, les privat OSN, Olimpiade Sains Nasional, IMO, JISMO, KSN, bimbingan belajar OSN SD, OSN SMP, OSN SMA, persiapan olimpiade, guru olimpiade, materi olimpiade, Edumatrix Indonesia"
         />
-        <meta property="og:title" content="Home | OSN Edumatrix" />
+
+        {/* Open Graph Tags (for social media sharing) */}
+        <meta
+          property="og:title"
+          content="📚 Les Privat Olimpiade • OSN IMO ISO Unggulan | Edumatrix"
+        />
         <meta
           property="og:description"
-          content="Selamat datang di homepage kami. Temukan informasi terbaru tentang program Bimbel olimpiade sains nasional sd,smp,sma , siswa, dan cerita sukses di website kami."
+          content="Kursus Les Privat Olimpiade Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami..."
         />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:url" content={currentUrl} />
+
+        {/* Twitter Card Tags */}
+        <meta name="twitter:card" content="summary_large_image" />
         <meta
-          property="og:image"
-          content="https://olimpiade.edumatrix-indonesia.com/images/image-preview-landing-page.webp"
+          name="twitter:title"
+          content="📚 Les Privat Olimpiade • OSN IMO ISO Unggulan | Edumatrix"
         />
-        <meta
-          property="og:url"
-          content="https://olimpiade.edumatrix-indonesia.com/"
-        />
-        <meta
-          name="twitter:card"
-          content="https://olimpiade.edumatrix-indonesia.com/images/image-preview-landing-page.webp"
-        />
-        <meta name="twitter:title" content="Home | OSN Edumatrix" />
         <meta
           name="twitter:description"
-          content="Selamat datang di homepage kami. Temukan informasi terbaru tentang program Bimbel olimpiade sains nasional sd,smp,sma , siswa, dan cerita sukses di website kami."
+          content="Kursus Les Privat Olimpiade Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami..."
         />
-        <meta
-          name="twitter:image"
-          content="https://olimpiade.edumatrix-indonesia.com/images/image-preview-landing-page.webp"
-        />
+        <meta name="twitter:image" content={ogImage} />
       </Helmet>
-      {/* Hero section */}
+
       <Hero />
-      {/*siswa  */}
       <JumlahSiswa />
-      {/* 
-      <CarouselHight /> */}
+      <Program />
+      <YouTubeShortEmbed />
       <div>
         <div className=" block md:hidden">
           <CarouselHight />
@@ -80,31 +93,21 @@ const Home = () => {
           <CustomCarousel />
         </div>
       </div>
-      {/* our program */}
-      <Program />
-      {/* tingkat pendidikan */}
+
       <TingkatPendidikan />
-      {/* pilihan */}
       <Pilihan />
-      {/* mengapa harus edumatrix */}
       <MengapaHarusEdumatrix />
-      {/* Pengajar */}
       <Pengajar />
       <Gallery />
-      {/* succes story  */}
-      <SuccessStory />
-      {/* asal sekolah siswa */}
+      <SuccessStorySlider />
+      <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
       <SekolahSiswa />
-      {/* daftar kota */}
       <Kota />
-      {/* Accordion FaQ */}
+      <ImpactStatisticsOSN />
       <Accordion />
-      {/* promo */}
       <Promo />
-      {/* Contact */}
       <ContactCs />
-      {/* Media massa */}
       <MediaMassa />
     </div>
   );

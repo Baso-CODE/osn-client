@@ -1,8 +1,11 @@
 /* eslint-disable react/prop-types */
 import { useParams } from "react-router-dom";
 import { imageUrlClient } from "../../../utils/imageUrlClient";
+import { useAppSelector } from "../../../lib/hooks";
+import { selectContactCsData } from "../../../lib/features/contactCsSlice";
 const HeroKota = ({ kotaData }) => {
   const { kotaSlug } = useParams();
+  const contactData = useAppSelector(selectContactCsData);
 
   // Fallback: Jika kotaData kosong, gunakan kotaSlug
   const namaKota = kotaData?.nama_kota || kotaSlug;
@@ -15,8 +18,8 @@ const HeroKota = ({ kotaData }) => {
             <h1
               className="text-[40px] uppercase font-bold leading-10 font-title mb-8"
               data-aos="fade-down">
-              BIMBEL OSN SD, SMP, SMA TERBAIK #1 DI{" "}
-              <span className="text-[#faae17]">{namaKota}</span>
+              BIMBEL & LES PRIVAT OSN KSN IMO SD SMP SMA Di{" "}
+              <span className="text-[#faae17]">{namaKota}</span> TERBAIK #1
             </h1>
 
             <p
@@ -28,17 +31,16 @@ const HeroKota = ({ kotaData }) => {
               </span>{" "}
               untuk membantu siswa meraih prestasi terbaik di Olimpiade Sains
               Nasional (OSN). Dengan metode belajar yang interaktif dan didukung
-              oleh pengajar profesional, kami memastikan setiap siswa
-              mendapatkan persiapan terbaik dalam menghadapi kompetisi OSN. Raih
-              peluang emas untuk menjadi juara bersama Edumatrix!
+              oleh pengajar profesional di {namaKota}, kami memastikan setiap
+              siswa mendapatkan persiapan terbaik dalam menghadapi kompetisi
+              OSN. Raih peluang emas untuk menjadi juara bersama Edumatrix!
             </p>
-
             <button
               className="font-desc bg-[#F68507] hover:bg-[#04397D] px-3 py-1 hover:text-yellow-500 text-[#FFFFFF] font-bold text-[16px] rounded-md shadow-2xl"
               data-aos="fade-up">
               <a
                 className="flex items-center cursor-pointer z-10 "
-                href="https://api.whatsapp.com/send?phone=6282174144728&text=Halo%20Kak%20Iva%20https://osn.edumatrix-indonesia.com,%20Saya%20ingin%20tanya%20program%20belajar%20OSN%20yang%20ada%20di%20Edumatrix.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket"
+                href={contactData?.link_cta}
                 target="_blank"
                 rel="noopener noreferrer">
                 Konsultasi sekarang
@@ -49,6 +51,7 @@ const HeroKota = ({ kotaData }) => {
             className="lg:w-1/2 flex justify-center items-center"
             data-aos="fade-left">
             <img
+              loading="eager"
               src={`${imageUrlClient}/kota-images/${
                 kotaData?.foto_kota || "/images/nusantara.webp"
               }`}
