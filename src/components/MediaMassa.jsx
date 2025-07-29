@@ -42,12 +42,7 @@ const MediaMassa = () => {
         </h2>
       </div>
       <div className="overflow-hidden whitespace-nowrap py-4">
-        {/* Horizontal Marquee */}
-        <Marquee
-          direction="left"
-          speed={50}
-          gradient={false} // No gradient effect
-          className="flex">
+        <Marquee direction="left" speed={50} gradient={false} className="flex">
           {images.map((image, index) => (
             <img
               loading="lazy"
@@ -61,12 +56,7 @@ const MediaMassa = () => {
       </div>
 
       <div className="overflow-hidden whitespace-nowrap py-4">
-        {/* Reverse Horizontal Marquee */}
-        <Marquee
-          direction="right"
-          speed={50}
-          gradient={false} // No gradient effect
-          className="flex">
+        <Marquee direction="right" speed={50} gradient={false} className="flex">
           {images.map((image, index) => (
             <img
               loading="lazy"

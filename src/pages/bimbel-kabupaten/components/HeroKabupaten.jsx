@@ -1,9 +1,12 @@
 /* eslint-disable react/prop-types */
 
 import { useParams } from "react-router-dom";
+import { selectContactCsData } from "../../../lib/features/contactCsSlice";
+import { useAppSelector } from "../../../lib/hooks";
 
 const HeroKabupaten = ({ kotaKabupatenData }) => {
   const { kabupatenSlug } = useParams();
+  const contactData = useAppSelector(selectContactCsData);
 
   const namaKabupaten = kotaKabupatenData?.nama_kota_kabupaten || kabupatenSlug;
   return (
@@ -14,8 +17,9 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
             <h1
               className="text-[40px] uppercase font-bold leading-10 font-title mb-8"
               data-aos="fade-down">
-              BIMBEL OSN SD, SMP, SMA TERBAIK #1 DI{" "}
-              <span className="text-[#faae17] ">{namaKabupaten}</span>
+              BIMBEL & LES PRIVAT OSN KSN IMO SD SMP SMA Di{" "}
+              <span className="text-[#faae17] ">{namaKabupaten}</span> TERBAIK
+              #1
             </h1>
 
             <p
@@ -26,10 +30,12 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
               <span className="text-[#faae17] font-extrabold uppercase">
                 {namaKabupaten}
               </span>
-              . Kami menawarkan pembelajaran yang interaktif dan mendalam dengan
-              pendampingan dari para pengajar berpengalaman, sehingga siswa
-              dapat meraih prestasi terbaik dalam kompetisi sains tingkat
-              nasional.
+              . Kami menawarkan program les privat OSN yang interaktif dan
+              mendalam dengan pendampingan dari para pengajar berpengalaman di{" "}
+              {""}
+              {namaKabupaten}, khusus untuk membantu siswa-siswi di{" "}
+              {namaKabupaten} meraih prestasi terbaik dalam kompetisi sains
+              tingkat nasional.
             </p>
 
             <button
@@ -37,7 +43,7 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
               data-aos="fade-up">
               <a
                 className="flex items-center cursor-pointer z-10 "
-                href="https://api.whatsapp.com/send?phone=6282174144728&text=Halo%20Kak%20Iva%20https://osn.edumatrix-indonesia.com,%20Saya%20ingin%20tanya%20program%20belajar%20OSN%20yang%20ada%20di%20Edumatrix.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket"
+                href={contactData?.link_cta}
                 target="_blank"
                 rel="noopener noreferrer">
                 Konsultasi sekarang

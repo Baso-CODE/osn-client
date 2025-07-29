@@ -3,7 +3,7 @@ import Tilt from "react-parallax-tilt";
 
 const Features = () => {
   return (
-    <div className=" md:pt-[68px] md:pb-[68px] pt-7 pb-7 px-2 max-w-[1240px] ">
+    <div className=" md:pt-[68px] md:pb-[68px] pt-7 pb-7 mx-auto px-2 max-w-[1240px] ">
       <div className=" mt-8 grid grid-cols-1 xl:grid-cols-2 items-center gap-12 w-[100%] mx-auto">
         {/* image */}
         <Tilt>

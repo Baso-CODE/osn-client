@@ -12,7 +12,7 @@ const JumlahSiswa = () => {
     if (currentIndex < siswaEdumatrix.length - 1) {
       const interval = setInterval(() => {
         setCurrentIndex((prevIndex) => prevIndex + 1);
-      }, 2000); // Interval dalam milidetik
+      }, 2000);
 
       return () => clearInterval(interval);
     }

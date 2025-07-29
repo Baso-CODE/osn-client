@@ -1,4 +1,4 @@
-import { baseUrlClientTest } from "../../utils/config";
+import { baseUrlClient } from "../../utils/config";
 
 // Fungsi untuk mengirimkan data klik ke server
 export async function TrackCTAClickRequest({
@@ -8,21 +8,18 @@ export async function TrackCTAClickRequest({
   // ipAddress,
 }) {
   try {
-    const response = await fetch(
-      `${baseUrlClientTest}/track-floating-cta/create`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          deviceType,
-          userAgent,
-          referrer,
-          // ipAddress,
-        }),
-      }
-    );
+    const response = await fetch(`${baseUrlClient}/track-floating-cta/create`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        deviceType,
+        userAgent,
+        referrer,
+        // ipAddress,
+      }),
+    });
 
     const result = await response.json();
 

@@ -44,17 +44,25 @@ const KecamatanList = () => {
         <h2 className="text-white text-3xl font-bold my-6  text-center uppercase tracking-wide shadow-md bg-gradient-to-r from-blue-400 to-indigo-500 p-2 rounded-lg">
           {kabupatenName}
         </h2>
-        <ul className="mt-4 grid gap-1 px-4 w-full grid-cols-2 md:grid-cols-2 lg:grid-cols-3  rounded-xl xl:grid-cols-4 shadow-2xl">
-          {kecamatanList.map((kecamatan, index) => (
-            <Link
-              to={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatan.slug}`}
-              key={index}>
-              <li className="kota-item text-white cursor-pointer text-center  p-2  font-semibold font-desc border-white last:border-none rounded-lg">
-                {kecamatan.nama_kecamatan}
+        <div className="p-4 sm:p-6 lg:p-8 bg-white bg-opacity-10 backdrop-blur-md rounded-2xl shadow-xl border border-white border-opacity-20">
+          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">
+            Pilih Kecamatan
+          </h3>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-3 sm:gap-4 lg:gap-5 w-full">
+            {kecamatanList.map((kecamatan) => (
+              <li key={kecamatan.slug || kecamatan.id} className="w-full">
+                <Link
+                  to={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatan.slug}`}
+                  className="flex items-center justify-center h-full text-white cursor-pointer text-center font-semibold 
+                               bg-white bg-opacity-15 hover:bg-opacity-25 transition-all duration-300 ease-in-out 
+                               rounded-lg py-3 px-2 sm:py-4 sm:px-3 border border-white border-opacity-20 hover:border-opacity-50
+                               shadow-md hover:shadow-lg transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-75">
+                  {kecamatan.nama_kecamatan}
+                </Link>
               </li>
-            </Link>
-          ))}
-        </ul>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

@@ -1,8 +1,11 @@
 import { useParams } from "react-router-dom";
+import { selectContactCsData } from "../../../lib/features/contactCsSlice";
+import { useAppSelector } from "../../../lib/hooks";
 
 /* eslint-disable react/prop-types */
 const HeroKecamatan = ({ dataKecamatan }) => {
   const { kecamatanSlug } = useParams();
+  const contactData = useAppSelector(selectContactCsData);
 
   const namaKecamatan = dataKecamatan?.nama_kecamatan || kecamatanSlug;
   return (
@@ -13,10 +16,10 @@ const HeroKecamatan = ({ dataKecamatan }) => {
             <h1
               className="text-[40px] uppercase font-bold leading-10 font-title mb-8"
               data-aos="fade-down">
-              BIMBEL OSN SD, SMP, SMA TERBAIK #1 DI{" "}
-              <span className="text-[#faae17] ">{namaKecamatan}</span>
+              BIMBEL & LES PRIVAT OSN-KSN-IMO SD SMP SMA Di{" "}
+              <span className="text-[#faae17] ">{namaKecamatan}</span> Terbaik
+              #1
             </h1>
-
             <p
               className=" mb-8 font-desc text-[16px] leading-[19px] font-bold"
               data-aos="fade-right">
@@ -26,17 +29,17 @@ const HeroKecamatan = ({ dataKecamatan }) => {
               <span className="text-[#faae17] font-extrabold uppercase">
                 {namaKecamatan}
               </span>
-              . Dengan metode belajar yang efektif, kami membantu siswa mencapai
-              hasil optimal dalam persiapan menghadapi tantangan di ajang OSN,
-              baik di tingkat daerah maupun nasional.
+              . Dengan program les privat OSN yang efektif, kami membantu
+              siswa-siswi di {namaKecamatan} mencapai hasil optimal dalam
+              persiapan menghadapi tantangan di ajang OSN, baik di tingkat
+              daerah maupun nasional.
             </p>
-
             <button
               className="font-desc bg-[#F68507] hover:bg-[#04397D] px-3 py-1 hover:text-yellow-500 text-[#FFFFFF] font-bold text-[16px] rounded-md shadow-2xl"
               data-aos="fade-up">
               <a
                 className="flex items-center cursor-pointer z-10 "
-                href="https://api.whatsapp.com/send?phone=6282174144728&text=Halo%20Kak%20Iva%20https://osn.edumatrix-indonesia.com,%20Saya%20ingin%20tanya%20program%20belajar%20OSN%20yang%20ada%20di%20Edumatrix.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket"
+                href={contactData?.link_cta}
                 target="_blank"
                 rel="noopener noreferrer">
                 Konsultasi sekarang

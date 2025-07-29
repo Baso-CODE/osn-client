@@ -4,9 +4,7 @@ import { getKotaBySlug } from "../../../request/kota/getKotaBySlugRequest";
 
 const KabupatenKota = () => {
   const { kotaSlug } = useParams();
-
   const [kabupatenList, setKabupatenList] = useState([]);
-
   const kotaName = kotaSlug.replace(/-/g, " ");
 
   useEffect(() => {
@@ -37,24 +35,32 @@ const KabupatenKota = () => {
             alt="Bukti yang menggambarkan cakupan luas Edumatrix Indonesia dalam memberikan layanan bimbingan untuk Olimpiade Sains Nasional (OSN), termasuk program-program di berbagai kota dan kabupaten di seluruh Indonesia. Ini mencerminkan komitmen Edumatrix untuk membantu siswa meraih kesuksesan dalam kompetisi OSN di tingkat daerah maupun nasional."
             className=" w-full h-full mb-8 rounded-md"
           />
-          <button className="absolute w-[363px] h-[65px] bg-[#133B79] font-title bottom-1 text-white font-bold py-2 px-4 focus:outline-none  shadow-2xl flex items-center justify-center text-[35px] rounded-xl">
+          <button className="absolute w-[363px] h-[65px] bg-[#133B79] font-title bottom-1 text-white font-bold py-2 px-4 focus:outline-none  shadow-2xl flex items-center justify-center text-[1.4rem] md:text-[2rem] rounded-xl">
             Lihat Lebih Lanjut
           </button>
         </div>
         <h2 className="text-white text-3xl font-bold my-6  text-center uppercase tracking-wide shadow-md bg-gradient-to-r from-blue-400 to-indigo-500 p-2 rounded-lg">
           {kotaName}
         </h2>
-        <ul className="mt-4 grid gap-1 px-4 w-full grid-cols-2 md:grid-cols-2 lg:grid-cols-3  rounded-xl xl:grid-cols-4 shadow-2xl">
-          {kabupatenList.map((kabupaten, index) => (
-            <Link
-              to={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupaten.slug}`}
-              key={index}>
-              <li className="kota-item text-white cursor-pointer text-center font-semibold font-desc border-white last:border-none rounded-lg p-2">
-                {kabupaten.nama_kota_kabupaten}
+        <div className="p-4 sm:p-6 lg:p-8 bg-white bg-opacity-10 backdrop-blur-md rounded-2xl shadow-xl border border-white border-opacity-20">
+          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">
+            Pilih Kotamu
+          </h3>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-3 sm:gap-4 lg:gap-5 w-full">
+            {kabupatenList.map((kabupaten) => (
+              <li key={kabupaten.slug || kabupaten.id} className="w-full">
+                <Link
+                  to={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupaten.slug}`}
+                  className="flex items-center justify-center h-full text-white cursor-pointer text-center font-semibold 
+                               bg-white bg-opacity-15 hover:bg-opacity-25 transition-all duration-300 ease-in-out 
+                               rounded-lg py-3 px-2 sm:py-4 sm:px-3 border border-white border-opacity-20 hover:border-opacity-50
+                               shadow-md hover:shadow-lg transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-75">
+                  {kabupaten.nama_kota_kabupaten}
+                </Link>
               </li>
-            </Link>
-          ))}
-        </ul>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

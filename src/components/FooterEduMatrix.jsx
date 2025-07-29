@@ -3,8 +3,11 @@ import { Link } from "react-router-dom";
 import { UAParser } from "ua-parser-js";
 import { getAllIsDeletedContactCsFooter } from "../request/contact/getAllIsDeletedContactCsFooter";
 import { TrackCTAClickRequest } from "../request/trackFloatingCTA/addInfoClickFloatingCTARequest";
+import { useAppSelector } from "../lib/hooks";
+import { selectContactCsData } from "../lib/features/contactCsSlice";
 
 const FooterEduMatrix = () => {
+  const contactDataLoop = useAppSelector(selectContactCsData);
   const [contactData, setContactData] = useState([]);
   useEffect(() => {
     const fetchContactData = async () => {
@@ -22,12 +25,11 @@ const FooterEduMatrix = () => {
 
   const handleClick = async () => {
     try {
-      // Mendapatkan device type menggunakan UAParser.js
       const parser = new UAParser();
-      const deviceType = parser.getDevice().type || "desktop"; // Default ke desktop jika tidak terdeteksi
-      const userAgent = navigator.userAgent; // Mendapatkan user agent dari browser
-      const referrer = document.referrer; // Mendapatkan URL referrer
-      const ipAddress = await getIPAddress(); // Mendapatkan IP address menggunakan API eksternal
+      const deviceType = parser.getDevice().type || "desktop";
+      const userAgent = navigator.userAgent;
+      const referrer = document.referrer;
+      const ipAddress = await getIPAddress();
 
       // Memanggil fungsi untuk melacak klik
       await TrackCTAClickRequest({
@@ -41,7 +43,6 @@ const FooterEduMatrix = () => {
     }
   };
 
-  // Fungsi untuk mendapatkan IP Address menggunakan API eksternal
   const getIPAddress = async () => {
     try {
       const response = await fetch("https://api.ipify.org?format=json");
@@ -54,22 +55,23 @@ const FooterEduMatrix = () => {
   };
   const currentYear = new Date().getFullYear();
   return (
-    <div className="bg-[#002b63]">
-      <div className="  text-white md:p-10 p-4">
+    <div className="bg-[#002b63] pb-[calc(4rem+1rem)] md:pb-0 lg:pb-0">
+      <div className="  text-white md:p-10 p-4 max-w-[1240px] mx-auto">
         <div className="flex justify-between items-center mb-8">
           <h2 className="sm:text-[36px] text-[30px] font-title font-bold">
             Edumatrix Indonesia
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* col 1 */}
           <div>
             <h3 className="text-lg font-bold font-title mb-2">Office:</h3>
             <p className="mb-4 font-desc">
               Ruko Permai Monjali, Jalan Monjali No 3, Kutu Dukuh, Sinduadi,
               Mlati, Sleman, Yogyakarta 5524
             </p>
-            <h3 className="text-lg font-bold font-title mb-4">
+            <h3 className="text-lg font-bold font-title mb-0">
               Telepon Kantor:
             </h3>
             <ul className=" mb-2">
@@ -89,36 +91,68 @@ const FooterEduMatrix = () => {
               <li className=" font-desc">0812-1636-5729 (Kak Nia)</li> */}
             </ul>
 
-            <ul>
+            {/* <ul>
               <li className=" font-desc">08.30 - 17.00 WIB Senin s.d Jumat</li>
               <li className=" font-desc">08.30 - 13.00 WIB Sabtu</li>
-            </ul>
+            </ul> */}
 
-            <h3 className="text-lg font-title font-bold mt-4 flex flex-col">
+            {/* <h3 className="text-lg font-title font-bold mt-4 flex flex-col">
               Member of:
               <img
                 src="/images/negara/hilpi.webp"
                 alt="Mitra terpercaya dalam les privat dan bimbingan belajar profesional untuk Olimpiade Sains Nasional (OSN) dan program pendidikan unggulan lainnya."
-                className=" w-[40%] h-[40%] rounded-md"
+                className=" w-[70%] h-auto rounded-md"
                 width="300"
                 loading="lazy"
                 height="177"
               />
-            </h3>
+            </h3> */}
           </div>
-          <div className="flex flex-col items-center">
-            <h3 className="text-lg font-title font-bold mb-4">
-              Our Students are From
+
+          {/* col 2 */}
+          <div className="flex flex-col text-start">
+            <h3 className="text-lg font-title font-bold mb-2 text-start">
+              About Us:
             </h3>
             <div className=" items-center">
-              <img
-                loading="lazy"
-                src="/images/negara/negara.webp"
-                alt="Layanan les privat berkualitas untuk siswa dari berbagai negara, mencakup program nasional dan internasional yang berfokus pada kesuksesan akademik."
-                className="w-full h-full"
-                width="600"
-                height="180"
-              />
+              <p className="font-desc text-start">
+                Edumatrix Indonesia hadir sebagai mitra terpercaya dalam
+                meningkatkan potensi akademik siswa melalui bimbingan belajar
+                dan les privat berkualitas untuk berbagai jenjang pendidikan
+                (khususnya dalam bidang OSN).
+              </p>
+              <h3 className="text-lg font-bold font-title mb-0 mt-6">
+                Jam Kantor:
+              </h3>
+              <ul className=" ">
+                <li className=" font-desc">
+                  08.30 - 17.00 WIB Senin s.d Jumat
+                </li>
+                <li className=" font-desc">08.30 - 13.00 WIB Sabtu</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* col 3 */}
+          <div className="flex flex-col items-center">
+            <h3 className="text-lg font-title font-bold mb-4">Contact us:</h3>
+            <div className="items-center">
+              {/* Menggunakan tag <a> HTML biasa */}
+              <a
+                href={contactDataLoop?.link_cta} // Gunakan link CTA dari contactData
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleClick} // Panggil fungsi pelacakan klik
+              >
+                <img
+                  loading="lazy"
+                  src="/images/images-cta.webp"
+                  alt="Hubungi kami sekarang untuk layanan les privat berkualitas dari Edumatrix Indonesia. Tersedia program nasional dan internasional yang berfokus pada kesuksesan akademik siswa."
+                  className="w-full h-full rounded-lg cursor-pointer" // Tambahkan cursor-pointer
+                  width="600"
+                  height="180"
+                />
+              </a>
             </div>
           </div>
         </div>

@@ -7,7 +7,6 @@ import Pengajar from "../home/components/Pengajar";
 import Pilihan from "../home/components/Pilihan";
 import Program from "../home/components/Program";
 import Promo from "../home/components/Promo";
-import SuccessStory from "../home/components/SuccesStory";
 import TingkatPendidikan from "../home/components/TingkatPendidikan";
 import HeroKabupaten from "./components/HeroKabupaten";
 import KecamatanList from "./components/ListKecamatan";
@@ -19,100 +18,191 @@ import MediaMassa from "../../components/MediaMassa";
 import { useEffect } from "react";
 import { getKabupatenKotaBySlugUseSEO } from "../../request/kabupaten/geKotaKabupatenBySlugUseSEO";
 import { useState } from "react";
+import JumlahSiswa from "../home/components/JumlahSiswa";
+import Gallery from "../home/components/Gallery";
+import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
+import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import CustomCarousel from "../../components/Carousel";
+import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
+import Accordion from "../../components/AccordionFAQ";
+import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 
 const BimbelKabupaten = () => {
-  const { kabupatenSlug } = useParams();
-  const [kotaKabupatenData, setKotaKabupatenData] = useState([]);
-  const nameKabupatenKota =
-    kotaKabupatenData.nama_kota_kabupaten || "kabupaten";
+  const { kotaSlug, kabupatenSlug } = useParams();
+  const [kotaKabupatenData, setKotaKabupatenData] = useState(null);
+
+  const formatSlugToTitle = (slug) => {
+    return slug
+      ? slug
+          .split("-")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ")
+      : "";
+  };
+
+  const dynamicKotaName = formatSlugToTitle(kotaSlug) || "Indonesia"; // Tetap ambil untuk breadcrumb
+  const dynamicKabupatenName = formatSlugToTitle(kabupatenSlug) || "Indonesia";
 
   useEffect(() => {
-    const fetchKotaData = async () => {
+    const fetchKabupatenData = async () => {
       try {
         const result = await getKabupatenKotaBySlugUseSEO(kabupatenSlug);
         setKotaKabupatenData(result.data);
       } catch (error) {
-        console.error("Error fetching kota data:", error);
+        console.error("Error fetching kabupaten data:", error);
+        setKotaKabupatenData({});
       }
     };
 
-    fetchKotaData();
+    if (kabupatenSlug) {
+      fetchKabupatenData();
+    } else {
+      setKotaKabupatenData({});
+    }
   }, [kabupatenSlug]);
 
-  const pageTitle = `Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN SD-SMP-SMA di ${nameKabupatenKota} Terbaik #1 Edumatrix Indonesia`;
-  const description = `Jasa Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN untuk SD - SMP - SMA di ${nameKabupatenKota}, dibimbing oleh Pengajar Muda dan Berpengalaman #1 Terbaik Edumatrix Indonesia`;
+  const ogTwitterImage =
+    "https://olimpiade.edumatrix-indonesia.com/images/images-cta.webp";
+
+  const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
+  const canonicalUrl =
+    kabupatenSlug && kotaSlug
+      ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/`
+      : baseUrl;
+
+  // --- Penyesuaian Judul dan Deskripsi hanya dengan nama Kabupaten ---
+  const pageTitle = `📚 Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`;
+  const descriptionContent = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
+  const ogTitle = `Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`; // Tidak ada emoji di OG title
+  const ogDescription = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
+  const twitterTitle = `Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`;
+  const twitterDescription = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
+  // --- Akhir Penyesuaian ---
+
+  const ogImageAlt = `les privat olimpiade ${dynamicKabupatenName}`;
+  const articleTags = [
+    "les privat",
+    dynamicKabupatenName.toLowerCase(),
+    "olimpiade",
+    "bimbel",
+    "ksn",
+    "imo",
+    "jismo",
+    "iso",
+    "sd",
+    "smp",
+    "sma",
+    "edumatrix indonesia",
+  ];
 
   return (
     <div className="overflow-hidden">
       <Helmet>
+        {/* Basic SEO Meta Tags */}
         <title>{pageTitle}</title>
-        <meta property="og:url" content={window.location.href} />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href={window.location.href} />
-        <meta name="description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="article" />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta name="description" content={descriptionContent} />
         <meta
           name="keywords"
-          content={`bimbel di ${nameKabupatenKota}, les privat di ${nameKabupatenKota}, pendidikan di ${nameKabupatenKota}, program bimbingan belajar`}
+          content={`bimbel di ${dynamicKabupatenName}, les privat OSN ${dynamicKabupatenName}, Olimpiade Sains Nasional ${dynamicKabupatenName}, IMO ${dynamicKabupatenName}, KSN ${dynamicKabupatenName}, bimbingan belajar ${dynamicKabupatenName}, les privat SD SMP SMA ${dynamicKabupatenName}, guru privat ${dynamicKabupatenName}, Edumatrix Indonesia ${dynamicKabupatenName}`}
         />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={description} />
         <meta
-          property="og:image"
-          content="https://olimpiade.edumatrix-indonesia.com/images/hero-image-kabupaten-page.webp"
+          name="robots"
+          content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
         />
-        <meta property="og:url" content={window.location.href} />
-        <meta
-          name="twitter:card"
-          content="https://olimpiade.edumatrix-indonesia.com/images/image-preview-landing-page.webp"
-        />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={description} />
-        <meta
-          name="twitter:image"
-          content="https://olimpiade.edumatrix-indonesia.com/images/hero-image-kabupaten-page.webp"
-        />
+
+        {/* Open Graph Tags (for social media sharing) */}
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={ogDescription} />
+        <meta property="og:image" content={ogTwitterImage} />
+        <meta property="og:image:secure_url" content={ogTwitterImage} />
+        <meta property="og:image:width" content="800" />
+        <meta property="og:image:height" content="600" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta property="og:image:type" content="image/webp" />
+        <meta property="og:locale" content="id_ID" />
+        {articleTags.map((tag) => (
+          <meta key={tag} property="og:article:tag" content={tag} />
+        ))}
+        <meta property="article:section" content="Olimpiade" />
+
+        {/* Twitter Card Tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={twitterTitle} />
+        <meta name="twitter:description" content={twitterDescription} />
+        <meta name="twitter:image" content={ogTwitterImage} />
+
+        {/* Schema Markup (JSON-LD) - BreadcrumbList */}
+        <script type="application/ld+json">
+          {`
+            {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BreadcrumbList",
+                  "@id": "${canonicalUrl}#breadcrumb",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": "1",
+                      "item": {
+                        "@id": "${baseUrl}",
+                        "name": "Home"
+                      }
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": "2",
+                      "item": {
+                        "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/",
+                        "name": "${dynamicKotaName}"
+                      }
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": "3",
+                      "item": {
+                        "@id": "${canonicalUrl}",
+                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          `}
+        </script>
       </Helmet>
-
-      {/* Hero kabupaten */}
       <HeroKabupaten kotaKabupatenData={kotaKabupatenData} />
-
+      <JumlahSiswa />
       <Features />
-
-      <CarouselHight />
-
-      {/* program */}
       <Program />
-
-      {/* tingkat pendidikan */}
+      <YouTubeShortEmbed />
+      <div>
+        <div className=" block md:hidden">
+          <CarouselHight />
+        </div>
+        <div className=" hidden md:block">
+          <CustomCarousel />
+        </div>
+      </div>
+      <Program />
       <TingkatPendidikan />
-
-      {/* metode belajar */}
       <Pilihan />
-
-      {/* Mengapa harus kami */}
       <MengapaHarusEdumatrix />
-
-      {/* Pengajar */}
       <Pengajar />
-
-      {/* succes story */}
-      <SuccessStory />
-
-      {/* asal sekolah siswa */}
+      <Gallery />
+      <SuccessStorySlider />
+      <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
-
       <SekolahSiswa />
-
-      {/* Kabupaten🌄 */}
       <KecamatanList />
-
-      {/* promo */}
+      <ImpactStatisticsOSN />
+      <Accordion />
       <Promo />
-
-      {/* contact cs */}
       <ContactCs />
-
-      {/* media massa */}
       <MediaMassa />
     </div>
   );

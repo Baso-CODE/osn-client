@@ -1,21 +1,10 @@
-import { useEffect, useState } from "react";
+/* eslint-disable react/prop-types */
 import Tilt from "react-parallax-tilt";
-import { getSingleContactCsIsDeleted } from "../../../request/contact/getSingleIsDeletedContactCs";
+import { selectContactCsData } from "../../../lib/features/contactCsSlice";
+import { useAppSelector } from "../../../lib/hooks";
 
 const Hero = () => {
-  const [loopContactData, setLoopContactData] = useState(null);
-
-  useEffect(() => {
-    const fetchContactData = async () => {
-      try {
-        const response = await getSingleContactCsIsDeleted();
-        setLoopContactData(response?.data);
-      } catch (error) {
-        console.error("Error fetching contact data:", error);
-      }
-    };
-    fetchContactData();
-  }, []);
+  const contactData = useAppSelector(selectContactCsData);
   return (
     <section className="relative bg-[#04397D] flex items-center justify-center">
       <div className="py-24 px-2 mt-16 text-white max-w-[1240px] xl:h-screen lg:h-[55vh] ">
@@ -27,7 +16,6 @@ const Hero = () => {
               Butuh persiapan lebih
             </h1>
 
-            {/* Ubah dari h1 ke h2, namun tampilan tetap sama */}
             <h2
               data-aos="fade-down"
               aria-hidden="true"
@@ -52,10 +40,10 @@ const Hero = () => {
 
             <button
               data-aos="fade-up"
-              className="z-50 font-desc bg-[#F68507] hover:bg-[#04397D] px-3 py-1 hover:text-yellow-500 text-[#FFFFFF] font-bold text-[16px] rounded-md shadow-2xl">
+              className="z-50 font-desc bg-[#F68507] hover:bg-[#f7eeda] px-3 py-1 hover:text-yellow-500 text-[#FFFFFF] font-bold text-[16px] rounded-md shadow-2xl">
               <a
                 className="flex items-center cursor-pointer z-10 "
-                href={loopContactData?.link_cta}
+                href={contactData?.link_cta}
                 target="_blank"
                 rel="noopener noreferrer">
                 Daftar Sekarang
