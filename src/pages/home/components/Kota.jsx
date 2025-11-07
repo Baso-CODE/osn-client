@@ -37,7 +37,7 @@ const Kota = () => {
 
   return (
     <section className="bg-gradient-to-br from-[#0a3977] to-[#104a8b] py-16 sm:py-20 lg:py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+      <div className="container mx-auto items-center max-w-[1240px]">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight drop-shadow-lg mb-4">
             Jangkauan Kami di Seluruh Indonesia
@@ -66,24 +66,34 @@ const Kota = () => {
             Gagal memuat data: {error}
           </div>
         ) : kotaList.length > 0 ? (
-          <div className="p-4 sm:p-6 lg:p-8 bg-white bg-opacity-10 backdrop-blur-md rounded-2xl shadow-xl border border-white border-opacity-20">
-            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">
-              Pilih Kotamu
-            </h3>
-            <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 lg:gap-5">
-              {kotaList.map((kota) => (
-                <li key={kota.slug || kota.id} className="w-full">
-                  <Link
-                    to={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kota.slug}`}
-                    className="flex items-center justify-center h-full text-white cursor-pointer text-center font-semibold 
-                               bg-white bg-opacity-15 hover:bg-opacity-25 transition-all duration-300 ease-in-out 
-                               rounded-lg py-3 px-2 sm:py-4 sm:px-3 border border-white border-opacity-20 hover:border-opacity-50
-                               shadow-md hover:shadow-lg transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-75">
-                    {kota.nama_kota}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className=" md:px-0 px-4 w-full">
+            <div className="p-4 bg-white bg-opacity-10 backdrop-blur-md rounded-2xl shadow-xl border border-white border-opacity-20">
+              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">
+                Pilih Kotamu
+              </h3>
+              <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 lg:gap-5">
+                {kotaList.map((kota) => (
+                  <li key={kota.slug || kota.id} className="w-full">
+                    <Link
+                      to={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kota.slug}`}
+                      className="group relative inline-flex h-12 w-full items-center justify-center overflow-hidden 
+                             rounded-lg border border-white border-opacity-20 bg-white bg-opacity-15 px-4 text-white text-xs
+                             font-semibold shadow-md hover:shadow-lg transform hover:scale-[1.02] whitespace-nowrap  text-ellipsis
+                             transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 
+                             focus:ring-white focus:ring-opacity-75">
+                      <span className="relative inline-flex overflow-hidden">
+                        <div className="absolute origin-bottom transition duration-500 [transform:translateX(-150%)_skewX(33deg)] group-hover:[transform:translateX(0)_skewX(0deg)]">
+                          {kota.nama_kota}
+                        </div>
+                        <div className="transition duration-500 [transform:translateX(0%)_skewX(0deg)] group-hover:[transform:translateX(150%)_skewX(33deg)]">
+                          {kota.nama_kota}
+                        </div>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         ) : (
           <div className="text-center text-white text-xl p-8">

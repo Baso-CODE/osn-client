@@ -9,7 +9,7 @@ const AsalSekolahSiswaEdumatrix = () => {
             Asal Sekolah Siswa Edumatrix
           </h2>
           <div className="bg-white text-[#676767] rounded-lg overflow-auto max-h-[560px] p-6 shadow-md custom-scrollbar">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3  gap-1">
               {schools.map((school, index) => (
                 <div
                   key={index}

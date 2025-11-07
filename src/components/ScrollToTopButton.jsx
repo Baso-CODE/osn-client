@@ -33,7 +33,7 @@ const ScrollToTopButton = () => {
         <button
           type="button"
           onClick={scrollToTop}
-          className="fixed bottom-20 lg:bottom-20 xl:left-[10.5%] lg:left-[6.6%] md:left-[%] left-[3.5%] bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-500 transition duration-300 ease-in-out z-50">
+          className="fixed bottom-20 lg:bottom-20 xl:left-[10.5%] lg:left-[6.6%] md:left-[%] left-[3.5%] bg-[#04397d] text-white p-3 rounded-full shadow-lg hover:bg-blue-500 transition duration-300 ease-in-out z-50">
           <FiArrowUp size={24} /> {/* Use the icon instead of the text arrow */}
         </button>
       )}

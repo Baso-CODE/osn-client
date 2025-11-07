@@ -105,13 +105,13 @@ const JumlahSiswa = () => {
                     Edumatrix Siap Membantumu Menjadi Sang Juara
                   </h2>
                 </div>
-                <p className=" mb-4 text-[#111827] font-desc text-[15px] md:text-[16px]  leading-5 font-medium opacity-90 ">
+                <p className=" mb-4 text-[#374151] font-desc text-[15px] md:text-[16px]  leading-5 font-medium opacity-90 ">
                   Di Edumatrix Indonesia, kami berkomitmen untuk membantu kamu
                   meraih puncak kesuksesan. Dengan program pelatihan yang
                   dirancang khusus, kami menyediakan alat dan dukungan yang kamu
                   butuhkan untuk menjadi juara di berbagai bidang.
                 </p>
-                <p className=" mb-8 text-[#111827] font-desc text-[15px] md:text-[16px]  leading-5 font-medium opacity-90 ">
+                <p className=" mb-8 text-[#374151] font-desc text-[15px] md:text-[16px]  leading-5 font-medium opacity-90 ">
                   Dari bimbingan intensif hingga strategi belajar yang efektif,
                   setiap langkahmu bersama kami akan membawa kamu lebih dekat
                   menuju kemenangan. Kami percaya pada potensi setiap individu

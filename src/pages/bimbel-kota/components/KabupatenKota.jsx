@@ -4,6 +4,8 @@ import { getKotaBySlug } from "../../../request/kota/getKotaBySlugRequest";
 
 const KabupatenKota = () => {
   const { kotaSlug } = useParams();
+  // Dummy data untuk testing
+
   const [kabupatenList, setKabupatenList] = useState([]);
   const kotaName = kotaSlug.replace(/-/g, " ");
 
@@ -27,7 +29,7 @@ const KabupatenKota = () => {
 
   return (
     <div className=" bg-[#04397D]  flex items-center justify-center ">
-      <div className="container mx-auto flex flex-col items-center p-4 max-w-[1240px] my-6">
+      <div className="container mx-auto flex flex-col items-center max-w-[1240px] my-6">
         <div className=" relative flex justify-center">
           <img
             loading="eager"
@@ -42,24 +44,34 @@ const KabupatenKota = () => {
         <h2 className="text-white text-3xl font-bold my-6  text-center uppercase tracking-wide shadow-md bg-gradient-to-r from-blue-400 to-indigo-500 p-2 rounded-lg">
           {kotaName}
         </h2>
-        <div className="p-4 sm:p-6 lg:p-8 bg-white bg-opacity-10 backdrop-blur-md rounded-2xl shadow-xl border border-white border-opacity-20">
-          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">
-            Pilih Kotamu
-          </h3>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-3 sm:gap-4 lg:gap-5 w-full">
-            {kabupatenList.map((kabupaten) => (
-              <li key={kabupaten.slug || kabupaten.id} className="w-full">
-                <Link
-                  to={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupaten.slug}`}
-                  className="flex items-center justify-center h-full text-white cursor-pointer text-center font-semibold 
-                               bg-white bg-opacity-15 hover:bg-opacity-25 transition-all duration-300 ease-in-out 
-                               rounded-lg py-3 px-2 sm:py-4 sm:px-3 border border-white border-opacity-20 hover:border-opacity-50
-                               shadow-md hover:shadow-lg transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-75">
-                  {kabupaten.nama_kota_kabupaten}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className=" md:px-0 px-4 w-full">
+          <div className="p-4 w-full  bg-white bg-opacity-10 backdrop-blur-md rounded-2xl shadow-xl border border-white border-opacity-20">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6 text-center">
+              Pilih Kabupaten
+            </h3>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 lg:gap-5">
+              {kabupatenList.map((kabupaten) => (
+                <li key={kabupaten.slug || kabupaten.id} className="w-full">
+                  <Link
+                    to={`/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupaten.slug}`}
+                    className="group relative inline-flex h-12 w-full items-center justify-center overflow-hidden 
+                             rounded-lg border border-white border-opacity-20 bg-white bg-opacity-15 px-4 text-white text-xs
+                             font-semibold shadow-md hover:shadow-lg transform hover:scale-[1.02] whitespace-nowrap  text-ellipsis
+                             transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 
+                             focus:ring-white focus:ring-opacity-75">
+                    <span className="relative inline-flex overflow-hidden">
+                      <div className="absolute origin-bottom transition duration-500 [transform:translateX(-150%)_skewX(33deg)] group-hover:[transform:translateX(0)_skewX(0deg)]">
+                        {kabupaten.nama_kota_kabupaten}
+                      </div>
+                      <div className="transition duration-500 [transform:translateX(0%)_skewX(0deg)] group-hover:[transform:translateX(150%)_skewX(33deg)]">
+                        {kabupaten.nama_kota_kabupaten}
+                      </div>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </div>
