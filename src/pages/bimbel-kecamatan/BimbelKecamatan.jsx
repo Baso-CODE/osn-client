@@ -11,6 +11,7 @@ import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import MediaMassa from "../../components/MediaMassa";
+import PaketBelajarOsn from "../../components/PaketBelajar";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
@@ -24,6 +25,8 @@ import Program from "../home/components/Program";
 import Promo from "../home/components/Promo";
 import TingkatPendidikan from "../home/components/TingkatPendidikan";
 import HeroKecamatan from "./components/HeroKecamatan";
+import KelurahanList from "./components/ListKelurahan";
+import ListSiswaOSN from "../../components/ListSiswaOSN";
 
 const BimbelKecamatan = () => {
   const { kotaSlug, kabupatenSlug, kecamatanSlug } = useParams();
@@ -184,9 +187,11 @@ const BimbelKecamatan = () => {
       </Helmet>
       <HeroKecamatan dataKecamatan={dataKecamatan} />
       <JumlahSiswa />
+      <ListSiswaOSN />
       <Features />
       <Program />
       <YouTubeShortEmbed />
+      <PaketBelajarOsn />
       <div>
         <div className=" block md:hidden">
           <CarouselHight />
@@ -195,7 +200,6 @@ const BimbelKecamatan = () => {
           <CustomCarousel />
         </div>
       </div>
-
       <TingkatPendidikan />
       <Pilihan />
       <MengapaHarusEdumatrix />
@@ -205,6 +209,7 @@ const BimbelKecamatan = () => {
       <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
       <SekolahSiswa />
+      <KelurahanList />
       <ImpactStatisticsOSN />
       <Accordion />
       <Promo />

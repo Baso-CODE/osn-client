@@ -22,6 +22,8 @@ import TingkatPendidikan from "./components/TingkatPendidikan";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
+import PaketBelajarOsn from "../../components/PaketBelajar";
+import ListSiswaOSN from "../../components/ListSiswaOSN";
 
 const Home = () => {
   const currentUrl =
@@ -80,11 +82,12 @@ const Home = () => {
         />
         <meta name="twitter:image" content={ogImage} />
       </Helmet>
-
       <Hero />
       <JumlahSiswa />
+      <ListSiswaOSN />
       <Program />
       <YouTubeShortEmbed />
+      <PaketBelajarOsn />
       <div>
         <div className=" block md:hidden">
           <CarouselHight />

@@ -64,14 +64,6 @@ const SuccessStorySlider = () => {
               </div>
             ))}
           </Marquee>
-          <div>
-            <img
-              src="/images/daftar-siswa-edumatrix-osn-2024-2025.webp"
-              alt="Daftar Siswa Edumatrix OSN 2024-2025"
-              className="rounded-xl"
-              loading="lazy"
-            />
-          </div>
         </div>
       </div>
     </section>

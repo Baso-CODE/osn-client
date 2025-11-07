@@ -26,6 +26,8 @@ import CustomCarousel from "../../components/Carousel";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import Accordion from "../../components/AccordionFAQ";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
+import PaketBelajarOsn from "../../components/PaketBelajar";
+import ListSiswaOSN from "../../components/ListSiswaOSN";
 
 const BimbelKabupaten = () => {
   const { kotaSlug, kabupatenSlug } = useParams();
@@ -137,49 +139,141 @@ const BimbelKabupaten = () => {
         {/* Schema Markup (JSON-LD) - BreadcrumbList */}
         <script type="application/ld+json">
           {`
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "${canonicalUrl}#breadcrumb",
+          "itemListElement": [
             {
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
-                  "itemListElement": [
-                    {
-                      "@type": "ListItem",
-                      "position": "1",
-                      "item": {
-                        "@id": "${baseUrl}",
-                        "name": "Home"
-                      }
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": "2",
-                      "item": {
-                        "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/",
-                        "name": "${dynamicKotaName}"
-                      }
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": "3",
-                      "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
-                      }
-                    }
-                  ]
-                }
-              ]
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@id": "${baseUrl}",
+                "name": "Home"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-terbaik", 
+                "name": "Bimbel & Les Privat Olimpiade"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/",
+                "name": "Bimbel Olimpiade di ${dynamicKotaName}"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@id": "${canonicalUrl}",
+                "name": "Les Privat Olimpiade di ${dynamicKabupatenName}"
+              }
             }
-          `}
+          ]
+        },
+
+        {
+          "@type": "EducationalOrganization",
+          "@id": "${canonicalUrl}#organization",
+          "name": "Edumatrix Indonesia",
+          "description": "Edumatrix Indonesia adalah penyedia Les Privat Olimpiade (OSN, KSN, IMO, ISO) terbaik di ${dynamicKabupatenName}. Dibimbing oleh peraih medali olimpiade berpengalaman.",
+          "url": "${baseUrl}",
+          "areaServed": "${dynamicKabupatenName}", 
+          "sameAs": [
+            "${baseUrl}",
+            "https://www.instagram.com/edumatrix.indonesia/", 
+            "https://www.youtube.com/@EdumatrixIndonesia" 
+          ],
+          "brand": {
+            "@type": "Brand",
+            "name": "Edumatrix Indonesia",
+            "logo": "https://olimpiade.edumatrix-indonesia.com/images/logo.png" 
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+62-857-1221-7876", 
+            "contactType": "Customer Service",
+            "areaServed": "ID",
+            "availableLanguage": ["Indonesian", "English"]
+          },
+          "keywords": "${articleTags.join(", ")}"
+        },
+
+        {
+          "@type": "WebPage",
+          "@id": "${canonicalUrl}#webpage",
+          "url": "${canonicalUrl}",
+          "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}", 
+          "inLanguage": "id-ID",
+          "description": "${descriptionContent}",
+          "isPartOf": { "@id": "${baseUrl}" },
+          "about": { "@id": "${canonicalUrl}#organization" },
+          "mainEntity": {
+            "@type": "Service",
+            "name": "Les Privat Olimpiade (OSN/KSN) di ${dynamicKabupatenName}",
+            "provider": { "@id": "${canonicalUrl}#organization" },
+            "serviceType": "Bimbingan Belajar Olimpiade Sains",
+            "areaServed": "${dynamicKabupatenName}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "IDR",
+              "availability": "https://schema.org/InStock",
+              "url": "${canonicalUrl}"
+            }
+          }
+        },
+
+        {
+          "@type": "FAQPage",
+          "@id": "${canonicalUrl}#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Bagaimana cara mendaftar Les Privat Olimpiade di ${dynamicKabupatenName}?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Anda bisa mendaftar dengan menghubungi Customer Service Edumatrix Indonesia melalui WhatsApp yang tertera di website. Kami akan memproses pendaftaran dan mencocokkan tutor terbaik di wilayah ${dynamicKabupatenName}."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Jenjang pendidikan apa saja yang dilayani Edumatrix di ${dynamicKabupatenName}?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Kami melayani bimbingan Olimpiade untuk siswa SD, SMP, dan SMA/Sederajat di ${dynamicKabupatenName}, mempersiapkan mereka dari tingkat sekolah, kabupaten, hingga nasional."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah tutor dapat datang ke rumah siswa di ${dynamicKabupatenName}?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, kami menawarkan opsi Les Privat Tatap Muka (guru datang ke rumah) maupun Les Privat Online. Pilihan ini disesuaikan dengan ketersediaan guru di area ${dynamicKabupatenName} dan preferensi siswa."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  `}
         </script>
       </Helmet>
       <HeroKabupaten kotaKabupatenData={kotaKabupatenData} />
       <JumlahSiswa />
-      <Features />
+      <ListSiswaOSN />
       <Program />
+      <Features />
       <YouTubeShortEmbed />
+      <PaketBelajarOsn />
       <div>
         <div className=" block md:hidden">
           <CarouselHight />
@@ -188,7 +282,6 @@ const BimbelKabupaten = () => {
           <CustomCarousel />
         </div>
       </div>
-      <Program />
       <TingkatPendidikan />
       <Pilihan />
       <MengapaHarusEdumatrix />

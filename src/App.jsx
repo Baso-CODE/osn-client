@@ -1,11 +1,11 @@
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { useEffect } from "react"; // Tambahkan useState jika masih ada state lokal yang digunakan
+import { useEffect } from "react";
 import ReactGA from "react-ga";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Floatingcta from "./components/FloatingCTA";
 import FooterEduMatrix from "./components/FooterEduMatrix";
-// <-- Pastikan path ini benar untuk navLinks
+
 import BottomNavigationBarOSN from "./components/Navbar/BottomNavigationBarOSN";
 import { navLinks } from "./components/Navbar/NavLink";
 import ResponsiveNav from "./components/Navbar/ResponsiveNav";
@@ -16,6 +16,7 @@ import About from "./pages/about/About";
 import ScrollToTop from "./pages/about/components/ScrollToTop";
 import BimbelKabupaten from "./pages/bimbel-kabupaten/BimbelKabupaten";
 import BimbelKecamatan from "./pages/bimbel-kecamatan/BimbelKecamatan";
+import BimbelKelurahan from "./pages/bimbel-kelurahan/BimbelKelurahan";
 import BimbelKota from "./pages/bimbel-kota/BimbelKota";
 import BlogPage from "./pages/blog/BlogPage";
 import DetailBlogArticleWithQuill from "./pages/blog/components/DetailBlogWithQuill";
@@ -77,6 +78,10 @@ function App() {
         <Route
           path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug/:kecamatanSlug"
           element={<BimbelKecamatan />}
+        />
+        <Route
+          path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug/:kecamatanSlug/:kelurahanSlug"
+          element={<BimbelKelurahan />}
         />
         <Route path="*" element={<Home />} />
       </Routes>

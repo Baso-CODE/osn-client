@@ -22,7 +22,7 @@ const CarouselHight = () => {
   };
 
   return (
-    <div className="pt-10 pb-8">
+    <div className="">
       <div className=" max-w-[1240px] px-2  mx-auto">
         <Carousel
           responsive={responsive}
