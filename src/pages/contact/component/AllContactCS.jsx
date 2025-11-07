@@ -53,19 +53,6 @@ const AllContactCS = () => {
               ))}
             </div>
           </div>
-<<<<<<< HEAD
-          <div className="lg:w-1/2 md:mt-0 mt-5 flex justify-center relative">
-            <img
-              loading="eager"
-              src="/images/heroContact.webp"
-              alt="Edumatrix Indonesia - Solusi Terbaik untuk Bimbingan Belajar dan Konsultasi Pendidikan. Hubungi Kami Sekarang untuk Informasi Lebih Lanjut!"
-              className="w-auto h-[70%] object-cover"
-            />
-
-            {/* <div className="absolute bottom-0 left-0 right-0 h-[100px] bg-gradient-to-t from-[#04397D] to-transparent rounded-b-md"></div> */}
-          </div>
-=======
->>>>>>> 9ba0a7dceed29522dbface83a3fd8596c9b658c4
         </div>
       </div>
     </>
