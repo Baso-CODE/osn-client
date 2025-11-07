@@ -139,58 +139,148 @@ const BimbelKelurahan = () => {
         {/* Schema Markup (JSON-LD) - BreadcrumbList */}
         <script type="application/ld+json">
           {`
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "${canonicalUrl}#breadcrumb",
+          "itemListElement": [
             {
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "BreadcrumbList",
-                  "@id": "${canonicalUrl}#breadcrumb",
-                  "itemListElement": [
-                    {
-                      "@type": "ListItem",
-                      "position": "1",
-                      "item": {
-                        "@id": "${baseUrl}",
-                        "name": "Home"
-                      }
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": "2",
-                      "item": {
-                        "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/", // Link ke halaman Kota
-                        "name": "${dynamicKotaName}"
-                      }
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": "3",
-                      "item": {
-                        "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/", // Link ke halaman Kabupaten
-                        "name": "${dynamicKabupatenName}"
-                      }
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": "4",
-                      "item": {
-                        "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}", //Link ke halaman Kecamatan
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
-                      }
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": "5",
-                      "item": {
-                        "@id": "${canonicalUrl}",
-                        "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}"
-                      }
-                    }
-                  ]
-                }
-              ]
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@id": "${baseUrl}",
+                "name": "Home"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-terbaik", 
+                "name": "Bimbel & Les Privat Olimpiade"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/",
+                "name": "Olimpiade di ${dynamicKotaName}"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/",
+                "name": "Olimpiade di ${dynamicKabupatenName}"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}/", 
+                "name": "Olimpiade di ${dynamicKecamatanName}"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@id": "${canonicalUrl}",
+                "name": "Les Privat Olimpiade di ${dynamicKelurahanName}"
+              }
             }
-          `}
+          ]
+        },
+
+        {
+          "@type": "EducationalOrganization",
+          "@id": "${canonicalUrl}#organization",
+          "name": "Edumatrix Indonesia",
+          "description": "Edumatrix Indonesia adalah penyedia Les Privat Olimpiade (OSN, KSN, IMO, ISO) terbaik di ${dynamicKelurahanName}, ${dynamicKecamatanName}. Dibimbing oleh peraih medali olimpiade berpengalaman.",
+          "url": "${baseUrl}",
+          "areaServed": "${dynamicKelurahanName}, ${dynamicKecamatanName}", 
+          "sameAs": [
+            "${baseUrl}",
+            "https://www.instagram.com/edumatrix.indonesia/", 
+            "https://www.youtube.com/@EdumatrixIndonesia" 
+          ],
+          "brand": {
+            "@type": "Brand",
+            "name": "Edumatrix Indonesia",
+            "logo": "${baseUrl}/images/logo-edumatrix.webp" 
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+62-821-7414-4728", 
+            "contactType": "Customer Service",
+            "areaServed": "ID",
+            "availableLanguage": ["Indonesian","English"]
+          },
+          "keywords": "${articleTags.join(", ")}"
+        },
+
+        {
+          "@type": "WebPage",
+          "@id": "${canonicalUrl}#webpage",
+          "url": "${canonicalUrl}",
+          "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}", 
+          "inLanguage": "id-ID",
+          "description": "${descriptionContent}",
+          "isPartOf": { "@id": "${baseUrl}" },
+          "about": { "@id": "${canonicalUrl}#organization" },
+          "mainEntity": {
+            "@type": "Service",
+            "name": "Les Privat Olimpiade (OSN/KSN) di ${dynamicKelurahanName}",
+            "provider": { "@id": "${canonicalUrl}#organization" },
+            "serviceType": "Bimbingan Belajar Olimpiade Sains",
+            "areaServed": "${dynamicKelurahanName}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "IDR",
+              "availability": "https://schema.org/InStock",
+              "url": "${canonicalUrl}"
+            }
+          }
+        },
+
+        {
+          "@type": "FAQPage",
+          "@id": "${canonicalUrl}#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Apakah Les Privat Olimpiade Edumatrix dapat dijangkau di Kelurahan ${dynamicKelurahanName}?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, Edumatrix Indonesia melayani Les Privat Tatap Muka (guru datang ke rumah) maupun Les Privat Online untuk siswa di seluruh wilayah Kelurahan ${dynamicKelurahanName}. Kami memastikan guru profesional tersedia di lokasi Anda."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Bagaimana kualifikasi guru Olimpiade di ${dynamicKelurahanName}?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Guru-guru kami adalah lulusan PTN ternama dan sebagian besar merupakan peraih medali Olimpiade Sains Nasional (OSN/KSN), memiliki strategi pengajaran yang terbukti efektif untuk kompetisi Olimpiade."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Materi apa yang dipelajari dalam bimbingan Olimpiade?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Materi mencakup bidang-bidang kompetisi Olimpiade seperti Matematika, Fisika, Kimia, Biologi, dan bidang lainnya, disesuaikan dengan jenjang SD, SMP, atau SMA serta tingkat kesulitan OSN, KSN, IMO, dan ISO."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  `}
         </script>
       </Helmet>
       <HeroKelurahan dataKelurahan={dataKelurahan} />
