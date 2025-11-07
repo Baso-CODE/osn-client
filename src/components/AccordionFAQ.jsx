@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
-// src/components/Accordion.js
+
 import { useRef, useState } from "react";
-// import { AccordionData } from "../pages/home/data/AccrodionFAQData";
+
 import { useEffect } from "react";
 import { getAllFAQIsDeleted } from "../request/faq/getAllIsDeletedFAQ";
 
@@ -41,7 +41,7 @@ const AccordionFAQ = ({ title, content }) => {
         style={{
           maxHeight: isOpen ? `${contentRef.current.scrollHeight}px` : "0px",
         }}>
-        <div className="p-4 font-medium text-gray-800 bg-white font-desc">
+        <div className="p-4 font-medium text-white bg-[#0f4787] font-desc rounded-b-lg">
           {content}
         </div>
       </div>
@@ -68,7 +68,7 @@ const Accordion = () => {
   return (
     <>
       <div className="w-full bg-white px-2 pt-8">
-        <div className="max-w-[1240px] min-h-screen md:min-h-[80vh] xl:min-h-screen flex flex-col items-center mx-auto">
+        <div className="max-w-[1240px] min-h-screen md:min-h-[60vh] xl:min-h-screen flex flex-col items-center mx-auto">
           <div className=" mt-8">
             <h2 className="text-2xl md:text-3xl font-title lg:text-4xl font-bold mb-8 text-center text-[#133B79]">
               Frequently Ask Question

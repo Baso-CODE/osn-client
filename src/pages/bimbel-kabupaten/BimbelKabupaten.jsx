@@ -7,7 +7,6 @@ import Pengajar from "../home/components/Pengajar";
 import Pilihan from "../home/components/Pilihan";
 import Program from "../home/components/Program";
 import Promo from "../home/components/Promo";
-import SuccessStory from "../home/components/SuccesStory";
 import TingkatPendidikan from "../home/components/TingkatPendidikan";
 import HeroKabupaten from "./components/HeroKabupaten";
 import KecamatanList from "./components/ListKecamatan";
@@ -19,100 +18,284 @@ import MediaMassa from "../../components/MediaMassa";
 import { useEffect } from "react";
 import { getKabupatenKotaBySlugUseSEO } from "../../request/kabupaten/geKotaKabupatenBySlugUseSEO";
 import { useState } from "react";
+import JumlahSiswa from "../home/components/JumlahSiswa";
+import Gallery from "../home/components/Gallery";
+import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
+import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import CustomCarousel from "../../components/Carousel";
+import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
+import Accordion from "../../components/AccordionFAQ";
+import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
+import PaketBelajarOsn from "../../components/PaketBelajar";
+import ListSiswaOSN from "../../components/ListSiswaOSN";
 
 const BimbelKabupaten = () => {
-  const { kabupatenSlug } = useParams();
-  const [kotaKabupatenData, setKotaKabupatenData] = useState([]);
-  const nameKabupatenKota =
-    kotaKabupatenData.nama_kota_kabupaten || "kabupaten";
+  const { kotaSlug, kabupatenSlug } = useParams();
+  const [kotaKabupatenData, setKotaKabupatenData] = useState(null);
+
+  const formatSlugToTitle = (slug) => {
+    return slug
+      ? slug
+          .split("-")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" ")
+      : "";
+  };
+
+  const dynamicKotaName = formatSlugToTitle(kotaSlug) || "Indonesia"; // Tetap ambil untuk breadcrumb
+  const dynamicKabupatenName = formatSlugToTitle(kabupatenSlug) || "Indonesia";
 
   useEffect(() => {
-    const fetchKotaData = async () => {
+    const fetchKabupatenData = async () => {
       try {
         const result = await getKabupatenKotaBySlugUseSEO(kabupatenSlug);
         setKotaKabupatenData(result.data);
       } catch (error) {
-        console.error("Error fetching kota data:", error);
+        console.error("Error fetching kabupaten data:", error);
+        setKotaKabupatenData({});
       }
     };
 
-    fetchKotaData();
+    if (kabupatenSlug) {
+      fetchKabupatenData();
+    } else {
+      setKotaKabupatenData({});
+    }
   }, [kabupatenSlug]);
 
-  const pageTitle = `Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN SD-SMP-SMA di ${nameKabupatenKota} Terbaik #1 Edumatrix Indonesia`;
-  const description = `Jasa Bimbel dan Les Privat OSN, IMO, JISMO, & ISO KSN untuk SD - SMP - SMA di ${nameKabupatenKota}, dibimbing oleh Pengajar Muda dan Berpengalaman #1 Terbaik Edumatrix Indonesia`;
+  const ogTwitterImage =
+    "https://olimpiade.edumatrix-indonesia.com/images/images-cta.webp";
+
+  const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
+  const canonicalUrl =
+    kabupatenSlug && kotaSlug
+      ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/`
+      : baseUrl;
+
+  // --- Penyesuaian Judul dan Deskripsi hanya dengan nama Kabupaten ---
+  const pageTitle = `📚 Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`;
+  const descriptionContent = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
+  const ogTitle = `Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`; // Tidak ada emoji di OG title
+  const ogDescription = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
+  const twitterTitle = `Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`;
+  const twitterDescription = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
+  // --- Akhir Penyesuaian ---
+
+  const ogImageAlt = `les privat olimpiade ${dynamicKabupatenName}`;
+  const articleTags = [
+    "les privat",
+    dynamicKabupatenName.toLowerCase(),
+    "olimpiade",
+    "bimbel",
+    "ksn",
+    "imo",
+    "jismo",
+    "iso",
+    "sd",
+    "smp",
+    "sma",
+    "edumatrix indonesia",
+  ];
 
   return (
     <div className="overflow-hidden">
       <Helmet>
+        {/* Basic SEO Meta Tags */}
         <title>{pageTitle}</title>
-        <meta property="og:url" content={window.location.href} />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href={window.location.href} />
-        <meta name="description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="article" />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta name="description" content={descriptionContent} />
         <meta
           name="keywords"
-          content={`bimbel di ${nameKabupatenKota}, les privat di ${nameKabupatenKota}, pendidikan di ${nameKabupatenKota}, program bimbingan belajar`}
+          content={`bimbel di ${dynamicKabupatenName}, les privat OSN ${dynamicKabupatenName}, Olimpiade Sains Nasional ${dynamicKabupatenName}, IMO ${dynamicKabupatenName}, KSN ${dynamicKabupatenName}, bimbingan belajar ${dynamicKabupatenName}, les privat SD SMP SMA ${dynamicKabupatenName}, guru privat ${dynamicKabupatenName}, Edumatrix Indonesia ${dynamicKabupatenName}`}
         />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={description} />
         <meta
-          property="og:image"
-          content="https://olimpiade.edumatrix-indonesia.com/images/hero-image-kabupaten-page.webp"
+          name="robots"
+          content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
         />
-        <meta property="og:url" content={window.location.href} />
-        <meta
-          name="twitter:card"
-          content="https://olimpiade.edumatrix-indonesia.com/images/image-preview-landing-page.webp"
-        />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={description} />
-        <meta
-          name="twitter:image"
-          content="https://olimpiade.edumatrix-indonesia.com/images/hero-image-kabupaten-page.webp"
-        />
+
+        {/* Open Graph Tags (for social media sharing) */}
+        <meta property="og:title" content={ogTitle} />
+        <meta property="og:description" content={ogDescription} />
+        <meta property="og:image" content={ogTwitterImage} />
+        <meta property="og:image:secure_url" content={ogTwitterImage} />
+        <meta property="og:image:width" content="800" />
+        <meta property="og:image:height" content="600" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        <meta property="og:image:type" content="image/webp" />
+        <meta property="og:locale" content="id_ID" />
+        {articleTags.map((tag) => (
+          <meta key={tag} property="og:article:tag" content={tag} />
+        ))}
+        <meta property="article:section" content="Olimpiade" />
+
+        {/* Twitter Card Tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={twitterTitle} />
+        <meta name="twitter:description" content={twitterDescription} />
+        <meta name="twitter:image" content={ogTwitterImage} />
+
+        {/* Schema Markup (JSON-LD) - BreadcrumbList */}
+        <script type="application/ld+json">
+          {`
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "${canonicalUrl}#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@id": "${baseUrl}",
+                "name": "Home"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-terbaik", 
+                "name": "Bimbel & Les Privat Olimpiade"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@id": "${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/",
+                "name": "Bimbel Olimpiade di ${dynamicKotaName}"
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@id": "${canonicalUrl}",
+                "name": "Les Privat Olimpiade di ${dynamicKabupatenName}"
+              }
+            }
+          ]
+        },
+
+        {
+          "@type": "EducationalOrganization",
+          "@id": "${canonicalUrl}#organization",
+          "name": "Edumatrix Indonesia",
+          "description": "Edumatrix Indonesia adalah penyedia Les Privat Olimpiade (OSN, KSN, IMO, ISO) terbaik di ${dynamicKabupatenName}. Dibimbing oleh peraih medali olimpiade berpengalaman.",
+          "url": "${baseUrl}",
+          "areaServed": "${dynamicKabupatenName}", 
+          "sameAs": [
+            "${baseUrl}",
+            "https://www.instagram.com/edumatrix.indonesia/", 
+            "https://www.youtube.com/@EdumatrixIndonesia" 
+          ],
+          "brand": {
+            "@type": "Brand",
+            "name": "Edumatrix Indonesia",
+            "logo": "https://olimpiade.edumatrix-indonesia.com/images/logo.png" 
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+62-857-1221-7876", 
+            "contactType": "Customer Service",
+            "areaServed": "ID",
+            "availableLanguage": ["Indonesian", "English"]
+          },
+          "keywords": "${articleTags.join(", ")}"
+        },
+
+        {
+          "@type": "WebPage",
+          "@id": "${canonicalUrl}#webpage",
+          "url": "${canonicalUrl}",
+          "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}", 
+          "inLanguage": "id-ID",
+          "description": "${descriptionContent}",
+          "isPartOf": { "@id": "${baseUrl}" },
+          "about": { "@id": "${canonicalUrl}#organization" },
+          "mainEntity": {
+            "@type": "Service",
+            "name": "Les Privat Olimpiade (OSN/KSN) di ${dynamicKabupatenName}",
+            "provider": { "@id": "${canonicalUrl}#organization" },
+            "serviceType": "Bimbingan Belajar Olimpiade Sains",
+            "areaServed": "${dynamicKabupatenName}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "IDR",
+              "availability": "https://schema.org/InStock",
+              "url": "${canonicalUrl}"
+            }
+          }
+        },
+
+        {
+          "@type": "FAQPage",
+          "@id": "${canonicalUrl}#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Bagaimana cara mendaftar Les Privat Olimpiade di ${dynamicKabupatenName}?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Anda bisa mendaftar dengan menghubungi Customer Service Edumatrix Indonesia melalui WhatsApp yang tertera di website. Kami akan memproses pendaftaran dan mencocokkan tutor terbaik di wilayah ${dynamicKabupatenName}."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Jenjang pendidikan apa saja yang dilayani Edumatrix di ${dynamicKabupatenName}?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Kami melayani bimbingan Olimpiade untuk siswa SD, SMP, dan SMA/Sederajat di ${dynamicKabupatenName}, mempersiapkan mereka dari tingkat sekolah, kabupaten, hingga nasional."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah tutor dapat datang ke rumah siswa di ${dynamicKabupatenName}?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, kami menawarkan opsi Les Privat Tatap Muka (guru datang ke rumah) maupun Les Privat Online. Pilihan ini disesuaikan dengan ketersediaan guru di area ${dynamicKabupatenName} dan preferensi siswa."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  `}
+        </script>
       </Helmet>
-
-      {/* Hero kabupaten */}
       <HeroKabupaten kotaKabupatenData={kotaKabupatenData} />
-
-      <Features />
-
-      <CarouselHight />
-
-      {/* program */}
+      <JumlahSiswa />
+      <ListSiswaOSN />
       <Program />
-
-      {/* tingkat pendidikan */}
+      <Features />
+      <YouTubeShortEmbed />
+      <PaketBelajarOsn />
+      <div>
+        <div className=" block md:hidden">
+          <CarouselHight />
+        </div>
+        <div className=" hidden md:block">
+          <CustomCarousel />
+        </div>
+      </div>
       <TingkatPendidikan />
-
-      {/* metode belajar */}
       <Pilihan />
-
-      {/* Mengapa harus kami */}
       <MengapaHarusEdumatrix />
-
-      {/* Pengajar */}
       <Pengajar />
-
-      {/* succes story */}
-      <SuccessStory />
-
-      {/* asal sekolah siswa */}
+      <Gallery />
+      <SuccessStorySlider />
+      <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
-
       <SekolahSiswa />
-
-      {/* Kabupaten🌄 */}
       <KecamatanList />
-
-      {/* promo */}
+      <ImpactStatisticsOSN />
+      <Accordion />
       <Promo />
-
-      {/* contact cs */}
       <ContactCs />
-
-      {/* media massa */}
       <MediaMassa />
     </div>
   );

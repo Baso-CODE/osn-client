@@ -3,7 +3,7 @@ import Tilt from "react-parallax-tilt";
 
 const Features = () => {
   return (
-    <div className=" md:pt-[68px] md:pb-[68px] pt-7 pb-7 px-2 max-w-[1240px] ">
+    <div className=" md:pt-[68px] md:pb-[68px] pt-7 pb-7 mx-auto px-2 max-w-[1240px] ">
       <div className=" mt-8 grid grid-cols-1 xl:grid-cols-2 items-center gap-12 w-[100%] mx-auto">
         {/* image */}
         <Tilt>
@@ -30,30 +30,37 @@ const Features = () => {
           </div>
           {/* main heading */}
           <h3
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-title mt-8 font-bold md:leading-[3rem] lg:leading-[3.5rem] xl:leading-[3.9rem] text-[#04397d]"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-title mt-8 font-bold md:leading-[2rem] lg:leading-[3rem] xl:leading-[3rem] text-[#00317e]"
             data-aos="fade-left">
-            Menyediakan kursus online dan offline yang luar biasa
+            Belajar Jadi Lebih Mudah, Baik Online Maupun Tatap Muka
           </h3>
+
           <div className="mt-8 mb-6" data-aos="fade-up">
-            <h2 className="text-lg md:text-2xl text-black text-opacity-70 font-semibold font-title">
-              Kelebihan Metode Pembelajaran Kami
+            <h2 className="text-lg md:text-2xl text-[#374151]  font-semibold font-title">
+              Kelebihan Cara Belajar di Edumatrix
             </h2>
-            <p className="text-base md:text-lg text-black text-opacity-70 mt-2 font-desc">
-              Kami menawarkan berbagai metode pembelajaran yang dirancang untuk
-              memenuhi berbagai gaya belajar. Dari sesi interaktif hingga materi
-              yang dapat diakses kapan saja, kami memastikan Anda mendapatkan
-              pengalaman belajar yang efektif dan menyenangkan.
+            <p className="text-sm md:text-base text-[#374151]  mt-2 font-desc">
+              Di Edumatrix Indonesia, kami tahu setiap orang punya cara belajar
+              yang berbeda. Karena itu, kami menghadirkan kelas online dan
+              offline dengan pendekatan yang fleksibel, interaktif, dan bisa
+              disesuaikan dengan kebutuhan kamu. Mau belajar lewat sesi langsung
+              bareng pengajar atau akses materi kapan aja lewat platform digital
+              — semuanya bisa. Tujuannya satu: biar kamu bisa belajar lebih
+              cepat, paham lebih dalam, dan hasilnya benar-benar terasa.
             </p>
           </div>
+
           <div className="mt-8 mb-6" data-aos="fade-right">
-            <h2 className="text-lg md:text-2xl text-black text-opacity-70 font-semibold font-title">
-              Dukungan Pengajaran Profesional
+            <h2 className="text-lg md:text-2xl text-[#374151]  font-semibold font-title">
+              Pengajar Berpengalaman dan Siap Bantu Kamu Sukses
             </h2>
-            <p className="text-sm md:text-base text-black text-opacity-70 mt-2 font-desc">
-              Tim pengajar kami terdiri dari para ahli di bidangnya yang siap
-              membantu Anda mencapai tujuan akademis Anda. Dengan dukungan penuh
-              dari para profesional, Anda akan mendapatkan bimbingan yang
-              diperlukan untuk sukses.
+            <p className="text-sm md:text-base text-[#374151]  mt-2 font-desc">
+              Belajar bareng pengajar profesional yang sudah terbukti membantu
+              banyak siswa mencapai prestasi akademik terbaik. Mereka bukan cuma
+              mengajar, tapi juga jadi mentor yang ngerti ritme belajar kamu.
+              Dengan dukungan penuh dan bimbingan yang sabar, kami pastikan kamu
+              bisa menguasai materi pelajaran dengan percaya diri— baik untuk
+              ujian sekolah, OSN, atau seleksi masuk universitas impianmu.
             </p>
           </div>
         </div>

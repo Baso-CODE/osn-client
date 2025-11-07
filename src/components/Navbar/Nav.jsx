@@ -1,8 +1,8 @@
+/* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
-import { navLinks } from "./NavLink";
 import { Link, useLocation } from "react-router-dom";
-import { HiBars3BottomRight } from "react-icons/hi2";
+import { navLinks } from "./NavLink";
 
 const Nav = ({ openNav }) => {
   const [navBg, setNavBg] = useState(false);
@@ -87,10 +87,10 @@ const Nav = ({ openNav }) => {
             })}
           </div>
           {/* burger menu */}
-          <HiBars3BottomRight
+          {/* <HiBars3BottomRight
             onClick={openNav}
             className="w-8 h-8 cursor-pointer text-white lg:hidden"
-          />
+          /> */}
         </div>
       </div>
     </div>

@@ -1,29 +1,16 @@
-import { FaWhatsapp } from "react-icons/fa";
+/* eslint-disable react/prop-types */
 import { motion } from "framer-motion";
+import { useState } from "react";
+import { FaWhatsapp } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { UAParser } from "ua-parser-js";
 import { TrackCTAClickRequest } from "../request/trackFloatingCTA/addInfoClickFloatingCTARequest";
-import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { getSingleContactCsIsDeleted } from "../request/contact/getSingleIsDeletedContactCs";
+import { useAppSelector } from "../lib/hooks";
+import { selectContactCsData } from "../lib/features/contactCsSlice";
 
 const Floatingcta = () => {
-  const [contactData, setContactData] = useState(null);
-
+  const contactData = useAppSelector(selectContactCsData);
   const [unreadMessages, setUnreadMessages] = useState(2);
-
-  useEffect(() => {
-    const fetchContactData = async () => {
-      try {
-        const response = await getSingleContactCsIsDeleted();
-        setContactData(response?.data);
-        console.log("data yang diterima", response?.data);
-      } catch (error) {
-        console.error("Error fetching contact data:", error);
-      }
-    };
-
-    fetchContactData();
-  }, []);
 
   const handleClick = async () => {
     try {
@@ -46,7 +33,7 @@ const Floatingcta = () => {
   };
 
   return (
-    <div className="fixed bottom-4 xl:left-[78%] lg:left-[76%] md:left-[72%] left-[45%] z-10 p-2 flex justify-center items-center gap-4">
+    <div className="fixed bottom-20 lg:bottom-16 xl:left-[78%] lg:left-[76%] md:left-[72%] right-4 z-10 p-2 flex justify-center items-center gap-4">
       <div className="flex items-center gap-2 cursor-pointer">
         <label className="bg-gray-300 text-gray-800 text-sm font-semibold px-3 py-1 rounded-md">
           Chat With Us

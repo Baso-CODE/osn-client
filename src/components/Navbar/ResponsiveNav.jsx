@@ -1,5 +1,4 @@
 import { useState } from "react";
-import MobileNav from "./MobileNav";
 import Nav from "./Nav";
 
 const ResponsiveNav = () => {
@@ -10,7 +9,7 @@ const ResponsiveNav = () => {
   return (
     <>
       <Nav openNav={showNavHandler} />
-      <MobileNav showNav={showNav} closeNav={hideNavHandler} />
+      {/* <MobileNav showNav={showNav} closeNav={hideNavHandler} /> */}
     </>
   );
 };
