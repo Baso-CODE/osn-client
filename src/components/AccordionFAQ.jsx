@@ -68,7 +68,7 @@ const Accordion = () => {
   return (
     <>
       <div className="w-full bg-white px-2 pt-8">
-        <div className="max-w-[1240px] min-h-screen md:min-h-[60vh] xl:min-h-screen flex flex-col items-center mx-auto">
+        <div className="max-w-[1240px] min-h-screen md:min-h-[60vh] xl:min-h-[80vh] flex flex-col items-center mx-auto">
           <div className=" mt-8">
             <h2 className="text-2xl md:text-3xl font-title lg:text-4xl font-bold mb-8 text-center text-[#133B79]">
               Frequently Ask Question

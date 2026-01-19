@@ -1,14 +1,14 @@
 /* eslint-disable react/prop-types */
 import Tilt from "react-parallax-tilt";
+import { Link } from "react-router-dom";
 import { selectContactCsData } from "../../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../../lib/hooks";
-import { Link } from "react-router-dom";
 
 const Hero = () => {
   const contactData = useAppSelector(selectContactCsData);
   return (
     <section className="relative bg-[#04397D] flex items-center justify-center">
-      <div className="py-24 px-4 lg:px-0 mt-10 text-white max-w-[1240px] xl:h-[103vh] lg:h-[55vh] ">
+      <div className="py-24 px-4 lg:px-0 mt-10 text-white max-w-310 lg:min-h-[70vh] xl:min-h-[74vh] max-w-[1240px] ">
         <div className="flex flex-col lg:flex-row gap-14">
           <div className="lg:w-1/2 ">
             <h1
