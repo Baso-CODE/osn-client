@@ -10,10 +10,12 @@ import { useEffect, useState } from "react";
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
 import PaketBelajarOsn from "../../components/PaketBelajar";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
+import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 import { getKecamatanBySlugUseSEO } from "../../request/kecamatan/getKecamatanBySlugUseSEO";
 import Gallery from "../home/components/Gallery";
@@ -26,7 +28,6 @@ import Promo from "../home/components/Promo";
 import TingkatPendidikan from "../home/components/TingkatPendidikan";
 import HeroKecamatan from "./components/HeroKecamatan";
 import KelurahanList from "./components/ListKelurahan";
-import ListSiswaOSN from "../../components/ListSiswaOSN";
 
 const BimbelKecamatan = () => {
   const { kotaSlug, kabupatenSlug, kecamatanSlug } = useParams();
@@ -296,6 +297,7 @@ const BimbelKecamatan = () => {
       <Gallery />
       <Pengajar />
       <SuccessStorySlider />
+      <TransformationOSN />
       <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
       <SekolahSiswa />

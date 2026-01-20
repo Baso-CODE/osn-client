@@ -6,10 +6,13 @@ import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
 import Features from "../../components/Features";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
+import PaketBelajarOsn from "../../components/PaketBelajar";
 import SekolahSiswa from "../../components/SekolahSiswa";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
+import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 import { getKelurahanBySlugUseSEO } from "../../request/kelurahan/getKelurahanBySlugUseSEO";
 import AsalSekolahSiswaEdumatrix from "../home/components/AsalSekolahSiswaEdumatrix";
@@ -23,8 +26,6 @@ import Program from "../home/components/Program";
 import Promo from "../home/components/Promo";
 import TingkatPendidikan from "../home/components/TingkatPendidikan";
 import HeroKelurahan from "./components/HeroKelurahan";
-import PaketBelajarOsn from "../../components/PaketBelajar";
-import ListSiswaOSN from "../../components/ListSiswaOSN";
 
 const BimbelKelurahan = () => {
   const { kotaSlug, kabupatenSlug, kecamatanSlug, kelurahanSlug } = useParams();
@@ -305,6 +306,7 @@ const BimbelKelurahan = () => {
       <Gallery />
       <Pengajar />
       <SuccessStorySlider />
+      <TransformationOSN />
       <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
       <SekolahSiswa />

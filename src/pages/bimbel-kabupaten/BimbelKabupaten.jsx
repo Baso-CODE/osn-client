@@ -2,6 +2,24 @@ import { Helmet } from "react-helmet";
 import AsalSekolahSiswaEdumatrix from "../home/components/AsalSekolahSiswaEdumatrix";
 import ContactCs from "../home/components/ContactCs";
 
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import Accordion from "../../components/AccordionFAQ";
+import CustomCarousel from "../../components/Carousel";
+import CarouselHight from "../../components/CarouselHight";
+import Features from "../../components/Features";
+import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import ListSiswaOSN from "../../components/ListSiswaOSN";
+import MediaMassa from "../../components/MediaMassa";
+import PaketBelajarOsn from "../../components/PaketBelajar";
+import SekolahSiswa from "../../components/SekolahSiswa";
+import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
+import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
+import TransformationOSN from "../../components/TransformationOSN";
+import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
+import { getKabupatenKotaBySlugUseSEO } from "../../request/kabupaten/geKotaKabupatenBySlugUseSEO";
+import Gallery from "../home/components/Gallery";
+import JumlahSiswa from "../home/components/JumlahSiswa";
 import MengapaHarusEdumatrix from "../home/components/MengapaHarusEdumatrix";
 import Pengajar from "../home/components/Pengajar";
 import Pilihan from "../home/components/Pilihan";
@@ -10,24 +28,6 @@ import Promo from "../home/components/Promo";
 import TingkatPendidikan from "../home/components/TingkatPendidikan";
 import HeroKabupaten from "./components/HeroKabupaten";
 import KecamatanList from "./components/ListKecamatan";
-import { useParams } from "react-router-dom";
-import Features from "../../components/Features";
-import CarouselHight from "../../components/CarouselHight";
-import SekolahSiswa from "../../components/SekolahSiswa";
-import MediaMassa from "../../components/MediaMassa";
-import { useEffect } from "react";
-import { getKabupatenKotaBySlugUseSEO } from "../../request/kabupaten/geKotaKabupatenBySlugUseSEO";
-import { useState } from "react";
-import JumlahSiswa from "../home/components/JumlahSiswa";
-import Gallery from "../home/components/Gallery";
-import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
-import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
-import CustomCarousel from "../../components/Carousel";
-import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
-import Accordion from "../../components/AccordionFAQ";
-import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
-import PaketBelajarOsn from "../../components/PaketBelajar";
-import ListSiswaOSN from "../../components/ListSiswaOSN";
 
 const BimbelKabupaten = () => {
   const { kotaSlug, kabupatenSlug } = useParams();
@@ -288,6 +288,7 @@ const BimbelKabupaten = () => {
       <Pengajar />
       <Gallery />
       <SuccessStorySlider />
+      <TransformationOSN />
       <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
       <SekolahSiswa />
