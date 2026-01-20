@@ -10,7 +10,7 @@ const HeroKelurahan = ({ dataKelurahan }) => {
   const namaKelurahan = dataKelurahan?.nama_kelurahan || kelurahanSlug;
   return (
     <section className="relative bg-[#04397D] flex items-center justify-center">
-      <div className="py-24 px-2 mt-8 text-white max-w-[1240px]  lg:h-[70vh] xl:h-screen ">
+      <div className="py-24 px-2 mt-16 text-white max-w-[1240px]  lg:min-h-[70vh] xl:min-h-[73vh] ">
         <div className="flex flex-col lg:flex-row gap-14  ">
           <div className="lg:w-1/2 ">
             <h1

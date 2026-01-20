@@ -10,8 +10,14 @@ import JumlahSiswa from "./components/JumlahSiswa";
 import Kota from "./components/Kota";
 
 import CustomCarousel from "../../components/Carousel";
+import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
+import PaketBelajarOsn from "../../components/PaketBelajar";
+import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
+import TransformationOSN from "../../components/TransformationOSN";
+import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 import Gallery from "./components/Gallery";
 import MengapaHarusEdumatrix from "./components/MengapaHarusEdumatrix";
 import Pengajar from "./components/Pengajar";
@@ -19,11 +25,6 @@ import Pilihan from "./components/Pilihan";
 import Program from "./components/Program";
 import Promo from "./components/Promo";
 import TingkatPendidikan from "./components/TingkatPendidikan";
-import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
-import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
-import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
-import PaketBelajarOsn from "../../components/PaketBelajar";
-import ListSiswaOSN from "../../components/ListSiswaOSN";
 
 const Home = () => {
   const currentUrl =
@@ -103,6 +104,7 @@ const Home = () => {
       <Pengajar />
       <Gallery />
       <SuccessStorySlider />
+      <TransformationOSN />
       <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
       <SekolahSiswa />
