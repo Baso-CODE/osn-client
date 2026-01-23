@@ -43,14 +43,7 @@ function App() {
     });
   }, []);
 
-  // Cek apakah URL adalah untuk halaman DetailBlog
   const isDetailBlog = location.pathname.includes("/blog/detail-blog");
-
-  // Jika Anda tidak lagi menggunakan ProgramModal di OSN, Anda bisa menghapus state dan handler-nya
-  // const [showProgramModal, setShowProgramModal] = useState(false);
-  // const handleOpenProgramModal = () => { setShowProgramModal(true); };
-  // const handleCloseProgramModal = () => { setShowProgramModal(false); };
-  // const programSubMenuData = Menus.find((menu) => menu.name === "Program")?.subMenu || [];
 
   return (
     <>
