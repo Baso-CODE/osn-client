@@ -10,7 +10,7 @@ const osnStats = [
   },
   {
     id: 2,
-    value: 5000, // Target angka
+    value: 5200, // Target angka
     unit: "Siswa Belajar",
     image: "/images/statistic/siswa-belajar.webp",
     alt: "Ikon Siswa Belajar",
