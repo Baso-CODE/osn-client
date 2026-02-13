@@ -75,30 +75,44 @@ const BimbelKelurahan = () => {
       : baseUrl;
 
   // --- Penyesuaian Judul dan Deskripsi hanya dengan nama Kecamatan ---
-  const pageTitle = `📚 Les Privat Olimpiade ${dynamicKelurahanName} • OSN IMO ISO Unggulan`;
-  const descriptionContent = `Kursus Les Privat Olimpiade ${dynamicKelurahanName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
-  const ogTitle = `Les Privat Olimpiade ${dynamicKelurahanName} • OSN IMO ISO Unggulan`;
-  const ogDescription = `Kursus Les Privat Olimpiade ${dynamicKelurahanName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
-  const twitterTitle = `Les Privat Olimpiade ${dynamicKelurahanName} • OSN IMO ISO Unggulan`;
-  const twitterDescription = `Kursus Les Privat Olimpiade ${dynamicKelurahanName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
-  // --- Akhir Penyesuaian ---
+  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} Terbaik`;
 
-  const ogImageAlt = `les privat olimpiade ${dynamicKelurahanName}`;
+  const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO, ISO untuk SD SMP SMA di ${dynamicKelurahanName}. Program Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan sains lainnya dengan mentor berpengalaman, pembinaan intensif, tryout rutin, dan strategi lolos olimpiade nasional.`;
+
+  const ogTitle = `Bimbel Les Privat OSN ${dynamicKelurahanName} | SD SMP SMA Lengkap`;
+
+  const ogDescription = `Program Les Privat OSN KSN IMO JISMO ISO di ${dynamicKelurahanName}. Pembinaan Matematika, Fisika, Kimia, Biologi, IPA, Astronomi untuk jenjang SD SMP SMA dengan kurikulum terstruktur dan evaluasi rutin.`;
+
+  const twitterTitle = `Les Privat OSN ${dynamicKelurahanName} SD SMP SMA Terbaik`;
+
+  const twitterDescription = `Bimbel OSN, KSN, IMO, JISMO, ISO di ${dynamicKelurahanName}. Fokus semua mata pelajaran olimpiade dengan mentor profesional dan pendampingan hingga tingkat nasional.`;
+  // --- Akhir Penyesuaian ---
+  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} untuk Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi`;
   const articleTags = [
-    "les privat",
-    dynamicKelurahanName.toLowerCase(),
-    "olimpiade",
-    "bimbel",
-    "ksn",
-    "imo",
-    "jismo",
-    "iso",
-    "sd",
-    "smp",
-    "sma",
+    `bimbel les privat osn ${dynamicKelurahanName.toLowerCase()}`,
+    `bimbel osn ${dynamicKelurahanName.toLowerCase()}`,
+    `les privat osn ${dynamicKelurahanName.toLowerCase()}`,
+    `bimbel ksn ${dynamicKelurahanName.toLowerCase()}`,
+    `les privat imo ${dynamicKelurahanName.toLowerCase()}`,
+    `bimbel jismo ${dynamicKelurahanName.toLowerCase()}`,
+    `bimbel iso ${dynamicKelurahanName.toLowerCase()}`,
+
+    `osn matematika ${dynamicKelurahanName.toLowerCase()}`,
+    `osn fisika ${dynamicKelurahanName.toLowerCase()}`,
+    `osn kimia ${dynamicKelurahanName.toLowerCase()}`,
+    `osn biologi ${dynamicKelurahanName.toLowerCase()}`,
+    `osn ipa ${dynamicKelurahanName.toLowerCase()}`,
+    `osn astronomi ${dynamicKelurahanName.toLowerCase()}`,
+
+    `bimbel olimpiade sd ${dynamicKelurahanName.toLowerCase()}`,
+    `bimbel olimpiade smp ${dynamicKelurahanName.toLowerCase()}`,
+    `bimbel olimpiade sma ${dynamicKelurahanName.toLowerCase()}`,
+
+    "program persiapan olimpiade nasional",
+    "mentor olimpiade berpengalaman",
+    "pembinaan kompetisi sains",
     "edumatrix indonesia",
   ];
-
   return (
     <div className="overflow-hidden">
       <Helmet>

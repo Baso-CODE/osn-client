@@ -73,30 +73,39 @@ const BimbelKabupaten = () => {
       : baseUrl;
 
   // --- Penyesuaian Judul dan Deskripsi hanya dengan nama Kabupaten ---
-  const pageTitle = `📚 Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`;
-  const descriptionContent = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
-  const ogTitle = `Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`; // Tidak ada emoji di OG title
-  const ogDescription = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
-  const twitterTitle = `Les Privat Olimpiade ${dynamicKabupatenName} • OSN IMO ISO Unggulan`;
-  const twitterDescription = `Kursus Les Privat Olimpiade ${dynamicKabupatenName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
-  // --- Akhir Penyesuaian ---
+  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} Terbaik`;
 
-  const ogImageAlt = `les privat olimpiade ${dynamicKabupatenName}`;
+  const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO untuk SD SMP SMA di ${dynamicKabupatenName}. Mentor berpengalaman, program intensif, tryout rutin, dan pendampingan sampai lolos tingkat kabupaten, provinsi, dan nasional. Daftar sekarang!`;
+
+  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicKabupatenName} | Terbaik & Terpercaya`;
+
+  const ogDescription = `Program Bimbel Les Privat OSN di ${dynamicKabupatenName} untuk SD SMP SMA. Dibimbing mentor juara, kurikulum terstruktur, evaluasi rutin, dan strategi lolos olimpiade nasional. Konsultasi gratis!`;
+
+  const twitterTitle = `Bimbel Les Privat OSN ${dynamicKabupatenName} Terbaik SD SMP SMA`;
+
+  const twitterDescription = `Les Privat OSN, KSN, IMO, JISMO di ${dynamicKabupatenName}. Program intensif, mentor berpengalaman, dan pendampingan hingga lolos olimpiade nasional. Hubungi sekarang!`;
+  const ogImageAlt = `Program bimbel les privat OSN ${dynamicKabupatenName} persiapan Matematika, Fisika, IPA, Astronomi tingkat SD SMP SMA`;
   const articleTags = [
-    "les privat",
-    dynamicKabupatenName.toLowerCase(),
-    "olimpiade",
-    "bimbel",
-    "ksn",
-    "imo",
-    "jismo",
-    "iso",
-    "sd",
-    "smp",
-    "sma",
+    `bimbel les privat osn ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel osn ${dynamicKabupatenName.toLowerCase()}`,
+    `les privat osn ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel ksn ${dynamicKabupatenName.toLowerCase()}`,
+    `les privat imo ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel jismo ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel iso ${dynamicKabupatenName.toLowerCase()}`,
+    `osn matematika ${dynamicKabupatenName.toLowerCase()}`,
+    `osn fisika ${dynamicKabupatenName.toLowerCase()}`,
+    `osn ipa ${dynamicKabupatenName.toLowerCase()}`,
+    `osn astronomi ${dynamicKabupatenName.toLowerCase()}`,
+    `osn kimia ${dynamicKabupatenName.toLowerCase()}`,
+    `osn biologi ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel olimpiade sd ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel olimpiade smp ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel olimpiade sma ${dynamicKabupatenName.toLowerCase()}`,
+    "program persiapan olimpiade nasional",
+    "mentor olimpiade berpengalaman",
     "edumatrix indonesia",
   ];
-
   return (
     <div className="overflow-hidden">
       <Helmet>

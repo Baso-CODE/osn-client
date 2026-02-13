@@ -71,13 +71,39 @@ const BimbelKota = () => {
     ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/`
     : baseUrl; // Fallback jika tidak ada kotaSlug
 
-  const ogTitle = `📚 Les Privat Olimpiade ${dynamicCityName} • OSN IMO ISO Unggulan`;
-  const ogDescription = `Kursus Les Privat Olimpiade ${dynamicCityName} Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami...`;
-  const ogImageAlt = `les privat olimpiade ${dynamicCityName}`;
+  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA ${dynamicCityName} | Matematika Fisika Kimia Biologi Astronomi`;
+
+  const ogDescription = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO, ISO di ${dynamicCityName} untuk SD SMP SMA. Program Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dengan mentor profesional, kurikulum terstruktur, tryout rutin, dan strategi lolos olimpiade tingkat kota, provinsi hingga nasional.`;
+  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} untuk Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi bersama mentor berpengalaman`;
+
   const articleTags = [
-    "les privat",
-    dynamicCityName.toLowerCase(),
-    "olimpiade",
+    `bimbel les privat osn ${dynamicCityName.toLowerCase()}`,
+    `bimbel osn ${dynamicCityName.toLowerCase()}`,
+    `les privat osn ${dynamicCityName.toLowerCase()}`,
+    `bimbel ksn ${dynamicCityName.toLowerCase()}`,
+    `les privat imo ${dynamicCityName.toLowerCase()}`,
+    `bimbel jismo ${dynamicCityName.toLowerCase()}`,
+    `bimbel iso ${dynamicCityName.toLowerCase()}`,
+
+    `osn matematika ${dynamicCityName.toLowerCase()}`,
+    `osn fisika ${dynamicCityName.toLowerCase()}`,
+    `osn kimia ${dynamicCityName.toLowerCase()}`,
+    `osn biologi ${dynamicCityName.toLowerCase()}`,
+    `osn ipa ${dynamicCityName.toLowerCase()}`,
+    `osn astronomi ${dynamicCityName.toLowerCase()}`,
+
+    `bimbel olimpiade sd ${dynamicCityName.toLowerCase()}`,
+    `bimbel olimpiade smp ${dynamicCityName.toLowerCase()}`,
+    `bimbel olimpiade sma ${dynamicCityName.toLowerCase()}`,
+
+    "program persiapan osn",
+    "program persiapan ksn",
+    "program persiapan imo",
+    "program persiapan jismo",
+    "program persiapan iso",
+    "pembinaan olimpiade sains nasional",
+    "mentor olimpiade profesional",
+    "bimbel olimpiade terbaik indonesia",
   ];
 
   return (
