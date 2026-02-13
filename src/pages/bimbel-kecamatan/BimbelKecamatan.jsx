@@ -125,7 +125,34 @@ const BimbelKecamatan = () => {
         <meta name="description" content={descriptionContent} />
         <meta
           name="keywords"
-          content={`bimbel di ${dynamicKecamatanName}, les privat OSN ${dynamicKecamatanName}, Olimpiade Sains Nasional ${dynamicKecamatanName}, IMO ${dynamicKecamatanName}, KSN ${dynamicKecamatanName}, bimbingan belajar ${dynamicKecamatanName}, les privat SD SMP SMA ${dynamicKecamatanName}, guru privat ${dynamicKecamatanName}, Edumatrix Indonesia ${dynamicKecamatanName}`}
+          content={`bimbel les privat osn ${dynamicKecamatanName},
+  bimbel osn ${dynamicKecamatanName},
+  les privat osn ${dynamicKecamatanName},
+  olimpiade sains nasional ${dynamicKecamatanName},
+  bimbel ksn ${dynamicKecamatanName},
+  les privat imo ${dynamicKecamatanName},
+  bimbel jismo ${dynamicKecamatanName},
+  bimbel iso ${dynamicKecamatanName},
+  osn matematika ${dynamicKecamatanName},
+  osn fisika ${dynamicKecamatanName},
+  osn kimia ${dynamicKecamatanName},
+  osn biologi ${dynamicKecamatanName},
+  osn ipa ${dynamicKecamatanName},
+  osn astronomi ${dynamicKecamatanName},
+  bimbel olimpiade sd ${dynamicKecamatanName},
+  bimbel olimpiade smp ${dynamicKecamatanName},
+  bimbel olimpiade sma ${dynamicKecamatanName},
+  les privat sd ${dynamicKecamatanName},
+  les privat smp ${dynamicKecamatanName},
+  les privat sma ${dynamicKecamatanName},
+  program persiapan osn ${dynamicKecamatanName},
+  program persiapan ksn ${dynamicKecamatanName},
+  program persiapan imo ${dynamicKecamatanName},
+  program persiapan jismo ${dynamicKecamatanName},
+  program persiapan iso ${dynamicKecamatanName},
+  guru privat olimpiade ${dynamicKecamatanName},
+  bimbingan belajar terbaik ${dynamicKecamatanName},
+  edumatrix indonesia ${dynamicKecamatanName}`}
         />
         <meta
           name="robots"
@@ -203,33 +230,32 @@ const BimbelKecamatan = () => {
           ]
         },
 
-        {
-          "@type": "EducationalOrganization",
-          "@id": "${canonicalUrl}#organization",
-          "name": "Edumatrix Indonesia",
-          "description": "Edumatrix Indonesia adalah penyedia Les Privat Olimpiade (OSN, KSN, IMO, ISO) terbaik di ${dynamicKecamatanName}, ${dynamicKabupatenName}. Dibimbing oleh peraih medali olimpiade.",
-          "url": "${baseUrl}",
-          "areaServed": "${dynamicKecamatanName}, ${dynamicKabupatenName}", 
-          "sameAs": [
-            "${baseUrl}",
-            "https://www.instagram.com/edumatrix.indonesia/", 
-            "https://www.youtube.com/@EdumatrixIndonesia" 
-          ],
-          "brand": {
-            "@type": "Brand",
-            "name": "Edumatrix Indonesia",
-            "logo": "${baseUrl}/images/logo-edumatrix.webp"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+62-857-2454-3040", 
-            "contactType": "Customer Service",
-            "areaServed": "ID",
-            "availableLanguage": ["Indonesian", "English"]
-          },
-          "keywords": "${articleTags.join(", ")}"
-        },
-
+    {
+  "@type": "EducationalOrganization",
+  "@id": "${canonicalUrl}#organization",
+  "name": "Edumatrix Indonesia",
+  "description": "Edumatrix Indonesia adalah lembaga bimbel dan les privat Olimpiade Sains Nasional (OSN), KSN, IMO, JISMO, dan ISO untuk jenjang SD, SMP, dan SMA di ${dynamicKecamatanName}. Program pembinaan meliputi Matematika, Fisika, Kimia, Biologi, IPA, dan Astronomi dengan sistem belajar intensif, tryout rutin, serta pendampingan langsung oleh mentor berpengalaman dan peraih medali olimpiade tingkat nasional maupun internasional.",
+  "url": "${baseUrl}",
+  "areaServed": "${dynamicKecamatanName}",
+  "sameAs": [
+    "${baseUrl}",
+    "https://www.instagram.com/edumatrix.indonesia/",
+    "https://www.youtube.com/@EdumatrixIndonesia"
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "Edumatrix Indonesia",
+    "logo": "${baseUrl}/images/logo-edumatrix.webp"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+62-857-2454-3040",
+    "contactType": "Customer Service",
+    "areaServed": "ID",
+    "availableLanguage": ["Indonesian", "English"]
+  },
+  "keywords": "${articleTags.join(", ")}"
+}
         {
           "@type": "WebPage",
           "@id": "${canonicalUrl}#webpage",

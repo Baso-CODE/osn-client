@@ -5,15 +5,15 @@ import { imageUrlClient } from "../../../utils/imageUrlClient";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
+import "swiper/css/effect-coverflow";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import "swiper/css/effect-coverflow";
 
 import {
   Autoplay,
+  EffectCoverflow,
   Navigation,
   Pagination,
-  EffectCoverflow,
 } from "swiper/modules";
 
 const Pengajar = () => {
@@ -28,7 +28,7 @@ const Pengajar = () => {
         } else {
           console.warn(
             "API did not return an array for pengajar data:",
-            result
+            result,
           );
           setPengajarData([]);
         }
@@ -45,7 +45,7 @@ const Pengajar = () => {
   }
 
   return (
-    <div className="flex justify-center bg-gray-50 py-10 sm:py-16">
+    <div className="flex justify-center bg-[#FFFFFF] py-10 sm:py-16">
       <div className="max-w-[1440px] w-full px-4 sm:px-6 lg:px-8">
         <h2 className="text-center text-[#133B79] text-3xl font-extrabold font-title lg:text-5xl mb-12 animate-fade-in-up">
           Our Professional Master Teacher

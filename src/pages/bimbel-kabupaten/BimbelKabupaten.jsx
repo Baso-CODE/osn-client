@@ -117,7 +117,34 @@ const BimbelKabupaten = () => {
         <meta name="description" content={descriptionContent} />
         <meta
           name="keywords"
-          content={`bimbel di ${dynamicKabupatenName}, les privat OSN ${dynamicKabupatenName}, Olimpiade Sains Nasional ${dynamicKabupatenName}, IMO ${dynamicKabupatenName}, KSN ${dynamicKabupatenName}, bimbingan belajar ${dynamicKabupatenName}, les privat SD SMP SMA ${dynamicKabupatenName}, guru privat ${dynamicKabupatenName}, Edumatrix Indonesia ${dynamicKabupatenName}`}
+          content={`bimbel les privat osn ${dynamicKabupatenName},
+  bimbel osn ${dynamicKabupatenName},
+  les privat osn ${dynamicKabupatenName},
+  olimpiade sains nasional ${dynamicKabupatenName},
+  bimbel ksn ${dynamicKabupatenName},
+  les privat imo ${dynamicKabupatenName},
+  bimbel jismo ${dynamicKabupatenName},
+  bimbel iso ${dynamicKabupatenName},
+  osn matematika ${dynamicKabupatenName},
+  osn fisika ${dynamicKabupatenName},
+  osn kimia ${dynamicKabupatenName},
+  osn biologi ${dynamicKabupatenName},
+  osn ipa ${dynamicKabupatenName},
+  osn astronomi ${dynamicKabupatenName},
+  bimbel olimpiade sd ${dynamicKabupatenName},
+  bimbel olimpiade smp ${dynamicKabupatenName},
+  bimbel olimpiade sma ${dynamicKabupatenName},
+  les privat sd ${dynamicKabupatenName},
+  les privat smp ${dynamicKabupatenName},
+  les privat sma ${dynamicKabupatenName},
+  program persiapan osn ${dynamicKabupatenName},
+  program persiapan ksn ${dynamicKabupatenName},
+  program persiapan imo ${dynamicKabupatenName},
+  program persiapan jismo ${dynamicKabupatenName},
+  program persiapan iso ${dynamicKabupatenName},
+  guru privat olimpiade ${dynamicKabupatenName},
+  bimbingan belajar terbaik ${dynamicKabupatenName},
+  edumatrix indonesia ${dynamicKabupatenName}`}
         />
         <meta
           name="robots"
@@ -191,31 +218,31 @@ const BimbelKabupaten = () => {
         },
 
         {
-          "@type": "EducationalOrganization",
-          "@id": "${canonicalUrl}#organization",
-          "name": "Edumatrix Indonesia",
-          "description": "Edumatrix Indonesia adalah penyedia Les Privat Olimpiade (OSN, KSN, IMO, ISO) terbaik di ${dynamicKabupatenName}. Dibimbing oleh peraih medali olimpiade berpengalaman.",
-          "url": "${baseUrl}",
-          "areaServed": "${dynamicKabupatenName}", 
-          "sameAs": [
-            "${baseUrl}",
-            "https://www.instagram.com/edumatrix.indonesia/", 
-            "https://www.youtube.com/@EdumatrixIndonesia" 
-          ],
-          "brand": {
-            "@type": "Brand",
-            "name": "Edumatrix Indonesia",
-            "logo": "https://olimpiade.edumatrix-indonesia.com/images/logo.png" 
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+62-857-1221-7876", 
-            "contactType": "Customer Service",
-            "areaServed": "ID",
-            "availableLanguage": ["Indonesian", "English"]
-          },
-          "keywords": "${articleTags.join(", ")}"
-        },
+  "@type": "EducationalOrganization",
+  "@id": "${canonicalUrl}#organization",
+  "name": "Edumatrix Indonesia",
+  "description": "Edumatrix Indonesia adalah lembaga bimbel dan les privat Olimpiade Sains Nasional (OSN), KSN, IMO, JISMO, dan ISO untuk jenjang SD, SMP, dan SMA di ${dynamicKabupatenName}. Program pembinaan mencakup Matematika, Fisika, Kimia, Biologi, IPA, dan Astronomi dengan kurikulum intensif, tryout berkala, serta pendampingan oleh mentor berpengalaman dan peraih medali olimpiade tingkat nasional maupun internasional.",
+  "url": "${baseUrl}",
+  "areaServed": "${dynamicKabupatenName}",
+  "sameAs": [
+    "${baseUrl}",
+    "https://www.instagram.com/edumatrix.indonesia/",
+    "https://www.youtube.com/@EdumatrixIndonesia"
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "Edumatrix Indonesia",
+    "logo": "https://olimpiade.edumatrix-indonesia.com/images/logo.png"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+62-857-1221-7876",
+    "contactType": "Customer Service",
+    "areaServed": "ID",
+    "availableLanguage": ["Indonesian", "English"]
+  },
+  "keywords": "${articleTags.join(", ")}"
+}
 
         {
           "@type": "WebPage",

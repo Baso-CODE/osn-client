@@ -114,7 +114,29 @@ const BimbelKota = () => {
         <meta name="description" content={ogDescription} />
         <meta
           name="keywords"
-          content={`bimbel di ${dynamicCityName}, les privat OSN ${dynamicCityName}, osn di ${dynamicCityName}, program bimbingan belajar di ${dynamicCityName}, pendidikan terbaik di ${dynamicCityName}, IMO ${dynamicCityName}, KSN ${dynamicCityName},les privat SD SMP SMA di ${dynamicCityName}, guru privat ${dynamicCityName}, Edumatrix Indonesia ${dynamicCityName}, olimpiade`}
+          content={`bimbel les privat osn ${dynamicCityName},
+  bimbel osn ${dynamicCityName},
+  les privat osn ${dynamicCityName},
+  bimbel ksn ${dynamicCityName},
+  les privat imo ${dynamicCityName},
+  bimbel jismo ${dynamicCityName},
+  bimbel iso ${dynamicCityName},
+  osn matematika ${dynamicCityName},
+  osn fisika ${dynamicCityName},
+  osn kimia ${dynamicCityName},
+  osn biologi ${dynamicCityName},
+  osn ipa ${dynamicCityName},
+  osn astronomi ${dynamicCityName},
+  bimbel olimpiade sd ${dynamicCityName},
+  bimbel olimpiade smp ${dynamicCityName},
+  bimbel olimpiade sma ${dynamicCityName},
+  program persiapan osn ${dynamicCityName},
+  program persiapan ksn ${dynamicCityName},
+  program persiapan imo ${dynamicCityName},
+  program persiapan jismo ${dynamicCityName},
+  program persiapan iso ${dynamicCityName},
+  guru privat olimpiade ${dynamicCityName},
+  edumatrix indonesia ${dynamicCityName}`}
         />
         <link rel="canonical" href={canonicalUrl} />{" "}
         {/* Menggunakan canonicalUrl di sini */}
@@ -182,32 +204,31 @@ const BimbelKota = () => {
         },
 
         {
-          "@type": "EducationalOrganization",
-          "@id": "${canonicalUrl}#organization",
-          "name": "Edumatrix Indonesia",
-          "description": "Edumatrix Indonesia adalah penyedia Les Privat Olimpiade (OSN, KSN, IMO, ISO) terbaik di ${dynamicCityName}. Dibimbing oleh peraih medali olimpiade berpengalaman.",
-          "url": "${baseUrl}",
-          "areaServed": "${dynamicCityName}", 
-          "sameAs": [
-            "${baseUrl}",
-            "https://www.instagram.com/edumatrix.indonesia/", 
-            "https://www.youtube.com/@EdumatrixIndonesia" 
-          ],
-          "brand": {
-            "@type": "Brand",
-            "name": "Edumatrix Indonesia",
-            "logo": "https://olimpiade.edumatrix-indonesia.com/images/logo.png" // Ganti dengan URL logo yang sesuai
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+62-812-1552-3902", 
-            "contactType": "Customer Service",
-            "areaServed": "ID",
-            "availableLanguage": ["Indonesian", "English"]
-          },
-          "keywords": "${articleTags.join(", ")}"
-        },
-
+  "@type": "EducationalOrganization",
+  "@id": "${canonicalUrl}#organization",
+  "name": "Edumatrix Indonesia",
+  "description": "Edumatrix Indonesia adalah lembaga bimbel dan les privat Olimpiade Sains Nasional (OSN), KSN, IMO, JISMO, dan ISO untuk jenjang SD, SMP, dan SMA di ${dynamicCityName}. Program pembinaan mencakup Matematika, Fisika, Kimia, Biologi, IPA, dan Astronomi dengan kurikulum terstruktur, kelas intensif, tryout rutin, serta pendampingan langsung oleh mentor berpengalaman dan peraih medali olimpiade tingkat nasional maupun internasional.",
+  "url": "${baseUrl}",
+  "areaServed": "${dynamicCityName}",
+  "sameAs": [
+    "${baseUrl}",
+    "https://www.instagram.com/edumatrix.indonesia/",
+    "https://www.youtube.com/@EdumatrixIndonesia"
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "Edumatrix Indonesia",
+    "logo": "https://olimpiade.edumatrix-indonesia.com/images/logo.png"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+62-812-1552-3902",
+    "contactType": "Customer Service",
+    "areaServed": "ID",
+    "availableLanguage": ["Indonesian", "English"]
+  },
+  "keywords": "${articleTags.join(", ")}"
+}
         {
           "@type": "WebPage",
           "@id": "${canonicalUrl}#webpage",
