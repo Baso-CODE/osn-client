@@ -50,34 +50,37 @@ function App() {
       <ScrollToTop />
       <ScrollToTopButton />
       {!isDetailBlog && <ResponsiveNav />}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/program" element={<OurProgram />} />
-        <Route path="/contact" element={<ContactUs />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route
-          path="/blog/detail-blog/:slug"
-          element={<DetailBlogArticleWithQuill />}
-        />
-        <Route
-          path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug"
-          element={<BimbelKota />}
-        />
-        <Route
-          path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug"
-          element={<BimbelKabupaten />}
-        />
-        <Route
-          path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug/:kecamatanSlug"
-          element={<BimbelKecamatan />}
-        />
-        <Route
-          path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug/:kecamatanSlug/:kelurahanSlug"
-          element={<BimbelKelurahan />}
-        />
-        <Route path="*" element={<Home />} />
-      </Routes>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/program" element={<OurProgram />} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route
+            path="/blog/detail-blog/:slug"
+            element={<DetailBlogArticleWithQuill />}
+          />
+          <Route
+            path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug"
+            element={<BimbelKota />}
+          />
+          <Route
+            path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug"
+            element={<BimbelKabupaten />}
+          />
+          <Route
+            path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug/:kecamatanSlug"
+            element={<BimbelKecamatan />}
+          />
+          <Route
+            path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug/:kecamatanSlug/:kelurahanSlug"
+            element={<BimbelKelurahan />}
+          />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
+
       <Floatingcta />
       <FooterEduMatrix />
 

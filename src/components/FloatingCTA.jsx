@@ -4,9 +4,9 @@ import { useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { UAParser } from "ua-parser-js";
-import { TrackCTAClickRequest } from "../request/trackFloatingCTA/addInfoClickFloatingCTARequest";
-import { useAppSelector } from "../lib/hooks";
 import { selectContactCsData } from "../lib/features/contactCsSlice";
+import { useAppSelector } from "../lib/hooks";
+import { TrackCTAClickRequest } from "../request/trackFloatingCTA/addInfoClickFloatingCTARequest";
 
 const Floatingcta = () => {
   const contactData = useAppSelector(selectContactCsData);
@@ -25,7 +25,6 @@ const Floatingcta = () => {
         referrer,
       });
 
-      // Setelah diklik, hapus notifikasi (bisa disesuaikan dengan backend)
       setUnreadMessages(0);
     } catch (error) {
       console.error("Error tracking CTA click:", error);
