@@ -1,58 +1,69 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { UAParser } from "ua-parser-js";
-import { getAllIsDeletedContactCsFooter } from "../request/contact/getAllIsDeletedContactCsFooter";
-import { TrackCTAClickRequest } from "../request/trackFloatingCTA/addInfoClickFloatingCTARequest";
-import { useAppSelector } from "../lib/hooks";
-import { selectContactCsData } from "../lib/features/contactCsSlice";
 
 const FooterEduMatrix = () => {
-  const contactDataLoop = useAppSelector(selectContactCsData);
-  const [contactData, setContactData] = useState([]);
-  useEffect(() => {
-    const fetchContactData = async () => {
-      try {
-        const response = await getAllIsDeletedContactCsFooter();
+  // let contactData: ContactCs[] = [];
 
-        setContactData(response?.data);
-      } catch (error) {
-        console.error("Error during fetching contact data:", error);
-      }
-    };
+  // contactData = await getAllIsDeletedContactCsFooter();
 
-    fetchContactData();
-  }, []);
+  // const finalContacts =
+  //   contactData.length > 0 ? contactData : dummyContactCsData;
+  const contactData = [
+    {
+      id: 7,
+      nomor_hp: "0858-1509-5359",
+      nama_cs: "Kak Nevita",
+      link_cta:
+        "https://api.whatsapp.com/send?phone=6285815095359&text=Halo%20Kak%20Nevita%2C%20Saya%20ingin%20tanya%20program%20belajar%20OSN%20yang%20ada%20di%20Edumatrix%20Indonesia.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket.%0A%0AInfo%20dari%3A%20https%3A%2F%2Folimpiade.edumatrix-indonesia.com%2F",
+      isDeleted: false,
+      weight: 3,
+      display_order: 1,
+    },
+    // {
+    //   id: 2,
+    //   nomor_hp: "0821-7414-4728",
+    //   nama_cs: "Kak Iva",
+    //   link_cta:
+    //     "https://api.whatsapp.com/send?phone=6282174144728&text=Halo%20Kak%20Iva%2C%20Saya%20ingin%20tanya%20program%20belajar%20yang%20ada%20di%20Edumatrix%20Indonesia.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket.%0A%0AInfo%20dari%3A%20https%3A%2F%2Folimpiade.edumatrix-indonesia.com%2F",
+    //   isDeleted: false,
+    //   weight: 1,
+    //   display_order: 2,
+    // },
+    // {
+    //   id: 3,
+    //   nomor_hp: "0812-1552-3902",
+    //   nama_cs: "Kak Asyah",
+    //   link_cta:
+    //     "https://api.whatsapp.com/send?phone=6281215523902&text=Halo%20Kak%20Asya%2C%20Saya%20ingin%20tanya%20program%20belajar%20yang%20ada%20di%20Edumatrix%20Indonesia.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket.%0A%0AInfo%20dari%3A%20https%3A%2F%2Folimpiade.edumatrix-indonesia.com%2F",
+    //   isDeleted: false,
+    //   weight: 1,
+    //   display_order: 3,
+    // },
+    {
+      id: 4,
+      nomor_hp: "0857-2454-3040",
+      nama_cs: "Kak Putri",
+      link_cta:
+        "https://api.whatsapp.com/send?phone=6285724543040&text=Halo%20Kak%20Putri%2C%20Saya%20ingin%20tanya%20program%20belajar%20yang%20ada%20di%20Edumatrix%20Indonesia.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket.%0A%0AInfo%20dari%3A%20https%3A%2F%2Folimpiade.edumatrix-indonesia.com%2F",
+      isDeleted: false,
+      weight: 1,
+      display_order: 4,
+    },
+    // {
+    //   id: 6,
+    //   nomor_hp: "0857-1221-7876",
+    //   nama_cs: "Kak Sari",
+    //   link_cta:
+    //     "https://api.whatsapp.com/send?phone=6285712217876&text=Halo%20Kak%20Sari%2C%20Saya%20ingin%20tanya%20program%20belajar%20OSN%20yang%20ada%20di%20Edumatrix%20Indonesia.%20Apa%20saja%20jenis%20program%20belajar%20dan%20pilihan%20paket.%0A%0AInfo%20dari%3A%20https%3A%2F%2Folimpiade.edumatrix-indonesia.com%2F",
+    //   isDeleted: false,
+    //   weight: 1,
+    //   display_order: 6,
+    // },
+  ];
 
-  const handleClick = async () => {
-    try {
-      const parser = new UAParser();
-      const deviceType = parser.getDevice().type || "desktop";
-      const userAgent = navigator.userAgent;
-      const referrer = document.referrer;
-      const ipAddress = await getIPAddress();
-
-      // Memanggil fungsi untuk melacak klik
-      await TrackCTAClickRequest({
-        deviceType,
-        userAgent,
-        referrer,
-        ipAddress,
-      });
-    } catch (error) {
-      console.error("Error tracking CTA click:", error);
-    }
-  };
-
-  const getIPAddress = async () => {
-    try {
-      const response = await fetch("https://api.ipify.org?format=json");
-      const data = await response.json();
-      return data.ip;
-    } catch (error) {
-      console.error("Error fetching IP Address:", error);
-      return "unknown";
-    }
-  };
+  // Optional: pastikan urut sesuai display_order
+  const finalContacts = [...contactData].sort(
+    (a, b) => a.display_order - b.display_order,
+  );
   const currentYear = new Date().getFullYear();
   return (
     <div className="bg-[#002b63] pb-[calc(4rem+1rem)] md:pb-0 lg:pb-0">
@@ -75,15 +86,14 @@ const FooterEduMatrix = () => {
               Telepon Kantor:
             </h3>
             <ul className=" mb-2">
-              {contactData.map((admin, index) => (
+              {finalContacts.map((admin, index) => (
                 <li key={index} className="font-desc">
                   <Link
-                    to={admin.link_cta}
+                    href={admin.link_cta ?? "#"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="no-underline decoration-inherit font-[500] "
-                    onClick={handleClick}>
-                    <span className="">{admin.nama_cs}:</span> {admin.nomor_hp}
+                    className="no-underline font-medium">
+                    <span>{admin.nama_cs}:</span> {admin.nomor_hp}
                   </Link>
                 </li>
               ))}
@@ -139,11 +149,9 @@ const FooterEduMatrix = () => {
             <div className="items-center">
               {/* Menggunakan tag <a> HTML biasa */}
               <a
-                href={contactDataLoop?.link_cta} // Gunakan link CTA dari contactData
+                href={contactData?.link_cta}
                 target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleClick} // Panggil fungsi pelacakan klik
-              >
+                rel="noopener noreferrer">
                 <img
                   loading="lazy"
                   src="/images/images-cta.webp"
