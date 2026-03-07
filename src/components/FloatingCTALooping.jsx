@@ -1,7 +1,7 @@
+import { motion } from "framer-motion";
+import { useState } from "react";
 import { AiOutlineClose } from "react-icons/ai";
 import { FaWhatsapp } from "react-icons/fa";
-import { useState } from "react";
-import { motion } from "framer-motion";
 
 const FloatingCTALooping = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -41,13 +41,18 @@ const FloatingCTALooping = () => {
               {/* CS List */}
               {[
                 {
-                  name: "Kak Dila",
+                  name: "Kak Dias",
                   phone: "6285600422188",
                   subtitle: "(CS Edumatrix Indonesia)",
                 },
                 {
                   name: "Kak Nia",
                   phone: "6281216365729",
+                  subtitle: "(CS Edumatrix Indonesia)",
+                },
+                {
+                  name: "Kak Nevita",
+                  phone: "6285815095359",
                   subtitle: "(CS Edumatrix Indonesia)",
                 },
                 {
