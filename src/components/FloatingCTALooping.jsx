@@ -40,16 +40,16 @@ const FloatingCTALooping = () => {
             <ul className="mt-4 space-y-4">
               {/* CS List */}
               {[
-                {
-                  name: "Kak Dias",
-                  phone: "6285600422188",
-                  subtitle: "(CS Edumatrix Indonesia)",
-                },
-                {
-                  name: "Kak Nia",
-                  phone: "6281216365729",
-                  subtitle: "(CS Edumatrix Indonesia)",
-                },
+                // {
+                //   name: "Kak Dias",
+                //   phone: "6285600422188",
+                //   subtitle: "(CS Edumatrix Indonesia)",
+                // },
+                // {
+                //   name: "Kak Nia",
+                //   phone: "6281216365729",
+                //   subtitle: "(CS Edumatrix Indonesia)",
+                // },
                 {
                   name: "Kak Nevita",
                   phone: "6285815095359",
@@ -65,11 +65,11 @@ const FloatingCTALooping = () => {
                   phone: "6285712217876",
                   subtitle: "(CS Edumatrix Indonesia)",
                 },
-                {
-                  name: "Kak Iva",
-                  phone: "6282174144728",
-                  subtitle: "(CS Edumatrix Indonesia)",
-                },
+                // {
+                //   name: "Kak Iva",
+                //   phone: "6282174144728",
+                //   subtitle: "(CS Edumatrix Indonesia)",
+                // },
                 {
                   name: "Kak Asyah",
                   phone: "6281215523902",
