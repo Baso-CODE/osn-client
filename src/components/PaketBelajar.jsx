@@ -2,10 +2,10 @@ import React from "react";
 import { FaCheck } from "react-icons/fa";
 
 const PaketBelajarOsn = () => {
-  const waLinkPriority =
-    "https://api.whatsapp.com/send?phone=6285724543040&text=Halo%20Kak%20Putri%20https://olimpiade.edumatrix-indonesia.com%20saya%20ingin%20Daftar%20Paket%20Priority%20Bimbel%20OSN.%20Bagaimana%20penjelasan%20detail%20programnya%3F";
-  const waLinkDeluxe =
-    "https://api.whatsapp.com/send?phone=6285724543040&text=Halo%20Kak%20Putri%20https://olimpiade.edumatrix-indonesia.com%20saya%20ingin%20Daftar%20Paket%20Deluxe%20Bimbel%20OSN.%20Bagaimana%20penjelasan%20detail%20programnya%3F";
+  const waLinkUltimateMastery =
+    "https://api.whatsapp.com/send?phone=6285724543040&text=Halo%20Kak%20Putri%20https://olimpiade.edumatrix-indonesia.com%20saya%20ingin%20Daftar%20Paket%20ULTIMATE%20MASTERY%20Bimbel%20OSN.%20Bagaimana%20penjelasan%20detail%20programnya%3F";
+  const waLinkChampionSeries =
+    "https://api.whatsapp.com/send?phone=6285724543040&text=Halo%20Kak%20Putri%20https://olimpiade.edumatrix-indonesia.com%20saya%20ingin%20Daftar%20Paket%20CHAMPION%20SERIES%20Bimbel%20OSN.%20Bagaimana%20penjelasan%20detail%20programnya%3F";
 
   return (
     <React.Fragment>
@@ -26,7 +26,7 @@ const PaketBelajarOsn = () => {
 
           {/* Box Paket (Grid untuk responsif) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {/* PAKET PRIORITY */}
+            {/* PAKET ULTIMATE MASTERY */}
             <div
               data-aos="fade-right"
               className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex flex-col">
@@ -34,7 +34,7 @@ const PaketBelajarOsn = () => {
                 data-aos="fade-right"
                 className="bg-[#00317e] text-white rounded-t-xl -mx-6 -mt-6 px-6 py-8 mb-6">
                 <h2 className="text-2xl md:text-3xl font-extrabold text-center leading-tight font-title">
-                  PAKET PRIORITY
+                  ULTIMATE MASTERY
                 </h2>
               </div>
               <ul
@@ -60,10 +60,10 @@ const PaketBelajarOsn = () => {
                   </li>
                 ))}
               </ul>
-              {/* Tombol Tanya Kelas untuk Paket Priority */}
+              {/* Tombol Tanya Kelas untuk Paket Ultimate Mastery */}
               <a
                 data-aos="fade-right"
-                href={waLinkPriority}
+                href={waLinkUltimateMastery}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 group relative inline-flex h-[calc(48px+8px)] items-center justify-center rounded-full bg-[#faae17] py-1 pl-14 pr-6 font-medium text-neutral-50 transition-all duration-300">
@@ -90,7 +90,7 @@ const PaketBelajarOsn = () => {
               </a>
             </div>
 
-            {/* PAKET DELUXE */}
+            {/* PAKET CHAMPION SERIES */}
             <div
               data-aos="fade-left"
               className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex flex-col">
@@ -98,7 +98,7 @@ const PaketBelajarOsn = () => {
                 className="bg-[#00317e] text-white rounded-t-xl -mx-6 -mt-6 px-6 py-8 mb-6"
                 data-aos="fade-left">
                 <h2 className="text-2xl md:text-3xl font-extrabold text-center leading-tight font-title">
-                  PAKET DELUXE
+                  CHAMPION SERIES
                 </h2>
               </div>
               <ul className="space-y-4 flex-grow" data-aos="fade-left">
@@ -125,7 +125,7 @@ const PaketBelajarOsn = () => {
 
               <a
                 data-aos="fade-left"
-                href={waLinkDeluxe}
+                href={waLinkChampionSeries}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 group relative inline-flex h-[calc(48px+8px)] items-center justify-center rounded-full bg-[#faae17] py-1 pl-6 pr-14 font-medium text-neutral-50 transition-all duration-300">
