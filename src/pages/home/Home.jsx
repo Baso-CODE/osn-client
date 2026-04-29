@@ -15,7 +15,7 @@ import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
 import PaketBelajarOsn from "../../components/PaketBelajar";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
-import SuccessStorySlider from "../../components/SuccessStorySlider/SuccessStorySlider";
+import SuccessStoryGrid from "../../components/SucessStoryGrid";
 import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 import Gallery from "./components/Gallery";
@@ -103,7 +103,8 @@ const Home = () => {
       <MengapaHarusEdumatrix />
       <Pengajar />
       <Gallery />
-      <SuccessStorySlider />
+      {/* <SuccessStorySlider /> */}
+      <SuccessStoryGrid />
       <TransformationOSN />
       <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
