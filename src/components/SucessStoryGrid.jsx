@@ -6,7 +6,7 @@ import { imageUrlClient } from "../utils/imageUrlClient";
 
 const SuccessStoryGrid = () => {
   const [successStories, setSuccessStories] = useState([]);
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [visibleCount, setVisibleCount] = useState(5);
 
   useEffect(() => {
     const fetchSuccessStories = async () => {
@@ -30,7 +30,7 @@ const SuccessStoryGrid = () => {
   if (successStories.length === 0) return null;
 
   const handleShowMore = () => {
-    setVisibleCount((prev) => prev + 6);
+    setVisibleCount((prev) => prev + 5);
   };
 
   return (
@@ -54,14 +54,14 @@ const SuccessStoryGrid = () => {
           grid-cols-2 
           sm:grid-cols-3 
           md:grid-cols-4 
-          lg:grid-cols-6
+          lg:grid-cols-5
         ">
           {successStories.slice(0, visibleCount).map((story, index) => (
             <div key={index} className="w-full">
               <img
                 src={`${imageUrlClient}/succesStory-images/${story.image}`}
                 alt="Kisah Sukses Alumni Edumatrix Indonesia"
-                className="rounded-md w-full h-[220px] sm:h-[260px] md:h-[280px] lg:h-[300px] object-cover shadow-lg transition duration-300 hover:scale-105"
+                className="rounded-md w-full h-full object-contain shadow-lg transition duration-300 hover:scale-105"
                 loading="lazy"
               />
             </div>
