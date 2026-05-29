@@ -157,7 +157,7 @@ const FooterEduMatrix = () => {
                   loading="lazy"
                   src="/images/images-cta.webp"
                   alt="Hubungi kami sekarang untuk layanan les privat berkualitas dari Edumatrix Indonesia. Tersedia program nasional dan internasional yang berfokus pada kesuksesan akademik siswa."
-                  className="w-full h-full rounded-lg cursor-pointer" // Tambahkan cursor-pointer
+                  className="w-full h-full rounded-lg cursor-pointer"
                   width="600"
                   height="180"
                 />
