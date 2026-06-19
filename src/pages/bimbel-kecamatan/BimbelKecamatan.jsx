@@ -9,11 +9,14 @@ import { useEffect, useState } from "react";
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
 import DaftarSekolah from "../../components/DaftarSekolah";
+import FomoTicker from "../../components/FomoTicker";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import HighlightSekolahLokal from "../../components/HighlightSekolahLokal";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
 import PaketBelajarOsn from "../../components/PaketBelajar";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
+import SubjectExplorer from "../../components/SubjectExplorer";
 import SuccessStoryGrid from "../../components/SucessStoryGrid";
 import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
@@ -317,7 +320,13 @@ const BimbelKecamatan = () => {
       </Helmet>
       <HeroKecamatan dataKecamatan={dataKecamatan} />
       <JumlahSiswa />
+      <HighlightSekolahLokal
+        schools={dataKecamatan?.schools}
+        namaWilayah={dynamicKecamatanName}
+      />
       <ListSiswaOSN />
+      <SubjectExplorer namaWilayah={dynamicKecamatanName} />
+
       <Features />
       <Program />
       <YouTubeShortEmbed />
@@ -351,6 +360,7 @@ const BimbelKecamatan = () => {
       <Promo />
       <ContactCs />
       <MediaMassa />
+      <FomoTicker namaWilayah={dynamicKecamatanName} />
     </div>
   );
 };

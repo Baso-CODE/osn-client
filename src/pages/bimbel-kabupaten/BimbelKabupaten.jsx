@@ -8,12 +8,15 @@ import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
 import DaftarSekolah from "../../components/DaftarSekolah";
 import Features from "../../components/Features";
+import FomoTicker from "../../components/FomoTicker";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import HighlightSekolahLokal from "../../components/HighlightSekolahLokal";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
 import PaketBelajarOsn from "../../components/PaketBelajar";
 import SekolahSiswa from "../../components/SekolahSiswa";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
+import SubjectExplorer from "../../components/SubjectExplorer";
 import SuccessStoryGrid from "../../components/SucessStoryGrid";
 import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
@@ -32,7 +35,6 @@ import KecamatanList from "./components/ListKecamatan";
 const BimbelKabupaten = () => {
   const { kotaSlug, kabupatenSlug } = useParams();
   const [kotaKabupatenData, setKotaKabupatenData] = useState(null);
-  console.log("Ini adalah data", kotaKabupatenData);
 
   const formatSlugToTitle = (slug) => {
     return slug
@@ -306,7 +308,13 @@ const BimbelKabupaten = () => {
       </Helmet>
       <HeroKabupaten kotaKabupatenData={kotaKabupatenData} />
       <JumlahSiswa />
+      <HighlightSekolahLokal
+        schools={kotaKabupatenData?.schools?.slice(0, 15)}
+        namaWilayah={dynamicKabupatenName}
+      />
       <ListSiswaOSN />
+      <SubjectExplorer namaWilayah={dynamicKabupatenName} />
+
       <Program />
       <Features />
       <YouTubeShortEmbed />
@@ -341,6 +349,7 @@ const BimbelKabupaten = () => {
       <Promo />
       <ContactCs />
       <MediaMassa />
+      <FomoTicker namaWilayah={dynamicKabupatenName} />
     </div>
   );
 };

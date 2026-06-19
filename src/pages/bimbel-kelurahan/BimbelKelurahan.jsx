@@ -6,12 +6,15 @@ import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
 import DaftarSekolah from "../../components/DaftarSekolah";
 import Features from "../../components/Features";
+import FomoTicker from "../../components/FomoTicker";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import HighlightSekolahLokal from "../../components/HighlightSekolahLokal";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
 import PaketBelajarOsn from "../../components/PaketBelajar";
 import SekolahSiswa from "../../components/SekolahSiswa";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
+import SubjectExplorer from "../../components/SubjectExplorer";
 import SuccessStoryGrid from "../../components/SucessStoryGrid";
 import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
@@ -338,7 +341,12 @@ const BimbelKelurahan = () => {
       </Helmet>
       <HeroKelurahan dataKelurahan={dataKelurahan} />
       <JumlahSiswa />
+      <HighlightSekolahLokal
+        schools={dataKelurahan?.schools}
+        namaWilayah={dynamicKelurahanName}
+      />
       <ListSiswaOSN />
+      <SubjectExplorer namaWilayah={dynamicKelurahanName} />
       <Features />
       <Program />
       <YouTubeShortEmbed />
@@ -372,6 +380,7 @@ const BimbelKelurahan = () => {
       <Promo />
       <ContactCs />
       <MediaMassa />
+      <FomoTicker namaWilayah={dynamicKelurahanName} />
     </div>
   );
 };
