@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
+import DaftarSekolah from "../../components/DaftarSekolah";
 import Features from "../../components/Features";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
@@ -15,7 +16,6 @@ import SuccessStoryGrid from "../../components/SucessStoryGrid";
 import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 import { getKelurahanBySlugUseSEO } from "../../request/kelurahan/getKelurahanBySlugUseSEO";
-import AsalSekolahSiswaEdumatrix from "../home/components/AsalSekolahSiswaEdumatrix";
 import ContactCs from "../home/components/ContactCs";
 import Gallery from "../home/components/Gallery";
 import JumlahSiswa from "../home/components/JumlahSiswa";
@@ -30,7 +30,7 @@ import HeroKelurahan from "./components/HeroKelurahan";
 const BimbelKelurahan = () => {
   const { kotaSlug, kabupatenSlug, kecamatanSlug, kelurahanSlug } = useParams();
   const [dataKelurahan, setDataKelurahan] = useState(null);
-  console.log("ini adalah data kelurahan saya", dataKelurahan);
+  console.log("ini adalah data kelurahan", dataKelurahan);
 
   const formatSlugToTitle = (slug) => {
     return slug
@@ -45,21 +45,32 @@ const BimbelKelurahan = () => {
   const dynamicKabupatenName = formatSlugToTitle(kabupatenSlug) || "Indonesia";
   const dynamicKecamatanName = formatSlugToTitle(kecamatanSlug) || "Indonesia";
   const dynamicKelurahanName = formatSlugToTitle(kelurahanSlug) || "Indonesia";
-
   useEffect(() => {
-    const fetchKecamatanData = async () => {
+    const fetchKelurahanData = async () => {
       try {
+        console.log("Memulai fetch data untuk slug:", kelurahanSlug);
         const result = await getKelurahanBySlugUseSEO(kelurahanSlug);
-        setDataKelurahan(result.data);
+
+        console.log("Raw response dari API client:", result); // ← Cek apakah ada properti 'data' di sini
+
+        if (result && result.data) {
+          setDataKelurahan(result.data);
+        } else {
+          console.warn(
+            "API berhasil tapi properti 'data' tidak ditemukan. Menggunakan fallback.",
+          );
+          setDataKelurahan(result || {});
+        }
       } catch (error) {
-        console.error("Error fetching kelurahan data:", error);
+        console.error("Terjadi error saat fetch data kelurahan:", error); // ← Ini akan mencetak error jika API bermasalah
         setDataKelurahan({});
       }
     };
 
     if (kelurahanSlug) {
-      fetchKecamatanData();
+      fetchKelurahanData();
     } else {
+      console.warn("kelurahanSlug tidak terdeteksi (undefined)");
       setDataKelurahan({});
     }
   }, [kelurahanSlug]);
@@ -349,8 +360,12 @@ const BimbelKelurahan = () => {
       {/* <SuccessStorySlider /> */}
       <SuccessStoryGrid />
       <TransformationOSN />
+      <DaftarSekolah
+        schools={dataKelurahan?.schools}
+        namaWilayah={dynamicKelurahanName}
+      />
       <GoldenTicketShowcase />
-      <AsalSekolahSiswaEdumatrix />
+      {/* <AsalSekolahSiswaEdumatrix /> */}
       <SekolahSiswa />
       <ImpactStatisticsOSN />
       <Accordion />

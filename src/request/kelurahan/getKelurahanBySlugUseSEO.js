@@ -1,12 +1,12 @@
-import { baseUrlClientTest } from "../../utils/config";
+import { baseUrlClient } from "../../utils/config";
 
 export async function getKelurahanBySlugUseSEO(slug) {
   try {
     const response = await fetch(
-      `${baseUrlClientTest}/kelurahans/seo/slug/${slug}`,
+      `${baseUrlClient}/kelurahans/seo/slug/${slug}`,
       {
         method: "GET",
-      }
+      },
     );
 
     const result = await response.json();

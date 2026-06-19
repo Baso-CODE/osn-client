@@ -3,12 +3,12 @@ import { useParams } from "react-router-dom";
 import CarouselHight from "../../components/CarouselHight";
 import Features from "../../components/Features";
 import SekolahSiswa from "../../components/SekolahSiswa";
-import AsalSekolahSiswaEdumatrix from "../home/components/AsalSekolahSiswaEdumatrix";
 import ContactCs from "../home/components/ContactCs";
 
 import { useEffect, useState } from "react";
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
+import DaftarSekolah from "../../components/DaftarSekolah";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
@@ -338,8 +338,12 @@ const BimbelKecamatan = () => {
       {/* <SuccessStorySlider /> */}
       <SuccessStoryGrid />
       <TransformationOSN />
+      <DaftarSekolah
+        schools={dataKecamatan?.schools}
+        namaWilayah={dynamicKecamatanName}
+      />
       <GoldenTicketShowcase />
-      <AsalSekolahSiswaEdumatrix />
+      {/* <AsalSekolahSiswaEdumatrix /> */}
       <SekolahSiswa />
       <KelurahanList />
       <ImpactStatisticsOSN />

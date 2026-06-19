@@ -1,5 +1,4 @@
 import { Helmet } from "react-helmet";
-import AsalSekolahSiswaEdumatrix from "../home/components/AsalSekolahSiswaEdumatrix";
 import ContactCs from "../home/components/ContactCs";
 
 import { useEffect, useState } from "react";
@@ -7,6 +6,7 @@ import { useParams } from "react-router-dom";
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
+import DaftarSekolah from "../../components/DaftarSekolah";
 import Features from "../../components/Features";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
@@ -32,6 +32,7 @@ import KecamatanList from "./components/ListKecamatan";
 const BimbelKabupaten = () => {
   const { kotaSlug, kabupatenSlug } = useParams();
   const [kotaKabupatenData, setKotaKabupatenData] = useState(null);
+  console.log("Ini adalah data", kotaKabupatenData);
 
   const formatSlugToTitle = (slug) => {
     return slug
@@ -326,10 +327,15 @@ const BimbelKabupaten = () => {
       {/* <SuccessStorySlider /> */}
       <SuccessStoryGrid />
       <TransformationOSN />
+      <DaftarSekolah
+        schools={kotaKabupatenData?.schools}
+        namaWilayah={dynamicKabupatenName}
+      />
       <GoldenTicketShowcase />
-      <AsalSekolahSiswaEdumatrix />
+      {/* <AsalSekolahSiswaEdumatrix /> */}
       <SekolahSiswa />
       <KecamatanList />
+
       <ImpactStatisticsOSN />
       <Accordion />
       <Promo />
