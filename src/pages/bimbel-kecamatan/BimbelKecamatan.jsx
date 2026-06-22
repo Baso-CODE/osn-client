@@ -68,7 +68,7 @@ const BimbelKecamatan = () => {
   }, [kecamatanSlug]);
 
   const ogTwitterImage =
-    "https://olimpiade.edumatrix-indonesia.com/images/images-cta.webp";
+    "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
 
   const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
   // Membangun canonical URL dengan semua slug
@@ -166,7 +166,7 @@ const BimbelKecamatan = () => {
         <meta property="og:description" content={ogDescription} />
         <meta property="og:image" content={ogTwitterImage} />
         <meta property="og:image:secure_url" content={ogTwitterImage} />
-        <meta property="og:image:width" content="800" />
+        <meta property="og:image:width" content="600" />
         <meta property="og:image:height" content="600" />
         <meta property="og:image:alt" content={ogImageAlt} />
         <meta property="og:image:type" content="image/webp" />

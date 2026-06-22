@@ -10,6 +10,7 @@ import ContactCs from "../home/components/ContactCs";
 
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
+import FomoTicker from "../../components/FomoTicker";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
 import MediaMassa from "../../components/MediaMassa";
@@ -63,7 +64,7 @@ const BimbelKota = () => {
 
   const imageUrl = kotaData?.foto_kota
     ? `https://node-osn.edusmart-indonesia.com/kota-images/${kotaData.foto_kota}`
-    : "https://olimpiade.edumatrix-indonesia.com/images/images-cta.webp";
+    : "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
 
   // Perbaikan di sini: Membuat canonical URL secara dinamis
   const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
@@ -154,7 +155,7 @@ const BimbelKota = () => {
         <meta property="og:site_name" content="Edumatrix Indonesia" />
         <meta property="og:image" content={imageUrl} />
         <meta property="og:image:secure_url" content={imageUrl} />
-        <meta property="og:image:width" content="800" />
+        <meta property="og:image:width" content="600" />
         <meta property="og:image:height" content="600" />
         <meta property="og:image:alt" content={ogImageAlt} />
         <meta property="og:image:type" content="image/webp" />
@@ -322,6 +323,7 @@ const BimbelKota = () => {
       <Promo />
       <ContactCs />
       <MediaMassa />
+      <FomoTicker namaWilayah={dynamicCityName} />
     </div>
   );
 };

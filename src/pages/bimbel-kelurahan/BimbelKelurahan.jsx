@@ -33,7 +33,6 @@ import HeroKelurahan from "./components/HeroKelurahan";
 const BimbelKelurahan = () => {
   const { kotaSlug, kabupatenSlug, kecamatanSlug, kelurahanSlug } = useParams();
   const [dataKelurahan, setDataKelurahan] = useState(null);
-  console.log("ini adalah data kelurahan", dataKelurahan);
 
   const formatSlugToTitle = (slug) => {
     return slug
@@ -51,10 +50,7 @@ const BimbelKelurahan = () => {
   useEffect(() => {
     const fetchKelurahanData = async () => {
       try {
-        console.log("Memulai fetch data untuk slug:", kelurahanSlug);
         const result = await getKelurahanBySlugUseSEO(kelurahanSlug);
-
-        console.log("Raw response dari API client:", result); // ← Cek apakah ada properti 'data' di sini
 
         if (result && result.data) {
           setDataKelurahan(result.data);
@@ -79,7 +75,7 @@ const BimbelKelurahan = () => {
   }, [kelurahanSlug]);
 
   const ogTwitterImage =
-    "https://olimpiade.edumatrix-indonesia.com/images/images-cta.webp";
+    "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
 
   const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
   // Membangun canonical URL dengan semua slug
@@ -178,7 +174,7 @@ const BimbelKelurahan = () => {
         <meta property="og:description" content={ogDescription} />
         <meta property="og:image" content={ogTwitterImage} />
         <meta property="og:image:secure_url" content={ogTwitterImage} />
-        <meta property="og:image:width" content="800" />
+        <meta property="og:image:width" content="600" />
         <meta property="og:image:height" content="600" />
         <meta property="og:image:alt" content={ogImageAlt} />
         <meta property="og:image:type" content="image/webp" />

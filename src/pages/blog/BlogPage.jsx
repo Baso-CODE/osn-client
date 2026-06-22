@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet";
+import { PulseLoader } from "react-spinners";
 import { getAllIsDeletedArticleQuill } from "../../request/artileWithQuill/getAllIsDeletedArticleQuill";
 import BlogsCard from "./components/BlogsCard";
 import IntroPostBlog from "./components/IntroPostBlog";
 import SearchBlog from "./components/SearchBlog";
-import { Helmet } from "react-helmet";
-import { PulseLoader } from "react-spinners";
 
 const BlogPage = () => {
   const [posts, setPosts] = useState([]);
@@ -32,7 +32,6 @@ const BlogPage = () => {
 
   const handleSearch = (searchQuery) => {
     fetchPosts(null, searchQuery); // Fetch berdasarkan pencarian
-    console.log(searchQuery);
   };
 
   return (
