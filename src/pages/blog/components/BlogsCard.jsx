@@ -6,7 +6,7 @@ import { imageUrlClient } from "../../../utils/imageUrlClient";
 const BlogsCard = ({ posts }) => {
   const navigate = useNavigate();
   return (
-    <div className=" flex justify-center items-center mt-[4vh]">
+    <div className=" flex justify-center items-center mt-[4vh] pb-[6vh]">
       <div className=" max-w-[1240px] w-full">
         <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3

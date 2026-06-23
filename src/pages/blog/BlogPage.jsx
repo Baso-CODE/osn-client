@@ -14,7 +14,7 @@ const BlogPage = () => {
     setLoading(true);
     try {
       const result = await getAllIsDeletedArticleQuill(categoryId, searchQuery);
-      setPosts(result.data || []); // Pastikan data sesuai format
+      setPosts(result.data || []);
     } catch (error) {
       console.error("Error fetching posts:", error);
     } finally {
@@ -23,15 +23,15 @@ const BlogPage = () => {
   };
 
   useEffect(() => {
-    fetchPosts(); // Default fetch semua artikel
+    fetchPosts();
   }, []);
 
   const handleCategoryChange = (categoryId) => {
-    fetchPosts(categoryId); // Fetch berdasarkan kategori
+    fetchPosts(categoryId);
   };
 
   const handleSearch = (searchQuery) => {
-    fetchPosts(null, searchQuery); // Fetch berdasarkan pencarian
+    fetchPosts(null, searchQuery);
   };
 
   return (

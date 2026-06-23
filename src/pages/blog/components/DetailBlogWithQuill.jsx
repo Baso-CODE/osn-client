@@ -13,6 +13,7 @@ import rehypeRaw from "rehype-raw";
 const DetailBlogArticleWithQuill = () => {
   const { slug } = useParams();
   const [post, setPost] = useState(null);
+  console.log("ini adalah post", post);
 
   const [loading, setLoading] = useState(true);
 
@@ -110,36 +111,66 @@ const DetailBlogArticleWithQuill = () => {
           className="rounded-2xl mt-5 mb-5 w-full"
           alt={`Gambar utama artikel Edumatrix Indonesia berjudul "${post.title}", yang membahas topik pendidikan inovatif, tips belajar efektif, dan les privat terbaik untuk persiapan OSN, dengan pendekatan modern untuk membantu siswa mencapai prestasi luar biasa`}
         />
-        <ReactMarkdown className="leading-normal mb-[5vh] font-desc text-[#6B7280]">
+        <ReactMarkdown className="leading-normal mb-[5vh] font-desc text-gray-600">
           {post.description}
         </ReactMarkdown>
-        {/* <div
-          className="leading-9 font-desc text-[#6B7280]"
-          dangerouslySetInnerHTML={{ __html: post.description }}></div> */}
         <ReactMarkdown
-          className="leading-normal font-desc text-[#6B7280] columns-1 lg:columns-2 gap-8"
+          className="leading-relaxed font-desc text-[#6B7280] text-justify"
           rehypePlugins={[rehypeRaw]}
           components={{
             h2: ({ children }) => (
-              <h2 className="text-[1.3rem] font-bold font-title_blog text-gray-800 mb-2">
+              <h2 className="text-lg md:text-xl font-bold font-title_blog text-gray-800 mt-10 md:mt-12 mb-4 tracking-wide border-b pb-2 clear-both block">
                 {children}
               </h2>
             ),
             h3: ({ children }) => (
-              <h3 className="text-[1.1rem] font-semibold font-title_blog text-gray-700 mb-2">
+              <h3 className="text-base md:text-lg font-semibold font-title_blog text-gray-700 mt-8 md:mt-10 mb-3 clear-both block">
                 {children}
               </h3>
             ),
             p: ({ children }) => (
-              <p className="text-[0.9rem] text-gray-600 font-desc mb-1">
+              <p className="text-sm md:text-[16px] text-gray-600 font-desc leading-relaxed mb-5">
                 {children}
               </p>
             ),
             ul: ({ children }) => (
-              <ul className="list-disc pl-5 mb-4 font-desc">{children}</ul>
+              <ul className="list-disc pl-6 mb-5 space-y-2 text-gray-600 font-desc mt-1">
+                {children}
+              </ul>
+            ),
+            ol: ({ children }) => (
+              <ol className="list-decimal pl-6 mb-5 space-y-2 text-gray-600 font-desc mt-2">
+                {children}
+              </ol>
             ),
             li: ({ children }) => (
-              <li className="mb-2 text-gray-700 font-desc">{children}</li>
+              <li className="text-gray-700 font-desc leading-relaxed">
+                {children}
+              </li>
+            ),
+            a: ({ href, children }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F59E0B] hover:text-[#D97706] underline font-medium transition-colors">
+                {children}
+              </a>
+            ),
+            blockquote: ({ children }) => (
+              <blockquote className="border-l-4 border-[#F59E0B] pl-4 italic text-gray-500 my-6 bg-amber-50/50 py-3 pr-3 rounded-r-lg font-desc">
+                {children}
+              </blockquote>
+            ),
+            strong: ({ children }) => (
+              <strong className="font-bold text-gray-900">{children}</strong>
+            ),
+            img: ({ src, alt }) => (
+              <img
+                src={src}
+                alt={alt || "Gambar artikel Edumatrix"}
+                className="rounded-xl my-6 max-w-full h-auto mx-auto shadow-sm"
+              />
             ),
           }}>
           {post.descriptionQuill}
