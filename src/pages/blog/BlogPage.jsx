@@ -81,7 +81,7 @@ const BlogPage = () => {
               alt="Logo atau simbol yang mewakili Edumatrix Indonesia, yang mencerminkan komitmen perusahaan dalam memberikan pendidikan berkualitas dan informasi terkini untuk para siswa dan orang tua."
               className="w-40 h-auto object-contain"
             />
-            \<p className="text-lg font-semibold">No posts available</p>
+            <p className="text-lg font-semibold">No posts available</p>
           </div>
         )}
         {posts.length > 0 && <BlogsCard posts={posts} />}

@@ -1,13 +1,13 @@
 /* eslint-disable react/prop-types */
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { FaSearch } from "react-icons/fa";
-import Breadcrumb from "./BreadCrumb";
 import { getCategoryArticleRequestClient } from "../../../request/article/getAllCategoryArticleRequest";
+import Breadcrumb from "./BreadCrumb";
 
 const SearchBlog = ({ selectedTag, onSearch }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [categories, setCategories] = useState([]);
-  const [searchInput, setSearchInput] = useState(""); // State untuk input
+  const [searchInput, setSearchInput] = useState("");
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -15,9 +15,9 @@ const SearchBlog = ({ selectedTag, onSearch }) => {
         const result = await getCategoryArticleRequestClient();
 
         const formattedCategories = [
-          { id: null, name: "All" }, // Default "All" category
+          { id: null, name: "All" },
           ...result.data.map((category) => ({
-            id: category.id, // Sesuaikan dengan struktur data dari API
+            id: category.id,
             name: category.name,
           })),
         ];
@@ -36,7 +36,7 @@ const SearchBlog = ({ selectedTag, onSearch }) => {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    onSearch(searchInput); // Kirimkan pencarian ke parent
+    onSearch(searchInput);
   };
 
   return (

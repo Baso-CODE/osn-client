@@ -4,9 +4,8 @@ import { Link, useLocation } from "react-router-dom";
 const Breadcrumb = ({ selectedTag }) => {
   const location = useLocation();
 
-  const pathParts = location.pathname.split("/").filter(Boolean); // Extract the parts from the URL
+  const pathParts = location.pathname.split("/").filter(Boolean);
 
-  // Handling breadcrumb items based on the path
   const breadcrumbs = [
     { name: "Home", link: "/" },
     ...pathParts.map((part, index) => {
