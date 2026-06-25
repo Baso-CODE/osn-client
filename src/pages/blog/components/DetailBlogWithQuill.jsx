@@ -13,7 +13,6 @@ import rehypeRaw from "rehype-raw";
 const DetailBlogArticleWithQuill = () => {
   const { slug } = useParams();
   const [post, setPost] = useState(null);
-  console.log("ini adalah post", post);
 
   const [loading, setLoading] = useState(true);
 
