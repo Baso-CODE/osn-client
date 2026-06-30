@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const FomoTicker = ({ namaWilayah }) => {
   const [isVisible, setIsVisible] = useState(false);
-  const [notification, setNotification] = useState({});
+  const [notification, setNotification] = useState(null);
   const [isClosedByUser, setIsClosedByUser] = useState(false);
 
   // Data tiruan dinamis untuk efek FOMO
@@ -30,8 +30,7 @@ const FomoTicker = ({ namaWilayah }) => {
     const randomLevel = levels[Math.floor(Math.random() * levels.length)];
     const randomTime = times[Math.floor(Math.random() * times.length)];
 
-    // Dua tipe notifikasi: Pendaftaran atau Peringatan Kuota
-    const isRegistration = Math.random() > 0.3; // 70% munculin pendaftaran, 30% peringatan kuota
+    const isRegistration = Math.random() > 0.3;
 
     if (isRegistration) {
       return {
@@ -41,7 +40,7 @@ const FomoTicker = ({ namaWilayah }) => {
         time: randomTime,
       };
     } else {
-      const sisaKuota = Math.floor(Math.random() * 3) + 1; // Random 1 - 3
+      const sisaKuota = Math.floor(Math.random() * 3) + 1;
       return {
         type: "alert",
         title: "Peringatan Kuota ⚠️",
@@ -51,25 +50,41 @@ const FomoTicker = ({ namaWilayah }) => {
     }
   };
 
+  // Fungsi untuk Memutar Suara Notifikasi
+  const playNotificationSound = () => {
+    try {
+      const audio = new Audio("/sounds/notification.mp3");
+      audio.volume = 0.4; // Nilai volume (0.0 - 1.0)
+
+      audio.play().catch((error) => {
+        // Menangani aturan Autoplay browser jika user belum berinteraksi dengan halaman
+        console.warn(
+          "Audio autoplay ditangguhkan browser hingga interaksi user pertama.",
+          error.message,
+        );
+      });
+    } catch (err) {
+      console.error("Gagal memuat sistem audio:", err);
+    }
+  };
+
   useEffect(() => {
-    // Jika user menekan tombol close (X), hentikan semua animasi pop-up
     if (isClosedByUser) return;
 
-    // Fungsi untuk mengatur siklus muncul dan hilangnya toast
     const runTickerCycle = () => {
       setNotification(generateRandomNotification());
       setIsVisible(true);
+      playNotificationSound();
 
-      // Sembunyikan setelah 5 detik
+      // Sembunyikan pop-up setelah 5 detik
       setTimeout(() => {
         setIsVisible(false);
       }, 5000);
     };
 
-    // Jalankan pertama kali setelah 3 detik halaman dimuat
+    // Trigger pertama kali setelah 3 detik halaman dimuat
     const initialTimeout = setTimeout(runTickerCycle, 3000);
-
-    // Ulangi siklus setiap 15 detik (5 detik muncul, 10 detik sembunyi)
+    // Ulangi siklus berkala setiap 15 detik
     const interval = setInterval(runTickerCycle, 15000);
 
     return () => {
@@ -78,8 +93,7 @@ const FomoTicker = ({ namaWilayah }) => {
     };
   }, [namaWilayah, isClosedByUser]);
 
-  // Jika user sudah close, jangan render apa-apa
-  if (isClosedByUser) return null;
+  if (isClosedByUser || !notification) return null;
 
   return (
     <div className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-50 pointer-events-none">
@@ -98,7 +112,7 @@ const FomoTicker = ({ namaWilayah }) => {
               }`}></div>
 
             <div className="flex items-start gap-3">
-              {/* Ikon */}
+              {/* Wadah Ikon */}
               <div className="flex-shrink-0 mt-1">
                 {notification.type === "alert" ? (
                   <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-500">
