@@ -17,7 +17,7 @@ const Breadcrumb = ({ selectedTag }) => {
   ];
 
   return (
-    <div className="hidden sm:block text-[#111827] py-4 px-4">
+    <div className="hidden sm:block text-[#111827] py-4">
       <div className="flex flex-wrap items-center space-x-2 text-sm sm:text-base">
         {breadcrumbs.map((breadcrumb, index) => (
           <span key={breadcrumb.link} className="flex items-center">

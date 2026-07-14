@@ -8,13 +8,37 @@ import { imageUrlClient } from "../../../utils/imageUrlClient";
 import Breadcrumb from "./BreadCrumb";
 
 import { Helmet } from "react-helmet";
-import rehypeRaw from "rehype-raw";
+// Impor ikon WhatsApp dari react-icons jika sudah terinstal
+import { FaWhatsapp } from "react-icons/fa";
 
 const DetailBlogArticleWithQuill = () => {
   const { slug } = useParams();
   const [post, setPost] = useState(null);
-
   const [loading, setLoading] = useState(true);
+
+  // Data Customer Service
+  const csContacts = [
+    {
+      name: "Kak Nevita",
+      phone: "6285815095359",
+      subtitle: "(CS Edumatrix Indonesia)",
+    },
+    {
+      name: "Kak Putri",
+      phone: "6285724543040",
+      subtitle: "(CS Edumatrix Indonesia)",
+    },
+    {
+      name: "Kak Sari",
+      phone: "6285712217876",
+      subtitle: "(CS Edumatrix Indonesia)",
+    },
+    {
+      name: "Kak Asyah",
+      phone: "6281215523902",
+      subtitle: "(CS Edumatrix Indonesia)",
+    },
+  ];
 
   useEffect(() => {
     const fetchPost = async () => {
@@ -77,14 +101,12 @@ const DetailBlogArticleWithQuill = () => {
         />
         <link rel="canonical" href={window.location.href} />
       </Helmet>{" "}
-      {/* Ganti warna biru dengan yang lebih lembut */}
       <div className="max-w-[1240px] w-full my-10 px-4">
         <Breadcrumb selectedTag={post.tag} />
         <h3 className="text-[#F59E0B] text-[12px] md:text-[16px] font-title_blog">
           Edumatrix Education
         </h3>
-        {/* <h3 className="text-red-500 text-[12px]">{post.tag}</h3> */}
-        <h1 className="text-[23px] font-bold text-[#111827] font-title_blog">
+        <h1 className="text-[23px] md:text-[32px] font-bold text-[#111827] font-title_blog mt-2 leading-tight">
           {post.title}
         </h1>
         <div className="flex items-center mt-5">
@@ -92,14 +114,13 @@ const DetailBlogArticleWithQuill = () => {
             loading="eager"
             src="/images/logo_edm.webp"
             className="w-[35px] rounded-full"
-            alt="Logo Edumatrix Indonesia, lembaga pendidikan terkemuka yang menyediakan les privat berkualitas tinggi untuk berbagai program, termasuk OSN, dengan pengajaran terbaik dan pendekatan yang disesuaikan untuk membantu siswa meraih prestasi akademik maksimal di tingkat nasional dan internasional"
+            alt="Logo Edumatrix Indonesia"
           />
           <div className="ml-2">
-            <h3 className="font-bold text-[12px] text-[#111827 ] font-title_blog">
+            <h3 className="font-bold text-[12px] text-[#111827] font-title_blog">
               {post.authorName}
             </h3>
             <h3 className="text-gray-500 text-[10px]">
-              {" "}
               {formatDate(post.publishDate)}
             </h3>
           </div>
@@ -107,73 +128,57 @@ const DetailBlogArticleWithQuill = () => {
         <img
           loading="eager"
           src={`${imageUrlClient}/articlequill-images/${post.mainImage}`}
-          className="rounded-2xl mt-5 mb-5 w-full"
-          alt={`Gambar utama artikel Edumatrix Indonesia berjudul "${post.title}", yang membahas topik pendidikan inovatif, tips belajar efektif, dan les privat terbaik untuk persiapan OSN, dengan pendekatan modern untuk membantu siswa mencapai prestasi luar biasa`}
+          className="rounded-2xl mt-5 mb-5 w-full object-cover max-h-[500px]"
+          alt={`Gambar utama artikel ${post.title}`}
         />
-        <ReactMarkdown className="leading-normal mb-[5vh] font-desc text-gray-600">
+        <ReactMarkdown className="leading-normal mb-[5vh] font-desc text-gray-600 text-justify">
           {post.description}
         </ReactMarkdown>
-        <ReactMarkdown
-          className="leading-relaxed font-desc text-[#6B7280] text-justify"
-          rehypePlugins={[rehypeRaw]}
-          components={{
-            h2: ({ children }) => (
-              <h2 className="text-lg md:text-xl font-bold font-title_blog text-gray-800 mt-10 md:mt-12 mb-4 tracking-wide border-b pb-2 clear-both block">
-                {children}
-              </h2>
-            ),
-            h3: ({ children }) => (
-              <h3 className="text-base md:text-lg font-semibold font-title_blog text-gray-700 mt-8 md:mt-10 mb-3 clear-both block">
-                {children}
-              </h3>
-            ),
-            p: ({ children }) => (
-              <p className="text-sm md:text-[16px] text-gray-600 font-desc leading-relaxed mb-5">
-                {children}
-              </p>
-            ),
-            ul: ({ children }) => (
-              <ul className="list-disc pl-6 mb-5 space-y-2 text-gray-600 font-desc mt-1">
-                {children}
-              </ul>
-            ),
-            ol: ({ children }) => (
-              <ol className="list-decimal pl-6 mb-5 space-y-2 text-gray-600 font-desc mt-2">
-                {children}
-              </ol>
-            ),
-            li: ({ children }) => (
-              <li className="text-gray-700 font-desc leading-relaxed">
-                {children}
-              </li>
-            ),
-            a: ({ href, children }) => (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#F59E0B] hover:text-[#D97706] underline font-medium transition-colors">
-                {children}
-              </a>
-            ),
-            blockquote: ({ children }) => (
-              <blockquote className="border-l-4 border-[#F59E0B] pl-4 italic text-gray-500 my-6 bg-amber-50/50 py-3 pr-3 rounded-r-lg font-desc">
-                {children}
-              </blockquote>
-            ),
-            strong: ({ children }) => (
-              <strong className="font-bold text-gray-900">{children}</strong>
-            ),
-            img: ({ src, alt }) => (
-              <img
-                src={src}
-                alt={alt || "Gambar artikel Edumatrix"}
-                className="rounded-xl my-6 max-w-full h-auto mx-auto shadow-sm"
-              />
-            ),
-          }}>
-          {post.descriptionQuill}
-        </ReactMarkdown>
+        <div
+          className="leading-relaxed font-desc text-[#6B7280] text-justify prose-quill mb-12"
+          dangerouslySetInnerHTML={{ __html: post.descriptionQuill }}
+        />
+
+        {/* --- SECTION CTA CUSTOMER SERVICE --- */}
+        <div className="mt-12 p-6 md:p-8 bg-white rounded-2xl shadow-sm border border-gray-100 text-center">
+          <h2 className="text-xl md:text-2xl font-bold text-[#111827] font-title_blog">
+            Butuh Konsultasi Program Belajar?
+          </h2>
+          <p className="text-gray-500 text-sm md:text-base mt-2 mb-6 max-w-2xl mx-auto">
+            Gunakan kesempatan konsultasi gratis hari ini untuk persiapan OSN,
+            ujian sekolah, atau program masuk PTN bersama tim ahli kami. Hubungi
+            salah satu CS kami di bawah ini:
+          </p>
+
+          {/* Looping Buttons CS */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {csContacts.map((cs, index) => {
+              // Generate custom text untuk WhatsApp chat
+              const waText = encodeURIComponent(
+                `Halo ${cs.name}, saya ingin berkonsultasi mengenai program belajar di Edumatrix setelah membaca artikel: "${post.title}"`,
+              );
+              const waUrl = `https://wa.me/${cs.phone}?text=${waText}`;
+
+              return (
+                <a
+                  key={index}
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center justify-center p-4 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition duration-300 group">
+                  <div className="flex items-center gap-2 text-emerald-600 font-bold text-base">
+                    <FaWhatsapp className="text-xl group-hover:scale-110 transition duration-300" />
+                    <span>{cs.name}</span>
+                  </div>
+                  <span className="text-xs text-gray-400 mt-1">
+                    {cs.subtitle}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+        {/* --- END OF SECTION CTA --- */}
       </div>
     </div>
   );

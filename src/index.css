@@ -94,7 +94,9 @@
 }
 
 .kota-item {
-  transition: transform 0.3s ease, background-color 0.3s ease,
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
@@ -128,3 +130,72 @@
 .dark .ql-toolbar .ql-picker-item:hover {
   background-color: #4a5568;
 } */
+.prose-quill h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.prose-quill h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-quill p {
+  font-size: 1rem;
+  color: #4b5563;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.prose-quill ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prose-quill ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.prose-quill li {
+  color: #374151;
+  line-height: 1.75;
+}
+
+.prose-quill strong {
+  font-weight: 700;
+  color: #111827;
+}
+
+.prose-quill blockquote {
+  border-left: 4px solid #f59e0b;
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
+  background-color: rgb(255 251 235 / 0.5);
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+  color: #6b7280;
+}
+
+.prose-quill a {
+  color: #f59e0b;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.prose-quill a:hover {
+  color: #d97706;
+}
