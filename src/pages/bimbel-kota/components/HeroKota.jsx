@@ -15,16 +15,12 @@ const HeroKota = ({ kotaData }) => {
       <div className="py-16 px-2 mt-16 text-white max-w-[1240px]  lg:min-h-[70vh] xl:min-h-[73vh] ">
         <div className="flex flex-col lg:flex-row gap-14  ">
           <div className="lg:w-1/2 ">
-            <h1
-              className="text-[38px] uppercase font-bold leading-10 font-title mb-8"
-              data-aos="fade-down">
+            <h1 className="text-[38px] uppercase font-bold leading-10 font-title mb-8">
               BIMBEL & LES PRIVAT OSN KSN IMO SD SMP SMA Di{" "}
               <span className="text-[#faae17]">{namaKota}</span> TERBAIK #1
             </h1>
 
-            <p
-              className="mb-4 font-desc text-[1rem] leading-[19px] font-medium"
-              data-aos="fade-right">
+            <p className="mb-4 font-desc text-[1rem] leading-[19px] font-medium">
               Edumatrix hadir di{" "}
               <span className="text-[#faae17] font-extrabold uppercase">
                 {namaKota}
@@ -46,7 +42,6 @@ const HeroKota = ({ kotaData }) => {
               sains tingkat dunia.
             </p>
             <Link
-              data-aos="fade-up"
               to={contactData?.link_cta}
               className="group relative inline-flex w-[100%] md:w-[50%] lg:w-[40%] h-[calc(48px+8px)] items-center justify-center rounded-full bg-[#F68507] py-1 pl-6 pr-14 font-medium text-neutral-50">
               <span className="z-10 pr-2"> Daftar Sekarang</span>
@@ -70,9 +65,7 @@ const HeroKota = ({ kotaData }) => {
             </Link>
           </div>
 
-          <div
-            className="lg:w-1/2 flex justify-center items-center"
-            data-aos="fade-left">
+          <div className="lg:w-1/2 flex justify-center items-center">
             <img
               loading="eager"
               src={`${imageUrlClient}/kota-images/${

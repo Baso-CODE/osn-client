@@ -148,9 +148,11 @@ const FooterEduMatrix = () => {
           <div className="flex flex-col items-center">
             <h3 className="text-lg font-title font-bold mb-4">Contact us:</h3>
             <div className="items-center">
-              {/* Menggunakan tag <a> HTML biasa */}
               <a
-                href={contactData?.link_cta}
+                href={
+                  contactData?.link_cta ||
+                  "https://api.whatsapp.com/send?phone=6282174144728&text=Halo%20Kak%20Iva%20saya%20ingin%20tanya%20program%20les%20privat%20OSN%20Edumatrix"
+                }
                 target="_blank"
                 rel="noopener noreferrer">
                 <img

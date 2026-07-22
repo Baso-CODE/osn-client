@@ -49,10 +49,13 @@ function App() {
   }, [dispatch]);
 
   useEffect(() => {
+    const isMobile = window.innerWidth < 768;
+
     AOS.init({
-      duration: 600,
+      duration: isMobile ? 300 : 600,
       once: true,
-      disable: "mobile",
+      offset: isMobile ? 50 : 120,
+      delay: isMobile ? 0 : 100,
     });
   }, []);
 

@@ -1,7 +1,6 @@
 const YouTubeShortEmbed = () => {
   const videoId = "Pi0jI_mvQRw";
-  const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=0&controls=1&modestbranding=1&rel=0&showinfo=0`;
-
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&controls=1&modestbranding=1&rel=0&showinfo=0`;
   return (
     <section className="relative py-16 bg-[#04397d] overflow-hidden min-h-[100vh]">
       <div className=" max-w-[1240px] mx-auto px-4 mb-[8rem] ">

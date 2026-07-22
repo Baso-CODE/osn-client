@@ -23,7 +23,7 @@ export default defineConfig({
           "vendor-motion": ["framer-motion"],
           "vendor-aos": ["aos"],
 
-          "vendor-carousel": ["swiper", "react-multi-carousel"],
+          "vendor-carousel": ["swiper"],
 
           "vendor-icons": ["react-icons"],
 

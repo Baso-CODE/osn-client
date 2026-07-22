@@ -1,0 +1,20 @@
+# Edumatrix Indonesia — Les Privat Olimpiade OSN
+
+Edumatrix Indonesia adalah platform bimbingan belajar les privat untuk persiapan Olimpiade Sains Nasional (OSN), IMO, JISMO, ISO, dan KSN.
+
+## Halaman Utama
+
+- [Beranda](https://olimpiade.edumatrix-indonesia.com/)
+- [Tentang Kami](https://olimpiade.edumatrix-indonesia.com/about)
+- [Program](https://olimpiade.edumatrix-indonesia.com/program)
+- [Kontak](https://olimpiade.edumatrix-indonesia.com/contact)
+- [Blog](https://olimpiade.edumatrix-indonesia.com/blog)
+
+## Layanan
+
+Kami menyediakan les privat olimpiade untuk jenjang SD, SMP, dan SMA dengan pengajar berpengalaman dan peraih medali OSN.
+
+## Kontak
+
+- Website: https://olimpiade.edumatrix-indonesia.com
+- WhatsApp: https://api.whatsapp.com/send?phone=6282174144728

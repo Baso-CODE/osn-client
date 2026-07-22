@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /program
+Allow: /contact
+Allow: /blog/
+Allow: /bimbel-osn-imo-jismo-iso-ksn-di-kota/
+
+Disallow: /assets/
+Disallow: /src/
+
+Sitemap: https://olimpiade.edumatrix-indonesia.com/sitemap.xml
+Sitemap: https://olimpiade.edumatrix-indonesia.com/sitemap-article.xml
