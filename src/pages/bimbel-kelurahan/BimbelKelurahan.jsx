@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
@@ -61,6 +61,7 @@ const BimbelKelurahan = () => {
           setDataKelurahan(result || {});
         }
       } catch (error) {
+        ``;
         console.error("Terjadi error saat fetch data kelurahan:", error); // ← Ini akan mencetak error jika API bermasalah
         setDataKelurahan({});
       }

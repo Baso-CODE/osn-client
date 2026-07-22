@@ -54,8 +54,10 @@ const PaketBelajarOsn = () => {
                   <li
                     className="flex items-start text-gray-700 text-base"
                     key={i}>
-                    <FaCheck className="text-green-500 mr-3 mt-1 flex-shrink-0" />{" "}
-                    {/* Ikon check */}
+                    <FaCheck
+                      className="text-green-500 mr-3 mt-1 flex-shrink-0"
+                      aria-hidden="true"
+                    />
                     {item}
                   </li>
                 ))}

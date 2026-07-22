@@ -1,30 +1,51 @@
 /* eslint-disable react/prop-types */
-import { Helmet } from "react-helmet";
-import Accordion from "../../components/AccordionFAQ";
-import CarouselHight from "../../components/CarouselHight";
-import SekolahSiswa from "../../components/SekolahSiswa";
-import AsalSekolahSiswaEdumatrix from "./components/AsalSekolahSiswaEdumatrix";
-import ContactCs from "./components/ContactCs";
+import { lazy, Suspense } from "react";
+import { Helmet } from "react-helmet-async";
+
+import ListSiswaOSN from "../../components/ListSiswaOSN";
 import Hero from "./components/Hero";
 import JumlahSiswa from "./components/JumlahSiswa";
-import Kota from "./components/Kota";
+const Program = lazy(() => import("./components/Program"));
+const YouTubeShortEmbed = lazy(
+  () => import("../../components/YouTubeShortEmbed"),
+);
+const PaketBelajarOsn = lazy(() => import("../../components/PaketBelajar"));
+const CarouselHight = lazy(() => import("../../components/CarouselHight"));
+const CustomCarousel = lazy(() => import("../../components/Carousel"));
+const TingkatPendidikan = lazy(() => import("./components/TingkatPendidikan"));
+const Pilihan = lazy(() => import("./components/Pilihan"));
+const MengapaHarusEdumatrix = lazy(
+  () => import("./components/MengapaHarusEdumatrix"),
+);
+const Pengajar = lazy(() => import("./components/Pengajar"));
+const Gallery = lazy(() => import("./components/Gallery"));
+const SuccessStoryGrid = lazy(() => import("../../components/SucessStoryGrid"));
+const TestimoniOrangTua = lazy(() => import("../../components/TestimoniOrtu"));
+const TransformationOSN = lazy(
+  () => import("../../components/TransformationOSN"),
+);
+const GoldenTicketShowcase = lazy(
+  () => import("../../components/GoldenTicketShowcase"),
+);
+const AsalSekolahSiswaEdumatrix = lazy(
+  () => import("./components/AsalSekolahSiswaEdumatrix"),
+);
+const SekolahSiswa = lazy(() => import("../../components/SekolahSiswa"));
+const Kota = lazy(() => import("./components/Kota"));
+const ImpactStatisticsOSN = lazy(
+  () => import("../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix"),
+);
+const Accordion = lazy(() => import("../../components/AccordionFAQ"));
+const Promo = lazy(() => import("./components/Promo"));
+const ContactCs = lazy(() => import("./components/ContactCs"));
+const MediaMassa = lazy(() => import("../../components/MediaMassa"));
+const FomoTicker = lazy(() => import("../../components/FomoTicker"));
 
-import CustomCarousel from "../../components/Carousel";
-import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
-import ListSiswaOSN from "../../components/ListSiswaOSN";
-import MediaMassa from "../../components/MediaMassa";
-import PaketBelajarOsn from "../../components/PaketBelajar";
-import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
-import SuccessStoryGrid from "../../components/SucessStoryGrid";
-import TransformationOSN from "../../components/TransformationOSN";
-import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
-import Gallery from "./components/Gallery";
-import MengapaHarusEdumatrix from "./components/MengapaHarusEdumatrix";
-import Pengajar from "./components/Pengajar";
-import Pilihan from "./components/Pilihan";
-import Program from "./components/Program";
-import Promo from "./components/Promo";
-import TingkatPendidikan from "./components/TingkatPendidikan";
+const SectionLoader = () => (
+  <div className="w-full h-40 flex items-center justify-center">
+    <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 
 const Home = () => {
   const currentUrl =
@@ -37,29 +58,18 @@ const Home = () => {
   return (
     <div className="overflow-hidden">
       <Helmet>
-        {/* Title Tag */}
-        <title>
-          📚 Les Privat Olimpiade • OSN IMO ISO Unggulan | Edumatrix
-        </title>
-
-        {/* Canonical URL & OG URL */}
+        <title>Les Privat Olimpiade - OSN IMO ISO Unggulan | Edumatrix</title>
         <meta property="og:url" content={currentUrl} />
         <meta property="og:type" content="website" />
         <link rel="canonical" href={currentUrl} />
-
-        {/* Description Meta Tag */}
         <meta
           name="description"
           content="Kursus Les Privat Olimpiade Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami..."
         />
-
-        {/* Keywords Meta Tag */}
         <meta
           name="keywords"
-          content="bimbel OSN, les privat OSN, Olimpiade Sains Nasional, IMO, JISMO, KSN, bimbingan belajar OSN SD, OSN SMP, OSN SMA, persiapan olimpiade, guru olimpiade, materi olimpiade, Edumatrix Indonesia"
+          content="bimbel OSN, les privat OSN, Olimpiade Sains Nasional, IMO, JISMO, KSN, bimbingan belajar OSN SD, OSN SMP, OSN SMA, persiapan olimpiade, Edumatrix Indonesia"
         />
-
-        {/* Open Graph Tags (for social media sharing) */}
         <meta
           property="og:title"
           content="📚 Les Privat Olimpiade • OSN IMO ISO Unggulan | Edumatrix"
@@ -69,9 +79,6 @@ const Home = () => {
           content="Kursus Les Privat Olimpiade Terbaik ✔️ Dibimbing GURU BERPENGALAMAN ✔️ Peraih Lisensi OSN ✔️ Garansi REPORT CARD ✍️ Daftar? Segera kunjungi situs kami..."
         />
         <meta property="og:image" content={ogImage} />
-        <meta property="og:url" content={currentUrl} />
-
-        {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
@@ -83,38 +90,44 @@ const Home = () => {
         />
         <meta name="twitter:image" content={ogImage} />
       </Helmet>
+
       <Hero />
       <JumlahSiswa />
       <ListSiswaOSN />
-      <Program />
-      <YouTubeShortEmbed />
-      <PaketBelajarOsn />
-      <div>
-        <div className=" block md:hidden">
-          <CarouselHight />
-        </div>
-        <div className=" hidden md:block">
-          <CustomCarousel />
-        </div>
-      </div>
 
-      <TingkatPendidikan />
-      <Pilihan />
-      <MengapaHarusEdumatrix />
-      <Pengajar />
-      <Gallery />
-      {/* <SuccessStorySlider /> */}
-      <SuccessStoryGrid />
-      <TransformationOSN />
-      <GoldenTicketShowcase />
-      <AsalSekolahSiswaEdumatrix />
-      <SekolahSiswa />
-      <Kota />
-      <ImpactStatisticsOSN />
-      <Accordion />
-      <Promo />
-      <ContactCs />
-      <MediaMassa />
+      <Suspense fallback={<SectionLoader />}>
+        <Program />
+        <YouTubeShortEmbed />
+        <PaketBelajarOsn />
+
+        <div>
+          <div className="block md:hidden">
+            <CarouselHight />
+          </div>
+          <div className="hidden md:block">
+            <CustomCarousel />
+          </div>
+        </div>
+
+        <TingkatPendidikan />
+        <Pilihan />
+        <MengapaHarusEdumatrix />
+        <Pengajar />
+        <Gallery />
+        <SuccessStoryGrid />
+        <TestimoniOrangTua />
+        <TransformationOSN />
+        <GoldenTicketShowcase />
+        <AsalSekolahSiswaEdumatrix />
+        <SekolahSiswa />
+        <Kota />
+        <ImpactStatisticsOSN />
+        <Accordion />
+        <Promo />
+        <ContactCs />
+        <MediaMassa />
+        <FomoTicker />
+      </Suspense>
     </div>
   );
 };

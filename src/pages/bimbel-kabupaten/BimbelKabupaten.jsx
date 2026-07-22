@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet-async";
 import ContactCs from "../home/components/ContactCs";
 
 import { useEffect, useState } from "react";

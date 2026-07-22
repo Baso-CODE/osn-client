@@ -64,7 +64,10 @@ const Floatingcta = () => {
                   repeatType: "loop",
                   ease: "easeInOut",
                 }}>
-                <FaWhatsapp className="text-white text-3xl" />
+                <FaWhatsapp
+                  className="text-white text-3xl"
+                  aria-hidden="true"
+                />
                 {/* Notifikasi jika ada pesan baru */}
                 {unreadMessages > 0 && (
                   <motion.span className="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full animate-bounce">

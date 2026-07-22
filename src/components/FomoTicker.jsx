@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 
-const FomoTicker = ({ namaWilayah }) => {
+const FomoTicker = ({ namaWilayah = "sekitar Anda" }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [notification, setNotification] = useState(null);
   const [isClosedByUser, setIsClosedByUser] = useState(false);
@@ -180,7 +180,6 @@ const FomoTicker = ({ namaWilayah }) => {
 };
 
 FomoTicker.propTypes = {
-  namaWilayah: PropTypes.string.isRequired,
+  namaWilayah: PropTypes.string,
 };
-
 export default FomoTicker;

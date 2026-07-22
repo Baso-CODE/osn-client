@@ -37,11 +37,11 @@ const SuccessStoryGrid = () => {
     <section className="py-8 sm:py-12 bg-gradient-to-r from-[#04397d] to-[#023ea9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* HEADER */}
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-white text-center mb-4 sm:mb-6">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-white text-center mb-4 sm:mb-6 font-title">
           Kisah Sukses Alumni Kami
         </h2>
 
-        <p className="text-lg sm:text-xl text-white text-center mb-8 sm:mb-12 max-w-3xl mx-auto opacity-90">
+        <p className="text-lg sm:text-xl text-white text-center mb-8 sm:mb-12 max-w-3xl mx-auto opacity-90 font-desc">
           Mereka adalah bukti nyata keberhasilan program bimbingan kami.
           Bergabunglah dengan Edumatrix Indonesia dan jadilah kisah sukses
           berikutnya!

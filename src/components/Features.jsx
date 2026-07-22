@@ -22,7 +22,7 @@ const Features = () => {
           {/* subheading */}
           <div className=" flex items-center space-x-4" data-aos="fade-down">
             <div className=" w-12 h-12 bg-[#F68507] rounded-full flex items-center justify-center flex-col">
-              <FaBriefcase className=" h-6 w-6 text-white" />
+              <FaBriefcase className=" h-6 w-6 text-white" aria-hidden="true" />
             </div>
             <h2 className=" text-xl  font-semibold font-title text-gray-800">
               Pengalaman belajar premium

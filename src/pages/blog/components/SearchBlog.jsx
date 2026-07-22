@@ -61,7 +61,10 @@ const SearchBlog = ({ selectedTag, onSearch }) => {
           <form
             onSubmit={handleSearchSubmit}
             className="bg-white shadow-lg p-2 md:p-3 rounded-lg mt-[-20px] flex items-center space-x-2 md:w-[50%] w-[80%]">
-            <FaSearch className="text-[20px] text-gray-500" />
+            <FaSearch
+              className="text-[20px] text-gray-500"
+              aria-hidden="true"
+            />
             <input
               type="text"
               placeholder="Search"

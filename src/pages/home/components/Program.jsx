@@ -13,12 +13,24 @@ import { getAllProgramBelajarIsDeleted } from "../../../request/program/getAllIs
 import { imageUrlClient } from "../../../utils/imageUrlClient";
 
 const icons = [
-  <AiOutlineBulb className="bg-transparent text-blue-900" />,
-  <AiOutlineCheckCircle className="bg-transparent text-orange-500" />,
-  <AiOutlineStar className="bg-transparent text-blue-900" />,
-  <AiOutlineUser className="bg-transparent text-orange-500" />,
-  <AiOutlineCheckSquare className="bg-transparent text-blue-900" />,
-  <TbMessageCircleQuestion className="bg-transparent text-orange-500" />,
+  <AiOutlineBulb className="bg-transparent text-blue-900" aria-hidden="true" />,
+  <AiOutlineCheckCircle
+    className="bg-transparent text-orange-500"
+    aria-hidden="true"
+  />,
+  <AiOutlineStar className="bg-transparent text-blue-900" aria-hidden="true" />,
+  <AiOutlineUser
+    className="bg-transparent text-orange-500"
+    aria-hidden="true"
+  />,
+  <AiOutlineCheckSquare
+    className="bg-transparent text-blue-900"
+    aria-hidden="true"
+  />,
+  <TbMessageCircleQuestion
+    className="bg-transparent text-orange-500"
+    aria-hidden="true"
+  />,
 ];
 
 const Program = () => {

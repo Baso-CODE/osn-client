@@ -35,6 +35,7 @@ const FloatingCTALooping = () => {
               <AiOutlineClose
                 className="cursor-pointer text-gray-500 hover:text-gray-700 text-2xl"
                 onClick={closeModal}
+                aria-hidden="true"
               />
             </div>
             <ul className="mt-4 space-y-4">
@@ -136,7 +137,10 @@ const FloatingCTALooping = () => {
                   }}
                   whileHover={{ scale: 1.1 }} // Efek hover tambahan
                 >
-                  <FaWhatsapp className="text-white text-3xl" />
+                  <FaWhatsapp
+                    className="text-white text-3xl"
+                    aria-label="Hubungi Kami"
+                  />
                 </motion.button>
               </div>
             </div>

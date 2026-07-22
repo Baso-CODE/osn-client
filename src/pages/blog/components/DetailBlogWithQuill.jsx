@@ -8,7 +8,6 @@ import { imageUrlClient } from "../../../utils/imageUrlClient";
 import Breadcrumb from "./BreadCrumb";
 
 import { Helmet } from "react-helmet";
-// Impor ikon WhatsApp dari react-icons jika sudah terinstal
 import { FaWhatsapp } from "react-icons/fa";
 
 const DetailBlogArticleWithQuill = () => {
@@ -167,7 +166,10 @@ const DetailBlogArticleWithQuill = () => {
                   rel="noopener noreferrer"
                   className="flex flex-col items-center justify-center p-4 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition duration-300 group">
                   <div className="flex items-center gap-2 text-emerald-600 font-bold text-base">
-                    <FaWhatsapp className="text-xl group-hover:scale-110 transition duration-300" />
+                    <FaWhatsapp
+                      className="text-xl group-hover:scale-110 transition duration-300"
+                      aria-hidden="true"
+                    />
                     <span>{cs.name}</span>
                   </div>
                   <span className="text-xs text-gray-400 mt-1">

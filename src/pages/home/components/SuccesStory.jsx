@@ -54,7 +54,10 @@ function SuccessStory() {
               <span className="hover:text-white font-medium text-base text-[#faae17]">
                 Swipe Card to see more
               </span>
-              <PiHandSwipeRightBold className="text-[#ffb520] text-3xl cursor-pointer" />
+              <PiHandSwipeRightBold
+                className="text-[#ffb520] text-3xl cursor-pointer"
+                aria-hidden="true"
+              />
             </div>
           </div>
 
