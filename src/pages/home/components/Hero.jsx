@@ -1,5 +1,4 @@
 /* eslint-disable react/prop-types */
-import Tilt from "react-parallax-tilt";
 import { Link } from "react-router-dom";
 import { selectContactCsData } from "../../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../../lib/hooks";
@@ -59,14 +58,18 @@ const Hero = () => {
           </div>
 
           <div className="lg:w-1/2 flex justify-center items-center">
-            <Tilt>
-              <img
-                loading="eager"
-                src="/images/image-preview-landing-page.webp"
-                alt="OSN"
-                className="w-full h-full"
-              />
-            </Tilt>
+            {/* <Tilt> */}
+            <img
+              loading="eager"
+              src="/images/image-preview-landing-page.webp"
+              alt="Hero OSN"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full"
+              width={926}
+              height={730}
+            />
+            {/* </Tilt> */}
           </div>
         </div>
       </div>

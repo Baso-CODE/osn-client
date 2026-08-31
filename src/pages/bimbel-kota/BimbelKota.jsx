@@ -90,9 +90,15 @@ const BimbelKota = () => {
     ? `https://node-osn.edusmart-indonesia.com/kota-images/${kotaData.foto_kota}`
     : "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
 
-  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA ${dynamicCityName} | Matematika Fisika Kimia Biologi Astronomi`;
-  const ogDescription = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO, ISO di ${dynamicCityName} untuk SD SMP SMA. Program Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dengan mentor profesional, kurikulum terstruktur, tryout rutin, dan strategi lolos olimpiade tingkat kota, provinsi hingga nasional.`;
-  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} untuk Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi bersama mentor berpengalaman`;
+  // --- Penyesuaian Judul dan Deskripsi disamakan dengan BimbelKelurahan ---
+  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} Terbaik`;
+  const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO, ISO untuk SD SMP SMA di ${dynamicCityName}. Program Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan sains lainnya dengan mentor berpengalaman, pembinaan intensif, tryout rutin, dan strategi lolos olimpiade nasional.`;
+  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicCityName} | SD SMP SMA Lengkap`;
+  const ogDescription = `Program Les Privat OSN KSN IMO JISMO ISO di ${dynamicCityName}. Pembinaan Matematika, Fisika, Kimia, Biologi, IPA, Astronomi untuk jenjang SD SMP SMA dengan kurikulum terstruktur dan evaluasi rutin.`;
+  const twitterTitle = `Les Privat OSN KSN IMO JISMO ${dynamicCityName} SD SMP SMA Terbaik`;
+  const twitterDescription = `Bimbel OSN, KSN, IMO, JISMO, ISO di ${dynamicCityName}. Fokus semua mata pelajaran olimpiade dengan mentor profesional dan pendampingan hingga tingkat nasional.`;
+  // --- Akhir Penyesuaian ---
+  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} untuk Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi`;
 
   const articleTags = [
     `bimbel les privat osn ${dynamicCityName.toLowerCase()}`,
@@ -124,8 +130,8 @@ const BimbelKota = () => {
   return (
     <div className="overflow-hidden">
       <Helmet>
-        <title>{ogTitle}</title>
-        <meta name="description" content={ogDescription} />
+        <title>{pageTitle}</title>
+        <meta name="description" content={descriptionContent} />
         <meta name="keywords" content={articleTags.join(", ")} />
         <link rel="canonical" href={canonicalUrl} />
         <meta
@@ -148,10 +154,13 @@ const BimbelKota = () => {
           <meta key={tag} property="og:article:tag" content={tag} />
         ))}
         <meta property="article:section" content="Olimpiade" />
+
+        {/* Twitter Card Tags disamakan */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={ogTitle} />
-        <meta name="twitter:description" content={ogDescription} />
+        <meta name="twitter:title" content={twitterTitle} />
+        <meta name="twitter:description" content={twitterDescription} />
         <meta name="twitter:image" content={imageUrl} />
+
         <script type="application/ld+json">
           {`
             {
@@ -170,19 +179,25 @@ const BimbelKota = () => {
                   "@type": "EducationalOrganization",
                   "@id": "${canonicalUrl}#organization",
                   "name": "Edumatrix Indonesia",
-                  "description": "${ogDescription}",
+                  "description": "Edumatrix Indonesia adalah lembaga bimbel dan les privat Olimpiade Sains Nasional (OSN), KSN, IMO, JISMO, dan ISO untuk jenjang SD, SMP, dan SMA di ${dynamicCityName}. Program mencakup Matematika, Fisika, Kimia, Biologi, IPA, dan Astronomi dengan pendampingan intensif oleh mentor berpengalaman.",
                   "url": "${baseUrl}",
                   "areaServed": "${dynamicCityName}",
                   "sameAs": ["${baseUrl}", "https://www.instagram.com/edumatrix.indonesia/", "https://www.youtube.com/@EdumatrixIndonesia"],
-                  "contactPoint": { "@type": "ContactPoint", "telephone": "+62-812-1552-3902", "contactType": "Customer Service", "areaServed": "ID", "availableLanguage": ["Indonesian", "English"] }
+                  "brand": {
+                    "@type": "Brand",
+                    "name": "Edumatrix Indonesia",
+                    "logo": "${baseUrl}/images/logo-edumatrix.webp"
+                  },
+                  "contactPoint": { "@type": "ContactPoint", "telephone": "+62-821-7414-4728", "contactType": "Customer Service", "areaServed": "ID", "availableLanguage": ["Indonesian", "English"] },
+                  "keywords": "${articleTags.join(", ")}"
                 },
                 {
                   "@type": "WebPage",
                   "@id": "${canonicalUrl}#webpage",
                   "url": "${canonicalUrl}",
-                  "name": "${ogTitle}",
+                  "name": "${pageTitle.replace(/<\/?[^>]+(>|$)/g, "")}",
                   "inLanguage": "id-ID",
-                  "description": "${ogDescription}",
+                  "description": "${descriptionContent}",
                   "isPartOf": { "@id": "${baseUrl}" },
                   "about": { "@id": "${canonicalUrl}#organization" },
                   "mainEntity": {
@@ -198,9 +213,9 @@ const BimbelKota = () => {
                   "@type": "FAQPage",
                   "@id": "${canonicalUrl}#faq",
                   "mainEntity": [
-                    { "@type": "Question", "name": "Siapa pengajar untuk Les Privat Olimpiade di ${dynamicCityName}?", "acceptedAnswer": { "@type": "Answer", "text": "Pengajar kami adalah mentor-mentor pilihan yang merupakan Peraih Medali OSN atau alumni PTN ternama di Indonesia." } },
-                    { "@type": "Question", "name": "Bidang Olimpiade apa saja yang dilayani Edumatrix di ${dynamicCityName}?", "acceptedAnswer": { "@type": "Answer", "text": "Kami melayani Matematika, Fisika, Kimia, Biologi, Komputer, Kebumian, Astronomi, dan Ekonomi untuk jenjang SD, SMP, dan SMA." } },
-                    { "@type": "Question", "name": "Apakah Edumatrix melayani bimbingan online di ${dynamicCityName}?", "acceptedAnswer": { "@type": "Answer", "text": "Ya, kami menawarkan bimbingan tatap muka maupun online untuk siswa di ${dynamicCityName} dan seluruh Indonesia." } }
+                    { "@type": "Question", "name": "Apakah Les Privat Olimpiade Edumatrix dapat dijangkau di Kota ${dynamicCityName}?", "acceptedAnswer": { "@type": "Answer", "text": "Ya, Edumatrix Indonesia melayani Les Privat Tatap Muka (guru datang ke rumah) maupun Les Privat Online untuk siswa di seluruh wilayah Kota ${dynamicCityName}. Kami memastikan guru profesional tersedia di lokasi Anda." } },
+                    { "@type": "Question", "name": "Bagaimana kualifikasi guru Olimpiade di ${dynamicCityName}?", "acceptedAnswer": { "@type": "Answer", "text": "Guru-guru kami adalah lulusan PTN ternama dan sebagian besar merupakan peraih medali Olimpiade Sains Nasional (OSN/KSN), memiliki strategi pengajaran yang terbukti efektif untuk kompetisi Olimpiade." } },
+                    { "@type": "Question", "name": "Materi apa yang dipelajari dalam bimbingan Olimpiade?", "acceptedAnswer": { "@type": "Answer", "text": "Materi mencakup bidang-bidang kompetisi Olimpiade seperti Matematika, Fisika, Kimia, Biologi, dan bidang lainnya, disesuaikan dengan jenjang SD, SMP, atau SMA serta tingkat kesulitan OSN, KSN, IMO, dan ISO." } }
                   ]
                 }
               ]

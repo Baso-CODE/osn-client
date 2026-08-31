@@ -15,3 +15,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </Provider>,
 );
+
+const skeleton = document.getElementById("app-skeleton");
+if (skeleton) skeleton.remove();

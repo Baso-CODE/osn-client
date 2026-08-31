@@ -81,11 +81,11 @@ const BimbelKecamatan = () => {
 
   const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO untuk SD SMP SMA di ${dynamicKecamatanName}. Program Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan sains lainnya. Mentor berpengalaman, kurikulum intensif, tryout rutin, dan pendampingan sampai lolos tingkat nasional.`;
 
-  const ogTitle = `Bimbel Les Privat OSN ${dynamicKecamatanName} | SD SMP SMA Terbaik`;
+  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicKecamatanName} | SD SMP SMA Terbaik`;
 
   const ogDescription = `Program Les Privat OSN KSN IMO JISMO di ${dynamicKecamatanName}. Pembinaan Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dengan mentor profesional dan evaluasi rutin. Konsultasi gratis sekarang!`;
 
-  const twitterTitle = `Les Privat OSN ${dynamicKecamatanName} SD SMP SMA`;
+  const twitterTitle = `Les Privat OSN KSN IMO JISMO ${dynamicKecamatanName} SD SMP SMA`;
 
   const twitterDescription = `Bimbel OSN KSN IMO JISMO di ${dynamicKecamatanName}. Fokus Matematika, Fisika, IPA, Astronomi dan sains lainnya dengan pembinaan intensif dan strategi lolos olimpiade.`;
 

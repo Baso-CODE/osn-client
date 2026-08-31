@@ -77,15 +77,10 @@ const BimbelKabupaten = () => {
 
   // --- Penyesuaian Judul dan Deskripsi hanya dengan nama Kabupaten ---
   const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} Terbaik`;
-
   const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO untuk SD SMP SMA di ${dynamicKabupatenName}. Mentor berpengalaman, program intensif, tryout rutin, dan pendampingan sampai lolos tingkat kabupaten, provinsi, dan nasional. Daftar sekarang!`;
-
   const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicKabupatenName} | Terbaik & Terpercaya`;
-
   const ogDescription = `Program Bimbel Les Privat OSN di ${dynamicKabupatenName} untuk SD SMP SMA. Dibimbing mentor juara, kurikulum terstruktur, evaluasi rutin, dan strategi lolos olimpiade nasional. Konsultasi gratis!`;
-
-  const twitterTitle = `Bimbel Les Privat OSN ${dynamicKabupatenName} Terbaik SD SMP SMA`;
-
+  const twitterTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicKabupatenName} Terbaik SD SMP SMA`;
   const twitterDescription = `Les Privat OSN, KSN, IMO, JISMO di ${dynamicKabupatenName}. Program intensif, mentor berpengalaman, dan pendampingan hingga lolos olimpiade nasional. Hubungi sekarang!`;
   const ogImageAlt = `Program bimbel les privat OSN ${dynamicKabupatenName} persiapan Matematika, Fisika, IPA, Astronomi tingkat SD SMP SMA`;
   const articleTags = [
