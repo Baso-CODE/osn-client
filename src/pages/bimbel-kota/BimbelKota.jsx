@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
 import { getImageKotaBySlug } from "../../request/kota/getImageKotaBySlugRequest";
@@ -7,49 +7,29 @@ import ListSiswaOSN from "../../components/ListSiswaOSN";
 import JumlahSiswa from "../home/components/JumlahSiswa";
 import HeroKota from "./components/HeroKota";
 
-const Program = lazy(() => import("../home/components/Program"));
-const Features = lazy(() => import("../../components/Features"));
-const YouTubeShortEmbed = lazy(
-  () => import("../../components/YouTubeShortEmbed"),
-);
-const PaketBelajarOsn = lazy(() => import("../../components/PaketBelajar"));
-const CarouselHight = lazy(() => import("../../components/CarouselHight"));
-const CustomCarousel = lazy(() => import("../../components/Carousel"));
-const TingkatPendidikan = lazy(
-  () => import("../home/components/TingkatPendidikan"),
-);
-const Pilihan = lazy(() => import("../home/components/Pilihan"));
-const MengapaHarusEdumatrix = lazy(
-  () => import("../home/components/MengapaHarusEdumatrix"),
-);
-const Pengajar = lazy(() => import("../home/components/Pengajar"));
-const Gallery = lazy(() => import("../home/components/Gallery"));
-const SuccessStoryGrid = lazy(() => import("../../components/SucessStoryGrid"));
-const TransformationOSN = lazy(
-  () => import("../../components/TransformationOSN"),
-);
-const GoldenTicketShowcase = lazy(
-  () => import("../../components/GoldenTicketShowcase"),
-);
-const AsalSekolahSiswaEdumatrix = lazy(
-  () => import("../home/components/AsalSekolahSiswaEdumatrix"),
-);
-const SekolahSiswa = lazy(() => import("../../components/SekolahSiswa"));
-const KabupatenKota = lazy(() => import("./components/KabupatenKota"));
-const ImpactStatisticsOSN = lazy(
-  () => import("../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix"),
-);
-const Accordion = lazy(() => import("../../components/AccordionFAQ"));
-const Promo = lazy(() => import("../home/components/Promo"));
-const ContactCs = lazy(() => import("../home/components/ContactCs"));
-const MediaMassa = lazy(() => import("../../components/MediaMassa"));
-const FomoTicker = lazy(() => import("../../components/FomoTicker"));
-
-const SectionLoader = () => (
-  <div className="w-full h-40 flex items-center justify-center">
-    <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
-  </div>
-);
+import Accordion from "../../components/AccordionFAQ";
+import CustomCarousel from "../../components/Carousel";
+import CarouselHight from "../../components/CarouselHight";
+import Features from "../../components/Features";
+import FomoTicker from "../../components/FomoTicker";
+import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import MediaMassa from "../../components/MediaMassa";
+import PaketBelajarOsn from "../../components/PaketBelajar";
+import SekolahSiswa from "../../components/SekolahSiswa";
+import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
+import SuccessStoryGrid from "../../components/SucessStoryGrid";
+import TransformationOSN from "../../components/TransformationOSN";
+import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
+import AsalSekolahSiswaEdumatrix from "../home/components/AsalSekolahSiswaEdumatrix";
+import ContactCs from "../home/components/ContactCs";
+import Gallery from "../home/components/Gallery";
+import MengapaHarusEdumatrix from "../home/components/MengapaHarusEdumatrix";
+import Pengajar from "../home/components/Pengajar";
+import Pilihan from "../home/components/Pilihan";
+import Program from "../home/components/Program";
+import Promo from "../home/components/Promo";
+import TingkatPendidikan from "../home/components/TingkatPendidikan";
+import KabupatenKota from "./components/KabupatenKota";
 
 const BimbelKota = () => {
   const { kotaSlug } = useParams();
@@ -155,7 +135,7 @@ const BimbelKota = () => {
         ))}
         <meta property="article:section" content="Olimpiade" />
 
-        {/* Twitter Card Tags disamakan */}
+        {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={twitterTitle} />
         <meta name="twitter:description" content={twitterDescription} />
@@ -228,39 +208,37 @@ const BimbelKota = () => {
       <JumlahSiswa />
       <ListSiswaOSN />
 
-      <Suspense fallback={<SectionLoader />}>
-        <Program />
-        <Features />
-        <YouTubeShortEmbed />
-        <PaketBelajarOsn />
+      <Program />
+      <Features />
+      <YouTubeShortEmbed />
+      <PaketBelajarOsn />
 
-        <div>
-          <div className="block md:hidden">
-            <CarouselHight />
-          </div>
-          <div className="hidden md:block">
-            <CustomCarousel />
-          </div>
+      <div>
+        <div className="block md:hidden">
+          <CarouselHight />
         </div>
+        <div className="hidden md:block">
+          <CustomCarousel />
+        </div>
+      </div>
 
-        <TingkatPendidikan />
-        <Pilihan />
-        <MengapaHarusEdumatrix />
-        <Pengajar />
-        <Gallery />
-        <SuccessStoryGrid />
-        <TransformationOSN />
-        <GoldenTicketShowcase />
-        <AsalSekolahSiswaEdumatrix />
-        <SekolahSiswa />
-        <KabupatenKota />
-        <ImpactStatisticsOSN />
-        <Accordion />
-        <Promo />
-        <ContactCs />
-        <MediaMassa />
-        <FomoTicker namaWilayah={dynamicCityName} />
-      </Suspense>
+      <TingkatPendidikan />
+      <Pilihan />
+      <MengapaHarusEdumatrix />
+      <Pengajar />
+      <Gallery />
+      <SuccessStoryGrid />
+      <TransformationOSN />
+      <GoldenTicketShowcase />
+      <AsalSekolahSiswaEdumatrix />
+      <SekolahSiswa />
+      <KabupatenKota />
+      <ImpactStatisticsOSN />
+      <Accordion />
+      <Promo />
+      <ContactCs />
+      <MediaMassa />
+      <FomoTicker namaWilayah={dynamicCityName} />
     </div>
   );
 };
