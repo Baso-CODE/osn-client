@@ -82,11 +82,11 @@ const ContactCs = () => {
             Siswa atau konsultasikan kebutuhan Anda, segera hubungi:
           </p>
 
-          <div className="space-y-4 max-w-md mx-auto lg:mx-0">
+          <div className="space-y-4 max-w-md mx-auto gap-2 lg:mx-0">
             {contactCsData?.length > 0 ? (
-              contactCsData.map((contact, index) => (
+              contactCsData.map((contact) => (
                 <a
-                  key={index}
+                  key={contact.id}
                   href={contact.link_cta || WA_FALLBACK}
                   onClick={() => handleClick(contact)}
                   target="_blank"
