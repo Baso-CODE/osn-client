@@ -1,24 +1,69 @@
+/* eslint-disable react/prop-types */
+
 import { Link, useParams } from "react-router-dom";
 import { selectContactCsData } from "../../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../../lib/hooks";
 
-/* eslint-disable react/prop-types */
 const HeroKecamatan = ({ dataKecamatan }) => {
   const { kecamatanSlug } = useParams();
   const contactData = useAppSelector(selectContactCsData);
 
   const namaKecamatan = dataKecamatan?.nama_kecamatan || kecamatanSlug;
+
+  // Cek apakah kecamatan termasuk wilayah Jabodetabek atau Yogyakarta (case-insensitive)
+  const isJabodetabekOrJogja = () => {
+    if (!namaKecamatan) return false;
+    const lowerKecamatan = namaKecamatan.toLowerCase();
+    const keywords = [
+      "jakarta",
+      "bogor",
+      "depok",
+      "tangerang",
+      "bekasi",
+      "yogyakarta",
+      "jogja",
+      "sleman",
+      "bantul",
+      "kulon progo",
+      "gunungkidul",
+    ];
+    return keywords.some((keyword) => lowerKecamatan.includes(keyword));
+  };
+
+  const showOfflineBadge = isJabodetabekOrJogja();
+
   return (
     <section className="relative bg-[#04397D] flex items-center justify-center">
-      <div className="py-24 px-2 mt-16 text-white max-w-[1240px]  lg:min-h-[70vh] xl:min-h-[73vh] ">
-        <div className="flex flex-col lg:flex-row gap-14  ">
+      <div className="py-24 px-2 mt-16 text-white max-w-[1240px] lg:min-h-[70vh] xl:min-h-[73vh]">
+        <div className="flex flex-col lg:flex-row gap-14">
           <div className="lg:w-1/2">
             <h1 className="text-[36px] uppercase font-bold leading-10 font-title mb-6">
               BIMBEL & LES PRIVAT OSN-KSN-IMO SD SMP SMA Di{" "}
-              <span className="text-[#faae17] ">{namaKecamatan}</span> Terbaik
-              #1
+              <span className="text-[#faae17]">{namaKecamatan}</span> Terbaik #1
             </h1>
-            <p className="mb-4 font-desc text-[1rem] leading-[19px] font-medium ">
+
+            {/* Badges Area */}
+            <div className="flex flex-wrap gap-3 mb-6">
+              {/* Badge Online Selalu Ada */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 border border-blue-400/60 bg-white/5 rounded-full w-fit backdrop-blur-sm shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span className="text-white text-[13px] md:text-[14px] font-medium tracking-wide">
+                  🌐 Online — Seluruh Indonesia
+                </span>
+              </div>
+
+              {/* Badge Offline Hanya Tampil untuk Jabodetabek & Yogyakarta */}
+              {showOfflineBadge && (
+                <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#faae17]/80 bg-white/5 rounded-full w-fit backdrop-blur-sm shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-[#faae17] animate-pulse"></span>
+                  <span className="text-[#faae17] text-[13px] md:text-[14px] font-medium tracking-wide">
+                    📍 Offline — Tatap Muka di {namaKecamatan}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <p className="mb-4 font-desc text-[1rem] leading-[19px] font-medium">
               Edumatrix Indonesia merupakan{" "}
               <strong>bimbel OSN (Olimpiade Sains Nasional)</strong> dan{" "}
               <strong>les privat KSN–IMO</strong> terpercaya di{" "}
@@ -46,7 +91,7 @@ const HeroKecamatan = ({ dataKecamatan }) => {
             <Link
               to={contactData?.link_cta}
               className="group relative inline-flex w-[100%] md:w-[50%] lg:w-[40%] h-[calc(48px+8px)] items-center justify-center rounded-full bg-[#F68507] py-1 pl-6 pr-14 font-medium text-neutral-50">
-              <span className="z-10 pr-2"> Daftar Sekarang</span>
+              <span className="z-10 pr-2">Daftar Sekarang</span>
               <div className="absolute right-1 inline-flex h-12 w-12 items-center justify-end rounded-full bg-[#04397d] transition-[width] group-hover:w-[calc(100%-8px)]">
                 <div className="mr-3.5 flex items-center justify-center">
                   <svg
@@ -76,7 +121,7 @@ const HeroKecamatan = ({ dataKecamatan }) => {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-[-1px] xl:bottom-[-90px]  left-0 w-full">
+      <div className="absolute bottom-[-1px] xl:bottom-[-90px] left-0 w-full">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
           <path
             fill="#ffffff"

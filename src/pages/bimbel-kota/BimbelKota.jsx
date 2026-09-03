@@ -11,7 +11,6 @@ import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
 import Features from "../../components/Features";
-import FomoTicker from "../../components/FomoTicker";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import MediaMassa from "../../components/MediaMassa";
 import PaketBelajarOsn from "../../components/PaketBelajar";
@@ -238,7 +237,7 @@ const BimbelKota = () => {
       <Promo />
       <ContactCs />
       <MediaMassa />
-      <FomoTicker namaWilayah={dynamicCityName} />
+      {/* <FomoTicker namaWilayah={dynamicCityName} /> */}
     </div>
   );
 };

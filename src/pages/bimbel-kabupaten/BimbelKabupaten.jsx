@@ -8,7 +8,6 @@ import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
 import DaftarSekolah from "../../components/DaftarSekolah";
 import Features from "../../components/Features";
-import FomoTicker from "../../components/FomoTicker";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import HighlightSekolahLokal from "../../components/HighlightSekolahLokal";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
@@ -344,7 +343,7 @@ const BimbelKabupaten = () => {
       <Promo />
       <ContactCs />
       <MediaMassa />
-      <FomoTicker namaWilayah={dynamicKabupatenName} />
+      {/* <FomoTicker namaWilayah={dynamicKabupatenName} /> */}
     </div>
   );
 };

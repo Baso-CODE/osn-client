@@ -39,7 +39,7 @@ const Accordion = lazy(() => import("../../components/AccordionFAQ"));
 const Promo = lazy(() => import("./components/Promo"));
 const ContactCs = lazy(() => import("./components/ContactCs"));
 const MediaMassa = lazy(() => import("../../components/MediaMassa"));
-const FomoTicker = lazy(() => import("../../components/FomoTicker"));
+// const FomoTicker = lazy(() => import("../../components/FomoTicker"));
 
 const SectionLoader = () => (
   <div className="w-full h-40 flex items-center justify-center">
@@ -126,7 +126,7 @@ const Home = () => {
         <Promo />
         <ContactCs />
         <MediaMassa />
-        <FomoTicker />
+        {/* <FomoTicker /> */}
       </Suspense>
     </div>
   );

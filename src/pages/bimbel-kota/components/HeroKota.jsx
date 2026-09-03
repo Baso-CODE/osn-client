@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { selectContactCsData } from "../../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../../lib/hooks";
 import { imageUrlClient } from "../../../utils/imageUrlClient";
+
 const HeroKota = ({ kotaData }) => {
   const { kotaSlug } = useParams();
   const contactData = useAppSelector(selectContactCsData);
@@ -10,15 +11,58 @@ const HeroKota = ({ kotaData }) => {
   // Fallback: Jika kotaData kosong, gunakan kotaSlug
   const namaKota = kotaData?.nama_kota || kotaSlug;
 
+  // Cek apakah kota termasuk wilayah Jabodetabek atau Yogyakarta (case-insensitive)
+  const isJabodetabekOrJogja = () => {
+    if (!namaKota) return false;
+    const lowerKota = namaKota.toLowerCase();
+    const keywords = [
+      "jakarta",
+      "bogor",
+      "depok",
+      "tangerang",
+      "bekasi",
+      "yogyakarta",
+      "jogja",
+      "sleman",
+      "bantul",
+      "kulon progo",
+      "gunungkidul",
+    ];
+    return keywords.some((keyword) => lowerKota.includes(keyword));
+  };
+
+  const showOfflineBadge = isJabodetabekOrJogja();
+
   return (
     <section className="relative bg-[#04397D] flex items-center justify-center">
-      <div className="py-16 px-2 mt-16 text-white max-w-[1240px]  lg:min-h-[70vh] xl:min-h-[73vh] ">
-        <div className="flex flex-col lg:flex-row gap-14  ">
-          <div className="lg:w-1/2 ">
-            <h1 className="text-[38px] uppercase font-bold leading-10 font-title mb-8">
+      <div className="py-16 px-2 mt-16 text-white max-w-[1240px] lg:min-h-[78vh] xl:min-h-[82vh]">
+        <div className="flex flex-col lg:flex-row gap-14">
+          <div className="lg:w-1/2">
+            <h1 className="text-[38px] uppercase font-bold leading-10 font-title mb-6">
               BIMBEL & LES PRIVAT OSN KSN IMO SD SMP SMA Di{" "}
               <span className="text-[#faae17]">{namaKota}</span> TERBAIK #1
             </h1>
+
+            {/* Badges Area */}
+            <div className="flex flex-wrap gap-3 mb-6">
+              {/* Badge Online Selalu Ada */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 border border-blue-400/60 bg-white/5 rounded-full w-fit backdrop-blur-sm shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span className="text-white text-[13px] md:text-[14px] font-medium tracking-wide">
+                  🌐 Online — Seluruh Indonesia
+                </span>
+              </div>
+
+              {/* Badge Offline Hanya Tampil untuk Jabodetabek & Yogyakarta */}
+              {showOfflineBadge && (
+                <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#faae17]/80 bg-white/5 rounded-full w-fit backdrop-blur-sm shadow-sm">
+                  <span className="w-2 h-2 rounded-full bg-[#faae17] animate-pulse"></span>
+                  <span className="text-[#faae17] text-[13px] md:text-[14px] font-medium tracking-wide">
+                    📍 Offline — Tatap Muka di {namaKota}
+                  </span>
+                </div>
+              )}
+            </div>
 
             <p className="mb-4 font-desc text-[1rem] leading-[19px] font-medium">
               Edumatrix hadir di{" "}
@@ -31,7 +75,7 @@ const HeroKota = ({ kotaData }) => {
               dirancang khusus untuk membantu siswa{" "}
               <strong>SD, SMP, dan SMA</strong> agar lebih percaya diri,
               berpikir kritis, dan siap menghadapi tantangan OSN di bidang{" "}
-              matematika, fisika, kimia, biologi, komputer, dan ekonomi . Dengan
+              matematika, fisika, kimia, biologi, komputer, dan ekonomi. Dengan
               pengajar profesional dan metode belajar interaktif, Edumatrix
               memastikan siswa di{" "}
               <span className="text-[#faae17] font-extrabold uppercase">
@@ -44,7 +88,7 @@ const HeroKota = ({ kotaData }) => {
             <Link
               to={contactData?.link_cta}
               className="group relative inline-flex w-[100%] md:w-[50%] lg:w-[40%] h-[calc(48px+8px)] items-center justify-center rounded-full bg-[#F68507] py-1 pl-6 pr-14 font-medium text-neutral-50">
-              <span className="z-10 pr-2"> Daftar Sekarang</span>
+              <span className="z-10 pr-2">Daftar Sekarang</span>
               <div className="absolute right-1 inline-flex h-12 w-12 items-center justify-end rounded-full bg-[#04397d] transition-[width] group-hover:w-[calc(100%-8px)]">
                 <div className="mr-3.5 flex items-center justify-center">
                   <svg

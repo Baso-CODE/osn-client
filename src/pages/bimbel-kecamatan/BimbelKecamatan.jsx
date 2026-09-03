@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
 import DaftarSekolah from "../../components/DaftarSekolah";
-import FomoTicker from "../../components/FomoTicker";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
 import HighlightSekolahLokal from "../../components/HighlightSekolahLokal";
 import ListSiswaOSN from "../../components/ListSiswaOSN";
@@ -360,7 +359,7 @@ const BimbelKecamatan = () => {
       <Promo />
       <ContactCs />
       <MediaMassa />
-      <FomoTicker namaWilayah={dynamicKecamatanName} />
+      {/* <FomoTicker namaWilayah={dynamicKecamatanName} /> */}
     </div>
   );
 };

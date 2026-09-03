@@ -82,7 +82,8 @@ const ContactCs = () => {
             Siswa atau konsultasikan kebutuhan Anda, segera hubungi:
           </p>
 
-          <div className="space-y-4 max-w-md mx-auto gap-2 lg:mx-0">
+          {/* Diperbaiki dengan flex flex-col dan gap-3 agar tombol memiliki jarak */}
+          <div className="flex flex-col gap-3 max-w-md mx-auto lg:mx-0">
             {contactCsData?.length > 0 ? (
               contactCsData.map((contact) => (
                 <a
