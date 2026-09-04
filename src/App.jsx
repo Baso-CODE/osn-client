@@ -14,6 +14,7 @@ import ScrollToTop from "./pages/about/components/ScrollToTop";
 // Redux
 import { fetchContactCs } from "./lib/features/contactCsSlice";
 import { useAppDispatch } from "./lib/hooks";
+import DaftarOSN from "./pages/daftar/DaftarPage";
 
 const Home = lazy(() => import("./pages/home/Home"));
 const About = lazy(() => import("./pages/about/About"));
@@ -74,6 +75,7 @@ function App() {
             <Route path="/program" element={<OurProgram />} />
             <Route path="/contact" element={<ContactUs />} />
             <Route path="/blog" element={<BlogPage />} />
+            <Route path="/daftar" element={<DaftarOSN />} />
             <Route
               path="/blog/detail-blog/:slug"
               element={<DetailBlogArticleWithQuill />}

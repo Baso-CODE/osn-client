@@ -98,24 +98,119 @@ const YouTubeShortEmbed = () => {
             <div className="mt-8">
               <a
                 href="/contact"
-                className="relative inline-flex items-center justify-start px-6 py-3 w-full md:w-[60%] lg:w-[70%] xl:w-[50%]  overflow-hidden font-medium transition-all bg-blue-600 rounded-xl group">
-                <span className="absolute top-0 right-0 inline-block w-4 h-4 transition-all duration-500 ease-in-out bg-[#faae17] rounded group-hover:-mr-4 group-hover:-mt-4">
-                  <span className="absolute top-0 right-0 w-5 h-5 rotate-45 translate-x-1/2 -translate-y-1/2 bg-white"></span>
+                className="group relative inline-flex items-center justify-between w-full md:w-[60%] lg:w-[70%] xl:w-[50%] px-5 py-3.5 rounded-2xl overflow-hidden font-medium"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(37,99,235,0.95) 0%, rgba(17,58,196,0.92) 100%)",
+                  backdropFilter: "blur(20px) saturate(160%)",
+                  WebkitBackdropFilter: "blur(20px) saturate(160%)",
+                  border: "1px solid rgba(255,255,255,0.20)",
+                  boxShadow:
+                    "0 1px 0 rgba(255,255,255,0.30) inset, 0 -1px 0 rgba(0,0,0,0.20) inset, 0 8px 32px rgba(37,99,235,0.45), 0 2px 8px rgba(0,0,0,0.20)",
+                  transition:
+                    "transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform =
+                    "translateY(-2px) scale(1.01)";
+                  e.currentTarget.style.boxShadow =
+                    "0 1px 0 rgba(255,255,255,0.35) inset, 0 -1px 0 rgba(0,0,0,0.20) inset, 0 14px 40px rgba(250,174,23,0.55), 0 4px 12px rgba(0,0,0,0.22)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0) scale(1)";
+                  e.currentTarget.style.boxShadow =
+                    "0 1px 0 rgba(255,255,255,0.30) inset, 0 -1px 0 rgba(0,0,0,0.20) inset, 0 8px 32px rgba(37,99,235,0.45), 0 2px 8px rgba(0,0,0,0.20)";
+                }}>
+                {/* ── Specular highlight atas ── */}
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: "5%",
+                    right: "5%",
+                    height: "50%",
+                    borderRadius: "14px 14px 50% 50%",
+                    background:
+                      "linear-gradient(180deg, rgba(255,255,255,0.32) 0%, transparent 100%)",
+                    pointerEvents: "none",
+                    zIndex: 0,
+                  }}
+                />
+
+                {/* ── Gold overlay saat hover ── */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(250,174,23,0.92) 0%, rgba(220,140,0,0.88) 100%)",
+                    transition: "opacity 0.30s ease",
+                    pointerEvents: "none",
+                    zIndex: 0,
+                  }}
+                />
+
+                {/* ── Gold specular (muncul bersama overlay) ── */}
+                <span
+                  aria-hidden="true"
+                  className="absolute opacity-0 group-hover:opacity-100"
+                  style={{
+                    top: 0,
+                    left: "5%",
+                    right: "5%",
+                    height: "50%",
+                    borderRadius: "14px 14px 50% 50%",
+                    background:
+                      "linear-gradient(180deg, rgba(255,255,255,0.28) 0%, transparent 100%)",
+                    transition: "opacity 0.30s ease",
+                    pointerEvents: "none",
+                    zIndex: 1,
+                  }}
+                />
+
+                {/* ── Teks ── */}
+                <span
+                  className="relative text-white font-semibold text-[15px] tracking-wide leading-none"
+                  style={{
+                    zIndex: 2,
+                    textShadow: "0 1px 4px rgba(0,0,0,0.25)",
+                  }}>
+                  Daftar Sekarang untuk OSN
                 </span>
-                <span className="absolute bottom-0 left-0 w-full h-full transition-all duration-500 ease-in-out delay-200 -translate-x-full translate-y-full bg-[#faae17] rounded-2xl group-hover:mb-12 group-hover:translate-x-0"></span>
-                <span className="relative w-full text-left text-white transition-colors duration-200 ease-in-out group-hover:text-white">
-                  Daftar Sekarang untuk OSN{" "}
-                  <span className="ml-2 text-xl">&rarr;</span>
+
+                {/* ── Arrow pill ── */}
+                <span
+                  className="relative flex items-center justify-center w-8 h-8 rounded-xl flex-shrink-0"
+                  style={{
+                    zIndex: 2,
+                    background: "rgba(255,255,255,0.15)",
+                    border: "1px solid rgba(255,255,255,0.22)",
+                    boxShadow: "0 1px 0 rgba(255,255,255,0.25) inset",
+                    transition:
+                      "transform 0.25s cubic-bezier(0.34,1.56,0.64,1), background 0.25s ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = "translateX(3px)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = "translateX(0)";
+                  }}>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 15 15"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                      fill="white"
+                      fillRule="evenodd"
+                      clipRule="evenodd"
+                    />
+                  </svg>
                 </span>
               </a>
-              {/* <a
-                href="https://olimpiade.edumatrix-indonesia.com/contact"
-                className="inline-flex items-center justify-center px-6 py-3 w-full md:w-[60%] lg:w-[70%] xl:w-[50%] border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 shadow-lg transition duration-300 ease-in-out transform hover:-translate-y-1"
-                target="_blank" // Buka di tab baru
-                rel="noopener noreferrer">
-                Daftar Sekarang untuk OSN{" "}
-                <span className="ml-2 text-xl">&rarr;</span>
-              </a> */}
             </div>
           </div>
         </div>
