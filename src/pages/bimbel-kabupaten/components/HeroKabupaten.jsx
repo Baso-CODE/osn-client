@@ -10,10 +10,11 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
 
   const namaKabupaten = kotaKabupatenData?.nama_kota_kabupaten || kabupatenSlug;
 
-  // Cek apakah kabupaten termasuk wilayah Jabodetabek atau Yogyakarta (case-insensitive)
   const isJabodetabekOrJogja = () => {
     if (!namaKabupaten) return false;
+
     const lowerKabupaten = namaKabupaten.toLowerCase();
+
     const keywords = [
       "jakarta",
       "bogor",
@@ -27,46 +28,120 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
       "kulon progo",
       "gunungkidul",
     ];
+
     return keywords.some((keyword) => lowerKabupaten.includes(keyword));
   };
 
-  const showOfflineBadge = isJabodetabekOrJogja();
+  const isDirectOfflineArea = isJabodetabekOrJogja();
 
   return (
-    <section className="relative bg-[#04397D] flex items-center justify-center">
-      <div className="py-24 px-2 mt-8 text-white max-w-[1240px] lg:min-h-[76vh] xl:min-h-[82vh]">
-        <div className="flex flex-col lg:flex-row gap-14">
+    <section className="relative flex items-center justify-center bg-[#04397D]">
+      <div className="mt-8 max-w-[1240px] px-2 py-24 text-white lg:h-screen lg:min-h-[90vh] xl:min-h-[96vh]">
+        <div className="flex flex-col gap-14 lg:flex-row">
           <div className="lg:w-1/2">
-            <h1 className="text-[36px] uppercase font-bold leading-10 font-title mb-6">
+            <h1 className="mb-6 font-title text-[36px] font-bold uppercase leading-10">
               BIMBEL & LES PRIVAT OSN KSN IMO SD SMP SMA Di{" "}
               <span className="text-[#faae17]">{namaKabupaten}</span> TERBAIK #1
             </h1>
 
-            {/* Badges Area */}
-            <div className="flex flex-wrap gap-3 mb-6">
-              {/* Badge Online Selalu Ada */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 border border-blue-400/60 bg-white/5 rounded-full w-fit backdrop-blur-sm shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                <span className="text-white text-[13px] md:text-[14px] font-medium tracking-wide">
+            {/* BADGES */}
+            <div className="mb-6 flex flex-wrap gap-3">
+              {/* ONLINE */}
+              <div
+                className="
+                  relative
+                  inline-flex
+                  w-fit
+                  items-center
+                  gap-2
+                  overflow-hidden
+                  rounded-full
+                  border
+                  border-white/20
+                  px-4
+                  py-2
+                  shadow-[0_8px_22px_rgba(0,20,55,0.16),inset_0_1px_0_rgba(255,255,255,0.22)]
+                  backdrop-blur-[18px]
+                  backdrop-saturate-[180%]
+                "
+                style={{
+                  background:
+                    "linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.03) 100%)",
+                }}>
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-x-[12%]
+                    top-0
+                    h-px
+                    bg-gradient-to-r
+                    from-transparent
+                    via-white/45
+                    to-transparent
+                  "
+                />
+
+                <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-cyan-400" />
+
+                <span className="relative z-10 text-[13px] font-medium tracking-wide text-white md:text-[14px]">
                   🌐 Online — Seluruh Indonesia
                 </span>
               </div>
 
-              {/* Badge Offline Hanya Tampil untuk Jabodetabek & Yogyakarta */}
-              {showOfflineBadge && (
-                <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#faae17]/80 bg-white/5 rounded-full w-fit backdrop-blur-sm shadow-sm">
-                  <span className="w-2 h-2 rounded-full bg-[#faae17] animate-pulse"></span>
-                  <span className="text-[#faae17] text-[13px] md:text-[14px] font-medium tracking-wide">
-                    📍 Offline — Tatap Muka di {namaKabupaten}
-                  </span>
-                </div>
-              )}
+              {/* OFFLINE */}
+              <div
+                className="
+                  relative
+                  inline-flex
+                  w-fit
+                  max-w-full
+                  items-center
+                  gap-2
+                  overflow-hidden
+                  rounded-full
+                  border
+                  border-[#faae17]/50
+                  px-4
+                  py-2
+                  shadow-[0_8px_22px_rgba(0,20,55,0.16),inset_0_1px_0_rgba(255,255,255,0.18)]
+                  backdrop-blur-[18px]
+                  backdrop-saturate-[180%]
+                "
+                style={{
+                  background:
+                    "linear-gradient(145deg, rgba(250,174,23,0.14) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 100%)",
+                }}>
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-x-[12%]
+                    top-0
+                    h-px
+                    bg-gradient-to-r
+                    from-transparent
+                    via-[#faae17]/60
+                    to-transparent
+                  "
+                />
+
+                <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#faae17]" />
+
+                <span className="relative z-10 text-[13px] font-medium tracking-wide text-[#faae17] md:text-[14px]">
+                  {isDirectOfflineArea
+                    ? `📍 Offline — Tatap Muka di ${namaKabupaten}`
+                    : `📍 Offline — Request Kabupaten ${namaKabupaten} (Estimasi 3 Hari)`}
+                </span>
+              </div>
             </div>
 
-            <p className="mb-6 font-desc text-[1rem] leading-[19px] font-medium">
+            <p className="mb-6 font-desc text-[1rem] font-medium leading-[19px]">
               Edumatrix Indonesia adalah{" "}
               <strong>bimbel OSN (Olimpiade Sains Nasional)</strong> terbaik di{" "}
-              <span className="text-[#faae17] font-extrabold uppercase">
+              <span className="font-extrabold uppercase text-[#faae17]">
                 {namaKabupaten}
               </span>
               , yang berfokus pada <strong>les privat OSN, KSN, dan IMO</strong>{" "}
@@ -77,7 +152,7 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
               intensif dari <strong>pengajar berpengalaman</strong> dan modul
               yang sesuai kurikulum OSN terbaru, Edumatrix memastikan setiap
               siswa di{" "}
-              <span className="text-[#faae17] font-extrabold uppercase">
+              <span className="font-extrabold uppercase text-[#faae17]">
                 {namaKabupaten}
               </span>{" "}
               mendapatkan pendampingan terbaik untuk menguasai bidang{" "}
@@ -86,11 +161,111 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
               </strong>
               .
             </p>
+
+            {/* CTA LIQUID GLASS */}
             <Link
               to={contactData?.link_cta}
-              className="group relative inline-flex w-[100%] md:w-[50%] lg:w-[40%] h-[calc(48px+8px)] items-center justify-center rounded-full bg-[#F68507] py-1 pl-6 pr-14 font-medium text-neutral-50">
-              <span className="z-10 pr-2">Daftar Sekarang</span>
-              <div className="absolute right-1 inline-flex h-12 w-12 items-center justify-end rounded-full bg-[#04397d] transition-[width] group-hover:w-[calc(100%-8px)]">
+              className="
+                group
+                relative
+                inline-flex
+                h-[56px]
+                w-full
+                items-center
+                justify-center
+                overflow-hidden
+                rounded-full
+                border
+                border-white/20
+                py-1
+                pl-6
+                pr-14
+                font-medium
+                text-neutral-50
+                shadow-[0_12px_28px_rgba(0,20,55,0.18),inset_0_1px_0_rgba(255,255,255,0.22)]
+                backdrop-blur-[18px]
+                backdrop-saturate-[180%]
+                transition-all
+                duration-500
+                hover:-translate-y-0.5
+                md:w-[50%]
+                lg:w-[40%]
+              "
+              style={{
+                background: [
+                  "linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 40%, transparent 68%)",
+                  "radial-gradient(circle at 18% -20%, rgba(255,255,255,0.18) 0%, transparent 38%)",
+                  "linear-gradient(135deg, #F68507 0%, #F79B1E 55%, #F6A72C 100%)",
+                ].join(", "),
+              }}>
+              <span
+                aria-hidden="true"
+                className="
+                  pointer-events-none
+                  absolute
+                  inset-x-[12%]
+                  top-0
+                  z-20
+                  h-px
+                  bg-gradient-to-r
+                  from-transparent
+                  via-white/50
+                  to-transparent
+                "
+              />
+
+              <span
+                aria-hidden="true"
+                className="
+                  pointer-events-none
+                  absolute
+                  -left-[60%]
+                  top-0
+                  z-20
+                  h-full
+                  w-[30%]
+                  skew-x-[-20deg]
+                  bg-gradient-to-r
+                  from-transparent
+                  via-white/25
+                  to-transparent
+                  opacity-0
+                  transition-all
+                  duration-700
+                  group-hover:left-[120%]
+                  group-hover:opacity-100
+                "
+              />
+
+              <span className="relative z-30 whitespace-nowrap pr-2">
+                Daftar Sekarang
+              </span>
+
+              <div
+                className="
+                  absolute
+                  right-1
+                  z-10
+                  inline-flex
+                  h-12
+                  w-12
+                  items-center
+                  justify-end
+                  overflow-hidden
+                  rounded-full
+                  border
+                  border-white/15
+                  shadow-[0_6px_18px_rgba(0,20,55,0.22),inset_0_1px_0_rgba(255,255,255,0.16)]
+                  backdrop-blur-[18px]
+                  backdrop-saturate-[180%]
+                  transition-[width]
+                  duration-500
+                  group-hover:w-[calc(100%-8px)]
+                "
+                style={{
+                  background:
+                    "linear-gradient(145deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 40%), linear-gradient(135deg, #04397D 0%, #0555A5 100%)",
+                }}>
                 <div className="mr-3.5 flex items-center justify-center">
                   <svg
                     width="15"
@@ -103,28 +278,33 @@ const HeroKabupaten = ({ kotaKabupatenData }) => {
                       d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
                       fill="currentColor"
                       fillRule="evenodd"
-                      clipRule="evenodd"></path>
+                      clipRule="evenodd"
+                    />
                   </svg>
                 </div>
               </div>
             </Link>
           </div>
-          <div className="lg:w-1/2 flex justify-center items-center">
+
+          {/* IMAGE */}
+          <div className="flex items-center justify-center lg:w-1/2">
             <img
               loading="eager"
               src="/images/hero-image-kabupaten-page.webp"
               alt={`Les privat dan bimbingan belajar OSN terbaik di ${namaKabupaten}. Edumatrix Indonesia membantu siswa SD, SMP, dan SMA meraih prestasi Olimpiade Sains Nasional (OSN) dengan pengajar profesional dan metode belajar interaktif di ${namaKabupaten}.`}
-              className="w-full h-full"
+              className="h-auto w-full object-contain"
             />
           </div>
         </div>
       </div>
-      <div className="absolute bottom-[-1px] xl:bottom-[-90px] left-0 w-full">
+
+      <div className="absolute bottom-[-1px] left-0 w-full xl:bottom-[-90px]">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
           <path
             fill="#ffffff"
             fillOpacity="1"
-            d="M0,192L48,202.7C96,213,192,235,288,224C384,213,480,171,576,176C672,181,768,235,864,229.3C960,224,1056,160,1152,138.7C1248,117,1344,139,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            d="M0,192L48,202.7C96,213,192,235,288,224C384,213,480,171,576,176C672,181,768,235,864,229.3C960,224,1056,160,1152,138.7C1248,117,1344,139,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+          />
         </svg>
       </div>
     </section>

@@ -17,6 +17,7 @@ import PaketBelajarOsn from "../../components/PaketBelajar";
 import SekolahSiswa from "../../components/SekolahSiswa";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import SuccessStoryGrid from "../../components/SucessStoryGrid";
+import TestimoniOrangTua from "../../components/TestimoniOrtu";
 import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 import AsalSekolahSiswaEdumatrix from "../home/components/AsalSekolahSiswaEdumatrix";
@@ -69,15 +70,17 @@ const BimbelKota = () => {
     ? `https://node-osn.edusmart-indonesia.com/kota-images/${kotaData.foto_kota}`
     : "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
 
-  // --- Penyesuaian Judul dan Deskripsi disamakan dengan BimbelKelurahan ---
-  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} Terbaik`;
-  const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO, ISO untuk SD SMP SMA di ${dynamicCityName}. Program Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan sains lainnya dengan mentor berpengalaman, pembinaan intensif, tryout rutin, dan strategi lolos olimpiade nasional.`;
-  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicCityName} | SD SMP SMA Lengkap`;
-  const ogDescription = `Program Les Privat OSN KSN IMO JISMO ISO di ${dynamicCityName}. Pembinaan Matematika, Fisika, Kimia, Biologi, IPA, Astronomi untuk jenjang SD SMP SMA dengan kurikulum terstruktur dan evaluasi rutin.`;
-  const twitterTitle = `Les Privat OSN KSN IMO JISMO ${dynamicCityName} SD SMP SMA Terbaik`;
-  const twitterDescription = `Bimbel OSN, KSN, IMO, JISMO, ISO di ${dynamicCityName}. Fokus semua mata pelajaran olimpiade dengan mentor profesional dan pendampingan hingga tingkat nasional.`;
+  // --- Penyesuaian Judul dan Deskripsi disamakan dengan pola Kota ---
+  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} Terbaik #1`;
+  const descriptionContent = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} untuk Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan bidang sains lainnya. Tersedia program intensif, tryout rutin, evaluasi berkala, dan pendampingan terarah bersama mentor berpengalaman untuk persiapan olimpiade tingkat nasional.`;
+  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} Terbaik #1`;
+  const ogDescription = `Program Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName}. Pembinaan Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi dengan kurikulum terstruktur, mentor profesional, tryout, serta evaluasi rutin.`;
+  const twitterTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} Terbaik #1`;
+  const twitterDescription = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} dengan pembinaan intensif, mentor berpengalaman, evaluasi rutin, dan strategi persiapan olimpiade tingkat nasional.`;
+
   // --- Akhir Penyesuaian ---
-  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} untuk Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi`;
+
+  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} Terbaik #1`;
 
   const articleTags = [
     `bimbel les privat osn ${dynamicCityName.toLowerCase()}`,
@@ -87,6 +90,9 @@ const BimbelKota = () => {
     `les privat imo ${dynamicCityName.toLowerCase()}`,
     `bimbel jismo ${dynamicCityName.toLowerCase()}`,
     `bimbel iso ${dynamicCityName.toLowerCase()}`,
+    `bimbel osn sd ${dynamicCityName.toLowerCase()}`,
+    `bimbel osn smp ${dynamicCityName.toLowerCase()}`,
+    `bimbel osn sma ${dynamicCityName.toLowerCase()}`,
     `osn matematika ${dynamicCityName.toLowerCase()}`,
     `osn fisika ${dynamicCityName.toLowerCase()}`,
     `osn kimia ${dynamicCityName.toLowerCase()}`,
@@ -96,6 +102,8 @@ const BimbelKota = () => {
     `bimbel olimpiade sd ${dynamicCityName.toLowerCase()}`,
     `bimbel olimpiade smp ${dynamicCityName.toLowerCase()}`,
     `bimbel olimpiade sma ${dynamicCityName.toLowerCase()}`,
+    `bimbel olimpiade ${dynamicCityName.toLowerCase()}`,
+    `les privat olimpiade ${dynamicCityName.toLowerCase()}`,
     "program persiapan osn",
     "program persiapan ksn",
     "program persiapan imo",
@@ -227,6 +235,8 @@ const BimbelKota = () => {
       <Pengajar />
       <Gallery />
       <SuccessStoryGrid />
+      <TestimoniOrangTua />
+
       <TransformationOSN />
       <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />

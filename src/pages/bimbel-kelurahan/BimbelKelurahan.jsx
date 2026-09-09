@@ -84,15 +84,20 @@ const BimbelKelurahan = () => {
       ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}/${kelurahanSlug}`
       : baseUrl;
 
-  // --- Penyesuaian Judul dan Deskripsi hanya dengan nama Kecamatan ---
-  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} Terbaik`;
-  const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO, ISO untuk SD SMP SMA di ${dynamicKelurahanName}. Program Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan sains lainnya dengan mentor berpengalaman, pembinaan intensif, tryout rutin, dan strategi lolos olimpiade nasional.`;
-  const ogTitle = `Bimbel Les Privat OSN ${dynamicKelurahanName} | SD SMP SMA Lengkap`;
-  const ogDescription = `Program Les Privat OSN KSN IMO JISMO ISO di ${dynamicKelurahanName}. Pembinaan Matematika, Fisika, Kimia, Biologi, IPA, Astronomi untuk jenjang SD SMP SMA dengan kurikulum terstruktur dan evaluasi rutin.`;
-  const twitterTitle = `Les Privat OSN ${dynamicKelurahanName} SD SMP SMA Terbaik`;
-  const twitterDescription = `Bimbel OSN, KSN, IMO, JISMO, ISO di ${dynamicKelurahanName}. Fokus semua mata pelajaran olimpiade dengan mentor profesional dan pendampingan hingga tingkat nasional.`;
+  // --- Penyesuaian Judul dan Deskripsi hanya dengan nama kelurahan ---
+  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} Terbaik #1`;
+  const descriptionContent = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} untuk Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan bidang sains lainnya. Tersedia pembinaan intensif, tryout rutin, evaluasi berkala, serta pendampingan bersama mentor berpengalaman untuk persiapan olimpiade tingkat nasional.`;
+
+  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} Terbaik #1`;
+  const ogDescription = `Program Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName}. Pembinaan Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi dengan kurikulum terstruktur, mentor profesional, tryout, serta evaluasi rutin.`;
+
+  const twitterTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} Terbaik #1`;
+  const twitterDescription = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} dengan pembinaan intensif, mentor berpengalaman, evaluasi rutin, dan strategi persiapan olimpiade tingkat nasional.`;
+
   // --- Akhir Penyesuaian ---
-  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} untuk Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi`;
+
+  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} Terbaik #1`;
+
   const articleTags = [
     `bimbel les privat osn ${dynamicKelurahanName.toLowerCase()}`,
     `bimbel osn ${dynamicKelurahanName.toLowerCase()}`,
@@ -101,18 +106,20 @@ const BimbelKelurahan = () => {
     `les privat imo ${dynamicKelurahanName.toLowerCase()}`,
     `bimbel jismo ${dynamicKelurahanName.toLowerCase()}`,
     `bimbel iso ${dynamicKelurahanName.toLowerCase()}`,
-
+    `bimbel osn sd ${dynamicKelurahanName.toLowerCase()}`,
+    `bimbel osn smp ${dynamicKelurahanName.toLowerCase()}`,
+    `bimbel osn sma ${dynamicKelurahanName.toLowerCase()}`,
     `osn matematika ${dynamicKelurahanName.toLowerCase()}`,
     `osn fisika ${dynamicKelurahanName.toLowerCase()}`,
     `osn kimia ${dynamicKelurahanName.toLowerCase()}`,
     `osn biologi ${dynamicKelurahanName.toLowerCase()}`,
     `osn ipa ${dynamicKelurahanName.toLowerCase()}`,
     `osn astronomi ${dynamicKelurahanName.toLowerCase()}`,
-
     `bimbel olimpiade sd ${dynamicKelurahanName.toLowerCase()}`,
     `bimbel olimpiade smp ${dynamicKelurahanName.toLowerCase()}`,
     `bimbel olimpiade sma ${dynamicKelurahanName.toLowerCase()}`,
-
+    `bimbel olimpiade ${dynamicKelurahanName.toLowerCase()}`,
+    `les privat olimpiade ${dynamicKelurahanName.toLowerCase()}`,
     "program persiapan olimpiade nasional",
     "mentor olimpiade berpengalaman",
     "pembinaan kompetisi sains",

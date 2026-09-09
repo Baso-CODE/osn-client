@@ -28,7 +28,7 @@ const ScrollToTopButton = () => {
           transition={{ duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }}
           whileHover={{ scale: 1.1, y: -2 }}
           whileTap={{ scale: 0.92 }}
-          className="fixed bottom-24 lg:bottom-20 xl:left-[10.5%] lg:left-[6.6%] left-[3.5%] z-50"
+          className="fixed bottom-32 lg:bottom-20 xl:left-[10.5%] lg:left-[6.6%] left-[3.5%] z-50"
           style={{
             position: "fixed",
             width: 48,

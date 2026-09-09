@@ -83,7 +83,8 @@ const ContactCs = () => {
           </p>
 
           {/* Diperbaiki dengan flex flex-col dan gap-3 agar tombol memiliki jarak */}
-          <div className="flex flex-col gap-3 max-w-md mx-auto lg:mx-0">
+          {/* CONTACT BUTTONS */}
+          <div className="mx-auto flex max-w-md flex-col gap-3 lg:mx-0">
             {contactCsData?.length > 0 ? (
               contactCsData.map((contact) => (
                 <a
@@ -91,17 +92,186 @@ const ContactCs = () => {
                   href={contact.link_cta || WA_FALLBACK}
                   onClick={() => handleClick(contact)}
                   target="_blank"
-                  rel="noopener noreferrer">
-                  <div className="bg-[#F68507] text-white py-3 font-desc font-bold md:text-[32px] text-[20px] px-2 rounded-md text-center hover:bg-orange-600 transition-colors duration-200">
+                  rel="noopener noreferrer"
+                  className="
+                    group
+                    relative
+                    flex
+                    min-h-[58px]
+                    w-full
+                    items-center
+                    justify-center
+                    overflow-hidden
+                    rounded-[20px]
+                    border
+                    border-white/20
+                    px-4
+                    py-3
+                    font-desc
+                    text-[20px]
+                    font-bold
+                    text-white
+                    shadow-[0_12px_28px_rgba(0,20,55,0.18),inset_0_1px_0_rgba(255,255,255,0.24)]
+                    backdrop-blur-[18px]
+                    backdrop-saturate-[180%]
+                    transition-all
+                    duration-500
+                    hover:-translate-y-0.5
+                    hover:shadow-[0_18px_36px_rgba(0,20,55,0.22),inset_0_1px_0_rgba(255,255,255,0.30)]
+                    md:text-[28px]
+                  "
+                  style={{
+                    background: [
+                      "linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 42%, transparent 70%)",
+                      "radial-gradient(circle at 18% -20%, rgba(255,255,255,0.18) 0%, transparent 38%)",
+                      "linear-gradient(135deg, #F68507 0%, #F79B1E 55%, #F6A72C 100%)",
+                    ].join(", "),
+                  }}>
+                  {/* TOP SPECULAR */}
+                  <span
+                    aria-hidden="true"
+                    className="
+                      pointer-events-none
+                      absolute
+                      inset-x-[10%]
+                      top-0
+                      h-px
+                      bg-linear-to-r
+                      from-transparent
+                      via-white/55
+                      to-transparent
+                    "
+                  />
+
+                  {/* INNER EDGE */}
+                  <span
+                    aria-hidden="true"
+                    className="
+                      pointer-events-none
+                      absolute
+                      inset-[1px]
+                      rounded-[19px]
+                      border
+                      border-white/10
+                    "
+                  />
+
+                  {/* HOVER SHINE */}
+                  <span
+                    aria-hidden="true"
+                    className="
+                      pointer-events-none
+                      absolute
+                      -left-[65%]
+                      top-0
+                      h-full
+                      w-[30%]
+                      skew-x-[-20deg]
+                      bg-linear-to-r
+                      from-transparent
+                      via-white/25
+                      to-transparent
+                      opacity-0
+                      transition-all
+                      duration-700
+                      group-hover:left-[125%]
+                      group-hover:opacity-100
+                    "
+                  />
+
+                  <span className="relative z-10">
                     {contact.nomor_hp} ({contact.nama_cs})
-                  </div>
+                  </span>
                 </a>
               ))
             ) : (
-              <a href={WA_FALLBACK} target="_blank" rel="noopener noreferrer">
-                <div className="bg-[#F68507] text-white py-3 font-desc font-bold md:text-[32px] text-[20px] px-2 rounded-md text-center hover:bg-orange-600 transition-colors duration-200">
-                  Hubungi Kami Sekarang
-                </div>
+              <a
+                href={WA_FALLBACK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  group
+                  relative
+                  flex
+                  min-h-[58px]
+                  w-full
+                  items-center
+                  justify-center
+                  overflow-hidden
+                  rounded-[20px]
+                  border
+                  border-white/20
+                  px-4
+                  py-3
+                  font-desc
+                  text-[20px]
+                  font-bold
+                  text-white
+                  shadow-[0_12px_28px_rgba(0,20,55,0.18),inset_0_1px_0_rgba(255,255,255,0.24)]
+                  backdrop-blur-[18px]
+                  backdrop-saturate-[180%]
+                  transition-all
+                  duration-500
+                  hover:-translate-y-0.5
+                  md:text-[28px]
+                "
+                style={{
+                  background: [
+                    "linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 42%, transparent 70%)",
+                    "radial-gradient(circle at 18% -20%, rgba(255,255,255,0.18) 0%, transparent 38%)",
+                    "linear-gradient(135deg, #F68507 0%, #F79B1E 55%, #F6A72C 100%)",
+                  ].join(", "),
+                }}>
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-x-[10%]
+                    top-0
+                    h-px
+                    bg-linear-to-r
+                    from-transparent
+                    via-white/55
+                    to-transparent
+                  "
+                />
+
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-[1px]
+                    rounded-[19px]
+                    border
+                    border-white/10
+                  "
+                />
+
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    -left-[65%]
+                    top-0
+                    h-full
+                    w-[30%]
+                    skew-x-[-20deg]
+                    bg-linear-to-r
+                    from-transparent
+                    via-white/25
+                    to-transparent
+                    opacity-0
+                    transition-all
+                    duration-700
+                    group-hover:left-[125%]
+                    group-hover:opacity-100
+                  "
+                />
+
+                <span className="relative z-10">Hubungi Kami Sekarang</span>
               </a>
             )}
           </div>

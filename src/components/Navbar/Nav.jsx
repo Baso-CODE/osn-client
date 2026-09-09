@@ -276,23 +276,26 @@ const Nav = ({ openNav }) => {
               />
             </Link>
 
-            {/* Nav links + Daftar button */}
-            <div className="hidden lg:flex items-center gap-9 relative z-10">
-              {navLinks.map((link) => {
-                const isActive =
-                  location.pathname === link.to ||
-                  (link.to !== "/" && location.pathname.startsWith(link.to));
-                return (
-                  <Link key={link.id} to={link.to}>
-                    <span
-                      className={`nav-link-item font-desc ${isActive ? "active" : ""}`}>
-                      {link.label}
-                    </span>
-                  </Link>
-                );
-              })}
+            {/* Kanan: nav links (desktop only) + daftar button (selalu tampil) */}
+            <div className="flex items-center gap-4 relative z-10">
+              {/* Nav links — hanya muncul di desktop */}
+              <div className="hidden lg:flex items-center gap-9">
+                {navLinks.map((link) => {
+                  const isActive =
+                    location.pathname === link.to ||
+                    (link.to !== "/" && location.pathname.startsWith(link.to));
+                  return (
+                    <Link key={link.id} to={link.to}>
+                      <span
+                        className={`nav-link-item font-desc ${isActive ? "active" : ""}`}>
+                        {link.label}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
 
-              {/* Liquid Glass Daftar Button */}
+              {/* Daftar button — tampil di semua ukuran layar */}
               <Link
                 to="/daftar"
                 className={`daftar-btn ${isDaftarActive ? "active-state" : ""}`}>

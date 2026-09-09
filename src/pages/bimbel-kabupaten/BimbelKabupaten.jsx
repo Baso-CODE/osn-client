@@ -17,6 +17,7 @@ import SekolahSiswa from "../../components/SekolahSiswa";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import SubjectExplorer from "../../components/SubjectExplorer";
 import SuccessStoryGrid from "../../components/SucessStoryGrid";
+import TestimoniOrangTua from "../../components/TestimoniOrtu";
 import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 import { getKabupatenKotaBySlugUseSEO } from "../../request/kabupaten/geKotaKabupatenBySlugUseSEO";
@@ -75,13 +76,14 @@ const BimbelKabupaten = () => {
       : baseUrl;
 
   // --- Penyesuaian Judul dan Deskripsi hanya dengan nama Kabupaten ---
-  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} Terbaik`;
-  const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO untuk SD SMP SMA di ${dynamicKabupatenName}. Mentor berpengalaman, program intensif, tryout rutin, dan pendampingan sampai lolos tingkat kabupaten, provinsi, dan nasional. Daftar sekarang!`;
-  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicKabupatenName} | Terbaik & Terpercaya`;
-  const ogDescription = `Program Bimbel Les Privat OSN di ${dynamicKabupatenName} untuk SD SMP SMA. Dibimbing mentor juara, kurikulum terstruktur, evaluasi rutin, dan strategi lolos olimpiade nasional. Konsultasi gratis!`;
-  const twitterTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicKabupatenName} Terbaik SD SMP SMA`;
-  const twitterDescription = `Les Privat OSN, KSN, IMO, JISMO di ${dynamicKabupatenName}. Program intensif, mentor berpengalaman, dan pendampingan hingga lolos olimpiade nasional. Hubungi sekarang!`;
-  const ogImageAlt = `Program bimbel les privat OSN ${dynamicKabupatenName} persiapan Matematika, Fisika, IPA, Astronomi tingkat SD SMP SMA`;
+  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} Terbaik #1`;
+  const descriptionContent = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} dengan program intensif, tryout rutin, evaluasi berkala, dan pendampingan terarah. Dibimbing mentor berpengalaman untuk persiapan olimpiade tingkat kabupaten, provinsi, hingga nasional.`;
+  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} Terbaik #1`;
+  const ogDescription = `Program Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName}. Pembinaan terstruktur bersama mentor berpengalaman, tryout, evaluasi rutin, dan strategi persiapan olimpiade tingkat nasional.`;
+  const twitterTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} Terbaik #1`;
+  const twitterDescription = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} dengan program intensif, mentor berpengalaman, evaluasi rutin, dan pendampingan menuju olimpiade tingkat nasional.`;
+  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} Terbaik #1`;
+
   const articleTags = [
     `bimbel les privat osn ${dynamicKabupatenName.toLowerCase()}`,
     `bimbel osn ${dynamicKabupatenName.toLowerCase()}`,
@@ -90,6 +92,9 @@ const BimbelKabupaten = () => {
     `les privat imo ${dynamicKabupatenName.toLowerCase()}`,
     `bimbel jismo ${dynamicKabupatenName.toLowerCase()}`,
     `bimbel iso ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel osn sd ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel osn smp ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel osn sma ${dynamicKabupatenName.toLowerCase()}`,
     `osn matematika ${dynamicKabupatenName.toLowerCase()}`,
     `osn fisika ${dynamicKabupatenName.toLowerCase()}`,
     `osn ipa ${dynamicKabupatenName.toLowerCase()}`,
@@ -99,6 +104,7 @@ const BimbelKabupaten = () => {
     `bimbel olimpiade sd ${dynamicKabupatenName.toLowerCase()}`,
     `bimbel olimpiade smp ${dynamicKabupatenName.toLowerCase()}`,
     `bimbel olimpiade sma ${dynamicKabupatenName.toLowerCase()}`,
+    `bimbel olimpiade ${dynamicKabupatenName.toLowerCase()}`,
     "program persiapan olimpiade nasional",
     "mentor olimpiade berpengalaman",
     "edumatrix indonesia",
@@ -328,6 +334,7 @@ const BimbelKabupaten = () => {
       <Gallery />
       {/* <SuccessStorySlider /> */}
       <SuccessStoryGrid />
+      <TestimoniOrangTua />
       <TransformationOSN />
       <DaftarSekolah
         schools={kotaKabupatenData?.schools}

@@ -9,11 +9,11 @@ export const navLinks = [
     to: "/about",
     label: "About Us",
   },
-  {
-    id: 3,
-    to: "/program",
-    label: "Our Program",
-  },
+  // {
+  //   id: 3,
+  //   to: "/program",
+  //   label: "Our Program",
+  // },
 
   {
     id: 4,

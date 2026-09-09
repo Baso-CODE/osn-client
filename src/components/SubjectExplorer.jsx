@@ -5,7 +5,6 @@ import { useState } from "react";
 const SubjectExplorer = ({ namaWilayah }) => {
   const [activeTab, setActiveTab] = useState("SMA");
 
-  // Data Mapel OSN Berdasarkan Jenjang
   const subjectData = {
     SD: [
       {
@@ -102,89 +101,407 @@ const SubjectExplorer = ({ namaWilayah }) => {
   const tabs = ["SD", "SMP", "SMA"];
 
   return (
-    <section className="py-16 bg-white w-full flex justify-center px-4">
-      <div className="max-w-[1240px] w-full">
-        {/* Header Komponen */}
-        <div className="text-center mb-12" data-aos="fade-up">
-          <h2 className="text-2xl md:text-4xl font-bold font-title text-[#133B79] mb-4">
+    <section className="flex w-full justify-center bg-white px-4 py-16">
+      <div className="w-full max-w-[1240px]">
+        {/* HEADER */}
+        <div className="mb-12 text-center" data-aos="fade-up">
+          <h2 className="mb-4 font-title text-2xl font-bold text-[#133B79] md:text-4xl">
             Pilihan Bidang OSN & KSN di {namaWilayah}
           </h2>
-          <p className="text-gray-600 font-desc max-w-2xl mx-auto text-sm md:text-base">
+
+          <p className="mx-auto max-w-2xl font-desc text-sm leading-relaxed text-gray-600 md:text-base">
             Pilih jenjang pendidikan Anda untuk melihat daftar mata pelajaran
             olimpiade yang dicover oleh Master Teacher Edumatrix di area{" "}
             {namaWilayah}.
           </p>
         </div>
 
-        {/* Tab Switcher */}
+        {/* LIQUID GLASS TAB */}
         <div
-          className="flex justify-center mb-10"
+          className="mb-10 flex justify-center"
           data-aos="fade-up"
           data-aos-delay="100">
-          <div className="flex bg-slate-100 p-1.5 rounded-xl border border-gray-200">
+          <div
+            className="
+              relative
+              flex
+              overflow-hidden
+              rounded-[18px]
+              border
+              border-[#133B79]/10
+              p-1.5
+
+              shadow-[0_10px_28px_rgba(19,59,121,0.08),inset_0_1px_0_rgba(255,255,255,0.95)]
+
+              backdrop-blur-[20px]
+              backdrop-saturate-[180%]
+            "
+            style={{
+              background:
+                "linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(239,247,255,0.62) 100%)",
+            }}>
+            <span
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute
+                inset-x-[10%]
+                top-0
+                h-px
+                bg-linear-to-r
+                from-transparent
+                via-white
+                to-transparent
+              "
+            />
+
             {tabs.map((tab) => (
               <button
                 key={tab}
+                type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`relative px-6 py-2.5 text-sm md:text-base font-bold font-desc rounded-lg transition-colors duration-300 ${
-                  activeTab === tab
-                    ? "text-white"
-                    : "text-gray-500 hover:text-[#133B79]"
-                }`}>
-                {/* Background Slider Efek Animasi */}
+                className={`
+                  relative
+                  min-w-[90px]
+                  overflow-hidden
+                  rounded-[13px]
+                  px-5
+                  py-2.5
+
+                  font-desc
+                  text-sm
+                  font-bold
+
+                  transition-colors
+                  duration-300
+
+                  md:min-w-[110px]
+                  md:px-6
+                  md:text-base
+
+                  ${
+                    activeTab === tab
+                      ? "text-white"
+                      : "text-gray-500 hover:text-[#133B79]"
+                  }
+                `}>
                 {activeTab === tab && (
                   <motion.div
                     layoutId="activeTabIndicator"
-                    className="absolute inset-0 bg-[#133B79] rounded-lg -z-0"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
+                    className="
+                      absolute
+                      inset-0
+
+                      overflow-hidden
+                      rounded-[13px]
+
+                      border
+                      border-white/20
+
+                      shadow-[0_8px_18px_rgba(4,57,125,0.18),inset_0_1px_0_rgba(255,255,255,0.25)]
+                    "
+                    style={{
+                      background: [
+                        "linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 45%, transparent 70%)",
+                        "linear-gradient(145deg, #133B79 0%, #0753A5 100%)",
+                      ].join(", "),
+                    }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 30,
+                    }}>
+                    <span
+                      aria-hidden="true"
+                      className="
+                        pointer-events-none
+                        absolute
+                        inset-x-[12%]
+                        top-0
+                        h-px
+                        bg-linear-to-r
+                        from-transparent
+                        via-white/50
+                        to-transparent
+                      "
+                    />
+                  </motion.div>
                 )}
+
                 <span className="relative z-10">Jenjang {tab}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Grid Mapel dengan Animasi Framer Motion */}
+        {/* GRID */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {subjectData[activeTab].map((subject, index) => (
               <motion.div
                 key={subject.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: -20 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
-                className="bg-slate-50 hover:bg-white p-6 rounded-2xl border border-gray-100 hover:border-blue-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
-                <div>
-                  {/* Icon Bulat */}
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-2xl mb-4 transition-colors duration-300">
-                    {subject.icon}
+                initial={{
+                  opacity: 0,
+                  scale: 0.94,
+                  y: 20,
+                }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                  y: 0,
+                }}
+                exit={{
+                  opacity: 0,
+                  scale: 0.94,
+                  y: -20,
+                }}
+                transition={{
+                  duration: 0.3,
+                  delay: index * 0.05,
+                }}
+                className="
+                  group/card
+                  relative
+                  flex
+                  min-h-[280px]
+                  flex-col
+                  justify-between
+
+                  overflow-hidden
+                  rounded-[26px]
+
+                  border
+                  border-[#133B79]/10
+
+                  p-6
+
+                  shadow-[0_12px_30px_rgba(19,59,121,0.08),0_3px_10px_rgba(0,0,0,0.025),inset_0_1px_0_rgba(255,255,255,0.95)]
+
+                  backdrop-blur-[22px]
+                  backdrop-saturate-[180%]
+
+                  transition-all
+                  duration-500
+
+                  hover:-translate-y-1
+                  hover:border-[#133B79]/15
+
+                  hover:shadow-[0_20px_44px_rgba(19,59,121,0.12),0_5px_14px_rgba(0,0,0,0.035),inset_0_1px_0_rgba(255,255,255,1)]
+                "
+                style={{
+                  background: [
+                    "radial-gradient(ellipse 85% 55% at 18% -10%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.56) 38%, transparent 72%)",
+                    "radial-gradient(ellipse 100% 70% at 100% 115%, rgba(198,226,255,0.18) 0%, rgba(230,242,255,0.07) 52%, transparent 78%)",
+                    "linear-gradient(145deg, rgba(255,255,255,0.78) 0%, rgba(247,251,255,0.62) 58%, rgba(238,247,255,0.54) 100%)",
+                  ].join(", "),
+                }}>
+                {/* TOP SPECULAR */}
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-x-[10%]
+                    top-0
+                    h-px
+                    bg-linear-to-r
+                    from-transparent
+                    via-white
+                    to-transparent
+                  "
+                />
+
+                {/* TOP SOFT REFLECTION */}
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    -left-14
+                    -top-14
+                    h-32
+                    w-40
+                    rounded-full
+                    bg-white/50
+                    blur-3xl
+                  "
+                />
+
+                {/* BOTTOM SMOOTH REFRACTION */}
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    -bottom-16
+                    left-1/2
+                    h-32
+                    w-[110%]
+                    -translate-x-1/2
+                    rounded-[50%]
+                    bg-[#BCDFFF]/14
+                    blur-3xl
+                  "
+                />
+
+                {/* INNER EDGE */}
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    inset-[1px]
+                    rounded-[25px]
+                    border
+                    border-white/65
+                  "
+                />
+
+                {/* HOVER SHINE */}
+                <span
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none
+                    absolute
+                    -left-[70%]
+                    top-0
+                    z-30
+                    h-full
+                    w-[32%]
+                    skew-x-[-20deg]
+                    bg-linear-to-r
+                    from-transparent
+                    via-white/45
+                    to-transparent
+                    opacity-0
+                    transition-all
+                    duration-700
+                    group-hover/card:left-[125%]
+                    group-hover/card:opacity-100
+                  "
+                />
+
+                <div className="relative z-10">
+                  {/* ICON LIQUID GLASS */}
+                  <div
+                    className="
+                      relative
+                      mb-5
+                      flex
+                      h-14
+                      w-14
+                      items-center
+                      justify-center
+
+                      overflow-hidden
+                      rounded-[17px]
+
+                      border
+                      border-white/70
+
+                      text-[28px]
+
+                      shadow-[0_8px_20px_rgba(19,59,121,0.10),inset_0_1px_0_rgba(255,255,255,1)]
+
+                      backdrop-blur-[18px]
+                      backdrop-saturate-[180%]
+
+                      transition-all
+                      duration-500
+
+                      group-hover/card:-translate-y-0.5
+                      group-hover/card:scale-105
+                    "
+                    style={{
+                      background:
+                        "linear-gradient(145deg, rgba(255,255,255,0.90) 0%, rgba(225,241,255,0.65) 100%)",
+                    }}>
+                    <span
+                      aria-hidden="true"
+                      className="
+                        pointer-events-none
+                        absolute
+                        left-[12%]
+                        right-[12%]
+                        top-0
+                        h-[40%]
+                        rounded-b-full
+                        bg-linear-to-b
+                        from-white
+                        to-transparent
+                      "
+                    />
+
+                    <span className="relative z-10">{subject.icon}</span>
                   </div>
 
-                  {/* Nama Mapel */}
-                  <h3 className="text-xl font-bold text-gray-900 font-title mb-2 group-hover:text-[#133B79] transition-colors">
+                  <h3 className="mb-2 font-title text-xl font-bold text-gray-900 transition-colors duration-300 group-hover/card:text-[#133B79]">
                     OSN {subject.name}
                   </h3>
 
-                  {/* Deskripsi */}
-                  <p className="text-gray-600 font-desc text-sm leading-relaxed mb-4">
+                  <p className="mb-5 font-desc text-sm leading-relaxed text-gray-600">
                     {subject.desc}
                   </p>
                 </div>
 
-                {/* Sub-text Tambahan Khusus SEO Lokalisasi */}
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
-                  <span className="text-[12px] font-semibold text-[#133B79] bg-blue-50 px-2.5 py-1 rounded-full">
-                    Tersedia di {namaWilayah}
+                <div className="relative z-10 mt-auto flex items-center justify-between gap-3 border-t border-[#133B79]/8 pt-4">
+                  {/* LOCATION BADGE */}
+                  <span
+                    className="
+                      relative
+                      inline-flex
+                      max-w-[70%]
+                      items-center
+
+                      overflow-hidden
+                      rounded-full
+
+                      border
+                      border-[#133B79]/10
+
+                      px-2.5
+                      py-1
+
+                      font-desc
+                      text-[12px]
+                      font-semibold
+                      text-[#133B79]
+
+                      shadow-[0_4px_12px_rgba(19,59,121,0.06),inset_0_1px_0_rgba(255,255,255,0.85)]
+
+                      backdrop-blur-[14px]
+                    "
+                    style={{
+                      background:
+                        "linear-gradient(145deg, rgba(255,255,255,0.78) 0%, rgba(223,240,255,0.58) 100%)",
+                    }}>
+                    <span
+                      aria-hidden="true"
+                      className="
+                        pointer-events-none
+                        absolute
+                        inset-x-[10%]
+                        top-0
+                        h-px
+                        bg-linear-to-r
+                        from-transparent
+                        via-white
+                        to-transparent
+                      "
+                    />
+
+                    <span className="relative z-10 truncate">
+                      Tersedia di {namaWilayah}
+                    </span>
                   </span>
-                  <span className="text-xs text-gray-400 group-hover:text-blue-600 font-medium inline-flex items-center gap-1 transition-colors">
+
+                  <span className="inline-flex shrink-0 items-center gap-1 font-desc text-xs font-medium text-gray-400 transition-colors duration-300 group-hover/card:text-[#056fcb]">
                     Info Program
                     <svg
-                      className="w-3 h-3 transform group-hover:translate-x-1 transition-transform"
+                      className="h-3 w-3 transition-transform duration-300 group-hover/card:translate-x-1"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24">

@@ -1,8 +1,7 @@
 import PropTypes from "prop-types";
-import { useEffect, useMemo, useState } from "react"; // 1. Import useEffect
+import { useEffect, useMemo, useState } from "react";
 
 const DaftarSekolah = ({ schools, namaWilayah }) => {
-  // Siapkan daftar jenjang dengan aman meskipun props `schools` kosong
   const availableJenjang = useMemo(
     () =>
       schools && schools.length > 0
@@ -11,86 +10,193 @@ const DaftarSekolah = ({ schools, namaWilayah }) => {
     [schools],
   );
 
-  // Set tab aktif default (awalnya kosong)
   const [activeTab, setActiveTab] = useState("");
 
-  // 2. SINKRONISASI OTOMATIS: Set default tab saat data schools dari API sudah masuk
   useEffect(() => {
     if (availableJenjang.length > 0 && !activeTab) {
-      // Jika ada SMA pilih SMA, jika tidak pilih jenjang pertama yang tersedia
       const defaultTab = availableJenjang.includes("SMA")
         ? "SMA"
         : availableJenjang[0];
+
       setActiveTab(defaultTab);
     }
-  }, [schools, availableJenjang, activeTab]);
+  }, [availableJenjang, activeTab]);
 
-  // Jika tidak ada data sekolah, jangan render apa-apa
   if (!schools || schools.length === 0) return null;
 
-  // Filter sekolah berdasarkan jenjang yang sedang aktif di Tab
   const filteredSchools = schools.filter((s) => s.jenjang === activeTab);
 
   return (
-    <section className="w-full py-16 md:py-24 bg-white transition-colors duration-300 font-poppins">
+    <section className="w-full bg-white py-16 font-poppins transition-colors duration-300 md:py-24">
       <div className="mx-auto max-w-[1240px] px-2 md:px-4">
         {/* SECTION HEADER */}
-        <div className="text-center mb-12 md:mb-16 max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-4xl font-extrabold text-[#03397d] mb-4 leading-tight font-title">
+        <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
+          <h2 className="mb-4 font-title text-2xl font-extrabold leading-tight text-[#03397d] md:text-4xl">
             Daftar Sekolah Target Bimbel OSN di {namaWilayah}
           </h2>
-          <p className="text-lg text-gray-700 mb-12 max-w-3xl mx-auto font-desc leading-normal px-4">
+
+          <p className="mx-auto mb-12 max-w-3xl px-4 font-desc text-lg leading-normal text-gray-700">
             Kami siap memberikan pendampingan les privat OSN/KSN terbaik untuk
             siswa-siswi dari berbagai sekolah pilihan di {namaWilayah}.
           </p>
         </div>
 
         {/* TABS MENU */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          {availableJenjang.map((jenjang) => (
-            <button
-              key={jenjang}
-              onClick={() => setActiveTab(jenjang)}
-              className={`px-8 py-2.5 rounded-full font-semibold transition-all duration-300 text-sm font-desc border shadow-sm ${
-                activeTab === jenjang
-                  ? "bg-[#03397d] text-white border-[#03397d] shadow-md transform scale-105"
-                  : "bg-gray-50 text-gray-600 border-gray-200 hover:bg-blue-50 hover:text-[#03397d] hover:border-blue-200"
-              }`}>
-              Tingkat {jenjang}
-            </button>
-          ))}
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
+          {availableJenjang.map((jenjang) => {
+            const isActive = activeTab === jenjang;
+
+            return (
+              <button
+                key={jenjang}
+                type="button"
+                onClick={() => setActiveTab(jenjang)}
+                className={`
+                  relative
+                  overflow-hidden
+                  rounded-full
+                  border
+                  px-8
+                  py-2.5
+                  font-desc
+                  text-sm
+                  font-semibold
+                  backdrop-blur-[18px]
+                  backdrop-saturate-[180%]
+                  transition-all
+                  duration-300
+
+                  ${
+                    isActive
+                      ? "scale-105 border-white/20 text-white shadow-[0_10px_24px_rgba(3,57,125,0.18),inset_0_1px_0_rgba(255,255,255,0.22)]"
+                      : "border-[#133B79]/10 text-gray-600 shadow-[0_7px_18px_rgba(19,59,121,0.06),inset_0_1px_0_rgba(255,255,255,0.90)] hover:-translate-y-0.5 hover:border-[#133B79]/15 hover:text-[#03397d]"
+                  }
+                `}
+                style={{
+                  background: isActive
+                    ? [
+                        "linear-gradient(145deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.04) 45%, transparent 70%)",
+                        "linear-gradient(135deg, #03397D 0%, #0753A5 55%, #056FCB 100%)",
+                      ].join(", ")
+                    : "linear-gradient(145deg, rgba(255,255,255,0.86) 0%, rgba(237,247,255,0.64) 100%)",
+                }}>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-[12%] top-0 h-px bg-linear-to-r from-transparent via-white/70 to-transparent"
+                />
+
+                <span className="relative z-10">Tingkat {jenjang}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* LIST SEKOLAH (Scrollable Box) */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 md:p-8 overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
-            {filteredSchools.map((school) => (
-              <div
-                key={school.slug} // Menggunakan slug unik gabungan NPSN untuk menghindari duplicate key error
-                className="p-4 border border-gray-100 rounded-xl hover:border-blue-200 hover:shadow-md transition-all duration-300 bg-slate-50 hover:bg-white group">
-                <h3 className="font-bold text-gray-800 text-sm mb-2 uppercase tracking-wide font-title transition-colors duration-300 group-hover:text-[#03397d]">
-                  {school.nama_sekolah}
-                </h3>
-                <div className="flex items-center gap-3 text-xs text-gray-500 font-desc">
-                  <span className="bg-blue-50 text-[#03397d] border border-blue-100 px-2 py-0.5 rounded-md font-bold text-[10px]">
-                    {school.status}
-                  </span>
-                  <span className="font-medium">NPSN: {school.npsn}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* LIST SEKOLAH */}
+        <div
+          className="
+            relative
+            overflow-hidden
+            rounded-[30px]
+            border
+            border-[#133B79]/10
+            p-4
+            shadow-[0_16px_38px_rgba(19,59,121,0.09),0_4px_12px_rgba(0,0,0,0.025),inset_0_1px_0_rgba(255,255,255,0.96)]
+            backdrop-blur-[24px]
+            backdrop-saturate-[180%]
+            md:p-8
+          "
+          style={{
+            background: [
+              "radial-gradient(ellipse 90% 55% at 16% -8%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.60) 38%, transparent 72%)",
+              "radial-gradient(ellipse 110% 65% at 50% 115%, rgba(198,226,255,0.18) 0%, rgba(229,242,255,0.08) 50%, transparent 78%)",
+              "linear-gradient(145deg, rgba(255,255,255,0.80) 0%, rgba(247,251,255,0.64) 58%, rgba(239,247,255,0.58) 100%)",
+            ].join(", "),
+          }}>
+          {/* Top specular */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-[8%] top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"
+          />
 
-          {filteredSchools.length === 0 && (
-            <p className="text-center text-gray-500 py-12 font-desc">
+          {/* Inner edge */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[1px] rounded-[29px] border border-white/55"
+          />
+
+          {filteredSchools.length > 0 ? (
+            <div className="custom-scrollbar relative z-10 grid max-h-[500px] grid-cols-1 gap-4 overflow-y-auto pr-2 md:grid-cols-2 lg:grid-cols-3">
+              {filteredSchools.map((school) => (
+                <div
+                  key={school.slug}
+                  className="
+                    group
+                    relative
+                    overflow-hidden
+                    rounded-[20px]
+                    border
+                    border-[#133B79]/8
+                    p-4
+                    shadow-[0_8px_20px_rgba(19,59,121,0.05),inset_0_1px_0_rgba(255,255,255,0.88)]
+                    backdrop-blur-[16px]
+                    backdrop-saturate-[180%]
+                    transition-all
+                    duration-300
+                    hover:-translate-y-0.5
+                    hover:border-[#133B79]/15
+                    hover:shadow-[0_12px_26px_rgba(19,59,121,0.08),inset_0_1px_0_rgba(255,255,255,0.95)]
+                  "
+                  style={{
+                    background:
+                      "linear-gradient(145deg, rgba(255,255,255,0.78) 0%, rgba(240,248,255,0.58) 100%)",
+                  }}>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-[10%] top-0 h-px bg-linear-to-r from-transparent via-white to-transparent"
+                  />
+
+                  <h3 className="relative z-10 mb-3 font-title text-sm font-bold uppercase tracking-wide text-gray-800 transition-colors duration-300 group-hover:text-[#03397d]">
+                    {school.nama_sekolah}
+                  </h3>
+
+                  <div className="relative z-10 flex flex-wrap items-center gap-3 font-desc text-xs text-gray-500">
+                    <span
+                      className="
+                        relative
+                        overflow-hidden
+                        rounded-full
+                        border
+                        border-[#133B79]/10
+                        px-2.5
+                        py-1
+                        text-[10px]
+                        font-bold
+                        text-[#03397d]
+                        shadow-[0_4px_10px_rgba(19,59,121,0.05),inset_0_1px_0_rgba(255,255,255,0.90)]
+                        backdrop-blur-[14px]
+                      "
+                      style={{
+                        background:
+                          "linear-gradient(145deg, rgba(255,255,255,0.88) 0%, rgba(219,239,255,0.68) 100%)",
+                      }}>
+                      {school.status}
+                    </span>
+
+                    <span className="font-medium">NPSN: {school.npsn}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="relative z-10 py-12 text-center font-desc text-gray-500">
               Data sekolah belum tersedia untuk jenjang ini.
             </p>
           )}
         </div>
 
         {/* OPTIONAL BOTTOM TEXT */}
-        <div className="mt-16 text-center border-t border-gray-100 pt-8">
-          <p className="text-sm text-gray-500 italic font-desc">
+        <div className="mt-16 border-t border-gray-100 pt-8 text-center">
+          <p className="font-desc text-sm italic text-gray-500">
             *Daftar sekolah mitra dan target akreditasi bimbingan olimpiade
             sains EduMatrix Indonesia di {namaWilayah}
           </p>
@@ -100,7 +206,6 @@ const DaftarSekolah = ({ schools, namaWilayah }) => {
   );
 };
 
-// --- VALIDASI PROPS (Menghilangkan Error ESLint) ---
 DaftarSekolah.propTypes = {
   namaWilayah: PropTypes.string.isRequired,
   schools: PropTypes.arrayOf(

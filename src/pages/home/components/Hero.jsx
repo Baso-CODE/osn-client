@@ -7,7 +7,7 @@ const Hero = () => {
   const contactData = useAppSelector(selectContactCsData);
   return (
     <section className="relative bg-[#04397D] flex items-center justify-center">
-      <div className="py-24 px-4 lg:px-0 mt-8 md:mt-24 text-white max-w-310 lg:min-h-[76vh] xl:min-h-[82vh] max-w-[1240px]">
+      <div className="py-24 px-4 lg:px-0 mt-8 md:mt-24 text-white max-w-310 lg:min-h-[82vh] lg:mb-20 lg:h-screen xl:min-h-[82vh] max-w-[1240px]">
         <div className="flex flex-col lg:flex-row gap-14">
           <div className="lg:w-1/2">
             <h1 className="text-[40px] uppercase font-bold leading-10 font-title">

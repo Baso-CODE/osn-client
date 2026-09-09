@@ -17,6 +17,7 @@ import PaketBelajarOsn from "../../components/PaketBelajar";
 import ImpactStatisticsOSN from "../../components/StatisticOSNEdumatrix/StatisticOSNEdumatrix";
 import SubjectExplorer from "../../components/SubjectExplorer";
 import SuccessStoryGrid from "../../components/SucessStoryGrid";
+import TestimoniOrangTua from "../../components/TestimoniOrtu";
 import TransformationOSN from "../../components/TransformationOSN";
 import YouTubeShortEmbed from "../../components/YouTubeShortEmbed";
 import { getKecamatanBySlugUseSEO } from "../../request/kecamatan/getKecamatanBySlugUseSEO";
@@ -75,20 +76,14 @@ const BimbelKecamatan = () => {
     kotaSlug && kabupatenSlug && kecamatanSlug
       ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}/`
       : baseUrl;
+  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} Terbaik #1`;
+  const descriptionContent = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} untuk Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan bidang sains lainnya. Dibimbing mentor berpengalaman dengan kurikulum intensif, tryout rutin, evaluasi berkala, serta pendampingan terarah untuk persiapan olimpiade tingkat nasional.`;
+  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} Terbaik #1`;
+  const ogDescription = `Program Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} untuk Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi. Pembinaan intensif bersama mentor profesional, evaluasi rutin, dan strategi belajar terarah.`;
+  const twitterTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} Terbaik #1`;
+  const twitterDescription = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} dengan pembinaan Matematika, Fisika, IPA, Astronomi dan sains lainnya. Program intensif dengan mentor berpengalaman dan strategi persiapan olimpiade.`;
+  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} Terbaik #1`;
 
-  const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} Terbaik`;
-
-  const descriptionContent = `Bimbel dan Les Privat OSN, KSN, IMO, JISMO untuk SD SMP SMA di ${dynamicKecamatanName}. Program Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan sains lainnya. Mentor berpengalaman, kurikulum intensif, tryout rutin, dan pendampingan sampai lolos tingkat nasional.`;
-
-  const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO ${dynamicKecamatanName} | SD SMP SMA Terbaik`;
-
-  const ogDescription = `Program Les Privat OSN KSN IMO JISMO di ${dynamicKecamatanName}. Pembinaan Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dengan mentor profesional dan evaluasi rutin. Konsultasi gratis sekarang!`;
-
-  const twitterTitle = `Les Privat OSN KSN IMO JISMO ${dynamicKecamatanName} SD SMP SMA`;
-
-  const twitterDescription = `Bimbel OSN KSN IMO JISMO di ${dynamicKecamatanName}. Fokus Matematika, Fisika, IPA, Astronomi dan sains lainnya dengan pembinaan intensif dan strategi lolos olimpiade.`;
-
-  const ogImageAlt = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} untuk Matematika, Fisika, Kimia, Biologi, IPA dan Astronomi`;
   const articleTags = [
     `bimbel les privat osn ${dynamicKecamatanName.toLowerCase()}`,
     `bimbel osn ${dynamicKecamatanName.toLowerCase()}`,
@@ -345,6 +340,8 @@ const BimbelKecamatan = () => {
       <Pengajar />
       {/* <SuccessStorySlider /> */}
       <SuccessStoryGrid />
+      <TestimoniOrangTua />
+
       <TransformationOSN />
       <DaftarSekolah
         schools={dataKecamatan?.schools}
