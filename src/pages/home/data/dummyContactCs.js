@@ -1,10 +1,10 @@
 export const dummyContactCsData = [
   {
     id: 1,
-    nama_cs: "Kak Sari",
+    nama_cs: "Kak Ista",
     nomor_hp: "085712217876",
     link_cta: `https://wa.me/6285712217876?text=${encodeURIComponent(
-      "Halo Kak Sari (https://olimpiade.edumatrix-indonesia.com/), saya ingin tanya program belajar yang ada di Edumatrix Indonesia. Apa saja jenis program belajar dan pilihan paketnya?\n\n---\n*Katalog Kisah Sukses & Bukti Prestasi Siswa Edumatrix:*\nhttps://wa.me/p/28241850095448237/6285712217876",
+      "Halo Kak Ista (https://olimpiade.edumatrix-indonesia.com/), saya ingin tanya program belajar yang ada di Edumatrix Indonesia. Apa saja jenis program belajar dan pilihan paketnya?\n\n---\n*Katalog Kisah Sukses & Bukti Prestasi Siswa Edumatrix:*\nhttps://wa.me/p/28241850095448237/6285712217876",
     )}`,
     isDeleted: false,
     weight: 2,

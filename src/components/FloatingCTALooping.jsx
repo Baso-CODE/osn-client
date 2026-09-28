@@ -62,7 +62,7 @@ const FloatingCTALooping = () => {
                   subtitle: "(CS Edumatrix Indonesia)",
                 },
                 {
-                  name: "Kak Sari",
+                  name: "Kak Ista",
                   phone: "6285712217876",
                   subtitle: "(CS Edumatrix Indonesia)",
                 },
