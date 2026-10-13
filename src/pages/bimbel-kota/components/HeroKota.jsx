@@ -3,13 +3,19 @@
 import { Link, useParams } from "react-router-dom";
 import { selectContactCsData } from "../../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../../lib/hooks";
-import { imageUrlClient } from "../../../utils/imageUrlClient";
+import { baseUrlGambarWilayah } from "../../../utils/config";
 
 const HeroKota = ({ kotaData }) => {
   const { kotaSlug } = useParams();
   const contactData = useAppSelector(selectContactCsData);
 
   const namaKota = kotaData?.nama_kota || kotaSlug;
+  const fallbackImage =
+    "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
+
+  const heroImageUrl = kotaData?.foto_kota
+    ? new URL(kotaData.foto_kota, `${baseUrlGambarWilayah}/`).href
+    : fallbackImage;
 
   const isJabodetabekOrJogja = () => {
     if (!namaKota) return false;
@@ -288,14 +294,17 @@ const HeroKota = ({ kotaData }) => {
           {/* IMAGE */}
           <div className="flex items-center justify-center lg:w-1/2">
             <img
+              key={heroImageUrl}
               loading="eager"
-              src={`${imageUrlClient}/kota-images/${
-                kotaData?.foto_kota || "/images/nusantara.webp"
-              }`}
-              alt={`Bimbingan belajar OSN di kota ${
-                namaKota ? `${namaKota}` : "indonesia"
-              }, yang mencerminkan komitmen Edumatrix Indonesia dalam memberikan program persiapan Olimpiade Sains Nasional (OSN) terbaik. Gambar ini menggambarkan upaya kami untuk mempersiapkan siswa di kota ${namaKota} melalui metode pembelajaran interaktif dan pengajaran oleh tenaga profesional, untuk meraih prestasi maksimal dalam kompetisi OSN tingkat daerah dan nasional.`}
+              src={heroImageUrl}
+              alt={`Bimbingan belajar OSN di ${namaKota || "Indonesia"}`}
               className="h-auto w-full rounded-md object-contain"
+              onError={(event) => {
+                const image = event.currentTarget;
+                if (image.src !== fallbackImage) {
+                  image.src = fallbackImage;
+                }
+              }}
             />
           </div>
         </div>

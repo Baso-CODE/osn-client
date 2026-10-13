@@ -67,9 +67,9 @@ const BimbelKota = () => {
     : baseUrl;
 
   const imageUrl = kotaData?.foto_kota
-    ? `https://node-osn.edusmart-indonesia.com/kota-images/${kotaData.foto_kota}`
+    ? new URL(kotaData.foto_kota, "https://osn-api.edumatrix-indonesia.com/")
+        .href
     : "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
-
   // --- Penyesuaian Judul dan Deskripsi disamakan dengan pola Kota ---
   const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} Terbaik #1`;
   const descriptionContent = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicCityName} untuk Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan bidang sains lainnya. Tersedia program intensif, tryout rutin, evaluasi berkala, dan pendampingan terarah bersama mentor berpengalaman untuk persiapan olimpiade tingkat nasional.`;
