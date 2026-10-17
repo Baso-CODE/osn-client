@@ -70,10 +70,11 @@ const BimbelKabupaten = () => {
     "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
 
   const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
+
   const canonicalUrl =
-    kabupatenSlug && kotaSlug
-      ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/`
-      : baseUrl;
+    kotaSlug && kabupatenSlug
+      ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${encodeURIComponent(kotaSlug)}/${encodeURIComponent(kabupatenSlug)}`
+      : `${baseUrl}/`;
 
   // --- Penyesuaian Judul dan Deskripsi hanya dengan nama Kabupaten ---
   const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKabupatenName} Terbaik #1`;
@@ -245,7 +246,7 @@ const BimbelKabupaten = () => {
     "availableLanguage": ["Indonesian", "English"]
   },
   "keywords": "${articleTags.join(", ")}"
-}
+},
 
         {
           "@type": "WebPage",

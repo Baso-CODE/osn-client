@@ -15,7 +15,7 @@ import ScrollToTop from "./pages/about/components/ScrollToTop";
 import { fetchContactCs } from "./lib/features/contactCsSlice";
 import { useAppDispatch } from "./lib/hooks";
 import DaftarOSN from "./pages/daftar/DaftarPage";
-
+const NotFound = lazy(() => import("./pages/notFound/NotFound"));
 const Home = lazy(() => import("./pages/home/Home"));
 const About = lazy(() => import("./pages/about/About"));
 const OurProgram = lazy(() => import("./pages/program/OurProgram"));
@@ -96,7 +96,7 @@ function App() {
               path="/bimbel-osn-imo-jismo-iso-ksn-di-kota/:kotaSlug/:kabupatenSlug/:kecamatanSlug/:kelurahanSlug"
               element={<BimbelKelurahan />}
             />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>

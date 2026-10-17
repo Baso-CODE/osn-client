@@ -71,11 +71,12 @@ const BimbelKecamatan = () => {
     "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
 
   const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
-  // Membangun canonical URL dengan semua slug
+
   const canonicalUrl =
     kotaSlug && kabupatenSlug && kecamatanSlug
-      ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}/`
-      : baseUrl;
+      ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${encodeURIComponent(kotaSlug)}/${encodeURIComponent(kabupatenSlug)}/${encodeURIComponent(kecamatanSlug)}`
+      : `${baseUrl}/`;
+
   const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} Terbaik #1`;
   const descriptionContent = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} untuk Matematika, Fisika, Kimia, Biologi, IPA, Astronomi dan bidang sains lainnya. Dibimbing mentor berpengalaman dengan kurikulum intensif, tryout rutin, evaluasi berkala, serta pendampingan terarah untuk persiapan olimpiade tingkat nasional.`;
   const ogTitle = `Bimbel Les Privat OSN KSN IMO JISMO SD SMP SMA di ${dynamicKecamatanName} Terbaik #1`;

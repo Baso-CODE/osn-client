@@ -78,11 +78,11 @@ const BimbelKelurahan = () => {
     "https://olimpiade.edumatrix-indonesia.com/images/osn-thumbnail.webp";
 
   const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
-  // Membangun canonical URL dengan semua slug
+
   const canonicalUrl =
     kotaSlug && kabupatenSlug && kecamatanSlug && kelurahanSlug
-      ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/${kabupatenSlug}/${kecamatanSlug}/${kelurahanSlug}`
-      : baseUrl;
+      ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${encodeURIComponent(kotaSlug)}/${encodeURIComponent(kabupatenSlug)}/${encodeURIComponent(kecamatanSlug)}/${encodeURIComponent(kelurahanSlug)}`
+      : `${baseUrl}/`;
 
   // --- Penyesuaian Judul dan Deskripsi hanya dengan nama kelurahan ---
   const pageTitle = `Bimbel Les Privat OSN KSN IMO JISMO ISO SD SMP SMA di ${dynamicKelurahanName} Terbaik #1`;

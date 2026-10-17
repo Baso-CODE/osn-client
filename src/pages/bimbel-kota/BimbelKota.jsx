@@ -62,9 +62,10 @@ const BimbelKota = () => {
 
   const dynamicCityName = formattedKotaName;
   const baseUrl = "https://olimpiade.edumatrix-indonesia.com";
+
   const canonicalUrl = kotaSlug
-    ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${kotaSlug}/`
-    : baseUrl;
+    ? `${baseUrl}/bimbel-osn-imo-jismo-iso-ksn-di-kota/${encodeURIComponent(kotaSlug)}`
+    : `${baseUrl}/`;
 
   const imageUrl = kotaData?.foto_kota
     ? new URL(kotaData.foto_kota, "https://osn-api.edumatrix-indonesia.com/")

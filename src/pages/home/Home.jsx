@@ -48,10 +48,7 @@ const SectionLoader = () => (
 );
 
 const Home = () => {
-  const currentUrl =
-    typeof window !== "undefined"
-      ? window.location.href
-      : "https://olimpiade.edumatrix-indonesia.com/";
+  const currentUrl = "https://olimpiade.edumatrix-indonesia.com/";
   const ogImage =
     "https://olimpiade.edumatrix-indonesia.com/images/images-cta.webp";
 
