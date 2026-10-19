@@ -1,5 +1,11 @@
+
 node_modules
 dist
 .git
 .env
-.env.local
+.env.*
+prerender-preview
+prerender-staging
+playwright-report
+test-results
+.DS_Store

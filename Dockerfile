@@ -1,13 +1,16 @@
 
-FROM oven/bun:1 AS builder
+FROM oven/bun:1-debian AS builder
 
 WORKDIR /app
 
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
+RUN bunx playwright install --with-deps chromium
+
 COPY . .
-RUN bun run build
+
+RUN bun run build:prerender
 
 FROM nginx:alpine
 
