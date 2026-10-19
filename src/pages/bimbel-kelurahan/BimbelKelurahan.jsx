@@ -276,7 +276,7 @@ const BimbelKelurahan = () => {
     "availableLanguage": ["Indonesian","English"]
   },
   "keywords": "${articleTags.join(", ")}"
-}
+},
 
         {
           "@type": "WebPage",

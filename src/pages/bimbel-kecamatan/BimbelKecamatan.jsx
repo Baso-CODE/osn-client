@@ -253,7 +253,7 @@ const BimbelKecamatan = () => {
     "availableLanguage": ["Indonesian", "English"]
   },
   "keywords": "${articleTags.join(", ")}"
-}
+},
         {
           "@type": "WebPage",
           "@id": "${canonicalUrl}#webpage",
