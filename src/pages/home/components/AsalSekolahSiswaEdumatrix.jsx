@@ -1,6 +1,11 @@
+import { useState } from "react";
 import { schools } from "../data/school";
+const INITIAL_LIMIT = 36;
 
 const AsalSekolahSiswaEdumatrix = () => {
+  const [visibleCount, setVisibleCount] = useState(INITIAL_LIMIT);
+  const visibleSchools = schools.slice(0, visibleCount);
+  const hasMore = visibleCount < schools.length;
   return (
     <section className="flex flex-col items-center bg-[#04397D] text-white lg:h-[60vh] xl:min-h-screen">
       <div className="flex w-full max-w-[1240px] flex-col px-2">
@@ -96,7 +101,7 @@ const AsalSekolahSiswaEdumatrix = () => {
             />
 
             <div className="relative z-10 grid grid-cols-1 gap-x-5 gap-y-1 md:grid-cols-2 lg:grid-cols-3">
-              {schools.map((school, index) => (
+              {visibleSchools.map((school, index) => (
                 <div
                   key={`${school}-${index}`}
                   className="
@@ -160,6 +165,21 @@ const AsalSekolahSiswaEdumatrix = () => {
                 </div>
               ))}
             </div>
+
+            {hasMore && (
+              <div className="relative z-10 mt-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setVisibleCount((prev) =>
+                      Math.min(prev + 36, schools.length),
+                    )
+                  }
+                  className="rounded-full border border-white/30 bg-white/10 px-6 py-3 font-desc text-sm font-semibold text-white transition hover:bg-white/20">
+                  Lihat Sekolah Lainnya
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
