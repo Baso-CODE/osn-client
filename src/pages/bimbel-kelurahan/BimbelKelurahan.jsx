@@ -32,6 +32,7 @@ import HeroKelurahan from "./components/HeroKelurahan";
 const BimbelKelurahan = () => {
   const { kotaSlug, kabupatenSlug, kecamatanSlug, kelurahanSlug } = useParams();
   const [dataKelurahan, setDataKelurahan] = useState(null);
+  const isJakarta = kotaSlug?.trim().toLowerCase() === "jakarta";
 
   const formatSlugToTitle = (slug) => {
     return slug
@@ -339,10 +340,15 @@ const BimbelKelurahan = () => {
       </Helmet>
       <HeroKelurahan dataKelurahan={dataKelurahan} />
       <JumlahSiswa />
-      <HighlightSekolahLokal
-        schools={dataKelurahan?.schools}
-        namaWilayah={dynamicKelurahanName}
-      />
+      {/* Hanya tampil di wilayah Jakarta jika data sekolah tersedia */}
+      {isJakarta &&
+        Array.isArray(dataKelurahan?.schools) &&
+        dataKelurahan.schools.length > 0 && (
+          <HighlightSekolahLokal
+            schools={dataKelurahan.schools}
+            namaWilayah={dynamicKelurahanName}
+          />
+        )}
       <ListSiswaOSN />
       <SubjectExplorer namaWilayah={dynamicKelurahanName} />
       <Features />

@@ -12,6 +12,7 @@ import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
 import Features from "../../components/Features";
 import GoldenTicketShowcase from "../../components/GoldenTicketShowcase";
+import HighlightSekolahLokal from "../../components/HighlightSekolahLokal";
 import MediaMassa from "../../components/MediaMassa";
 import PaketBelajarOsn from "../../components/PaketBelajar";
 import SekolahSiswa from "../../components/SekolahSiswa";
@@ -34,6 +35,7 @@ import KabupatenKota from "./components/KabupatenKota";
 const BimbelKota = () => {
   const { kotaSlug } = useParams();
   const [kotaData, setKotaData] = useState(null);
+  const isJakarta = kotaSlug?.trim().toLowerCase() === "jakarta";
 
   const formattedKotaName = kotaSlug
     ? kotaSlug
@@ -214,6 +216,15 @@ const BimbelKota = () => {
 
       <HeroKota kotaData={kotaData} />
       <JumlahSiswa />
+      {isJakarta &&
+        Array.isArray(kotaData?.schools) &&
+        kotaData.schools.length > 0 && (
+          <HighlightSekolahLokal
+            schools={kotaData.schools.slice(0, 15)}
+            namaWilayah={formattedKotaName}
+          />
+        )}
+
       <ListSiswaOSN />
 
       <Program />
