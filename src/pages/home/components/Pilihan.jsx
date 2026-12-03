@@ -1,4 +1,4 @@
-const Pilihan = () => {
+const Pilihan = ({ namaWilayah = "" }) => {
   return (
     <div className=" flex justify-center">
       <section className="relative  mt-20 lg:mt-0 ">
@@ -6,7 +6,7 @@ const Pilihan = () => {
           <img
             loading="lazy"
             src="/images/background-belajar-offline-online-edumatrix.webp"
-            alt="pilihan"
+            alt={`Ilustrasi pilihan belajar online maupun offline Edumatrix Indonesia${namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}`}
             className="w-[100%] h-[100%] object-cover"
             width="4096"
             height="1570"
@@ -18,8 +18,8 @@ const Pilihan = () => {
               <img
                 loading="lazy"
                 src="/images/pilihan-belajar-offline-atau-offline.webp"
-                alt="Student"
-                className="h-auto object-contain "
+                alt={`Ilustrasi siswa pada program bimbel OSN dan les privat olimpiade online maupun offline Edumatrix Indonesia${namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}`}
+                className="h-auto object-contain"
               />
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import detailContent from "./DetailContentPendidikan";
 
-const TingkatPendidikan = () => {
+const TingkatPendidikan = ({ namaWilayah = "" }) => {
   const getButtonClass = () => {
     return `
       relative
@@ -51,7 +51,7 @@ const TingkatPendidikan = () => {
               <img
                 loading="lazy"
                 src="/images/tingkat-pendidikan/sd.webp"
-                alt="SD"
+                alt={`Siswa SD - Program bimbel OSN dan les privat olimpiade Matematika, IPA, dan IPS Edumatrix Indonesia${namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}`}
                 className={getImageClass()}
                 width="497"
                 height="704"
@@ -84,7 +84,7 @@ const TingkatPendidikan = () => {
               <img
                 loading="lazy"
                 src="/images/tingkat-pendidikan/smp.webp"
-                alt="SMP"
+                alt={`Siswa SMP - Program bimbingan OSN dan les privat olimpiade Matematika, IPA, dan IPS Edumatrix Indonesia${namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}`}
                 className={getImageClass()}
                 width="380"
                 height="704"
@@ -128,7 +128,7 @@ const TingkatPendidikan = () => {
               <img
                 loading="lazy"
                 src="/images/tingkat-pendidikan/sma.webp"
-                alt="SMA"
+                alt={`Siswa SMA - Program bimbel OSN dan les privat olimpiade sains, matematika, dan teknologi Edumatrix Indonesia${namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}`}
                 className={getImageClass()}
                 width="532"
                 height="704"

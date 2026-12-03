@@ -1,7 +1,7 @@
 import React from "react";
 import { FaCheck } from "react-icons/fa";
 
-const PaketBelajarOsn = () => {
+const PaketBelajarOsn = ({ namaWilayah = "" }) => {
   const waLinkUltimateMastery =
     "https://api.whatsapp.com/send?phone=6285724543040&text=Halo%20Kak%20Putri%20https://olimpiade.edumatrix-indonesia.com%20saya%20ingin%20Daftar%20Paket%20ULTIMATE%20MASTERY%20Bimbel%20OSN.%20Bagaimana%20penjelasan%20detail%20programnya%3F";
   const waLinkChampionSeries =
@@ -201,14 +201,21 @@ const PaketBelajarOsn = () => {
       <div className="flex container mx-auto items-center justify-center my-[5vh] py-[10vh] px-4 lg:px-0">
         <div className="max-w-[1240px] w-full">
           {/* Judul */}
-          <h2 className="text-center font-title text-3xl md:text-3xl lg:text-4xl font-bold text-[#133b79] mb-4">
-            Paket Bimbingan Hingga Jadi Juara
+          {/* Judul */}
+          <h2 className="mb-4 text-center font-title text-3xl font-bold text-[#133b79] md:text-3xl lg:text-4xl">
+            Paket Bimbingan OSN
+            {namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""} Hingga Jadi
+            Juara
           </h2>
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <p className="text-base md:text-lg text-gray-600">
-              Pilih program terbaik sesuai kebutuhanmu. Mulai dari bimbingan
-              intensif hingga tryout rutin - semua dirancang untuk bantu kamu
-              Menjadi Juara OSN baik tingkat SD, SMP & SMA.
+
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <p className="text-base text-gray-600 md:text-lg">
+              Pilih paket <strong>bimbel OSN dan les privat olimpiade</strong>
+              {namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""} sesuai
+              kebutuhanmu. Mulai dari bimbingan intensif, latihan soal
+              olimpiade, hingga tryout OSN rutin. Semua program dirancang untuk
+              membantu siswa SD, SMP, dan SMA mempersiapkan diri menjadi juara
+              Olimpiade Sains Nasional (OSN) bersama Edumatrix Indonesia.
             </p>
           </div>
 

@@ -349,12 +349,12 @@ const BimbelKelurahan = () => {
             namaWilayah={dynamicKelurahanName}
           />
         )}
-      <ListSiswaOSN />
+      <ListSiswaOSN namaWilayah={dynamicKelurahanName} />
       <SubjectExplorer namaWilayah={dynamicKelurahanName} />
       <Features />
-      <Program />
-      <YouTubeShortEmbed />
-      <PaketBelajarOsn />
+      <Program namaWilayah={dynamicKelurahanName} />
+      <YouTubeShortEmbed namaWilayah={dynamicKelurahanName} />
+      <PaketBelajarOsn namaWilayah={dynamicKelurahanName} />
       <div>
         <div className=" block md:hidden">
           <CarouselHight />
@@ -364,14 +364,14 @@ const BimbelKelurahan = () => {
         </div>
       </div>
 
-      <TingkatPendidikan />
-      <Pilihan />
+      <TingkatPendidikan namaWilayah={dynamicKelurahanName} />
+      <Pilihan namaWilayah={dynamicKelurahanName} />
       <MengapaHarusEdumatrix />
-      <Gallery />
-      <Pengajar />
+      <Gallery namaWilayah={dynamicKelurahanName} />
+      <Pengajar namaWilayah={dynamicKelurahanName} />
       {/* <SuccessStorySlider /> */}
-      <SuccessStoryGrid />
-      <TransformationOSN />
+      <SuccessStoryGrid namaWilayah={dynamicKelurahanName} />
+      <TransformationOSN namaWilayah={dynamicKelurahanName} />
       <DaftarSekolah
         schools={dataKelurahan?.schools}
         namaWilayah={dynamicKelurahanName}

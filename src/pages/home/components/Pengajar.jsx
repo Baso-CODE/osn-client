@@ -16,7 +16,7 @@ import {
   Pagination,
 } from "swiper/modules";
 
-const Pengajar = () => {
+const Pengajar = ({ namaWilayah = "" }) => {
   const [pengajarData, setPengajarData] = useState([]);
 
   useEffect(() => {
@@ -49,9 +49,21 @@ const Pengajar = () => {
   return (
     <section className="flex justify-center bg-white py-10 sm:py-16">
       <div className="w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <h2 className="mb-12 text-center font-title text-3xl font-extrabold text-[#133B79] lg:text-4xl">
-          Our Professional Master Teacher
-        </h2>
+        <div className="mx-auto mb-12 max-w-4xl text-center">
+          <h2 className="font-title text-3xl font-extrabold text-[#133B79] lg:text-4xl">
+            Pengajar Profesional Bimbel OSN
+            {namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}
+          </h2>
+
+          <p className="mt-4 font-desc text-sm leading-relaxed text-gray-600 md:text-base">
+            Kenali Master Teacher Edumatrix Indonesia yang mendampingi siswa SD,
+            SMP, dan SMA melalui program{" "}
+            <strong>bimbel OSN dan les privat olimpiade</strong>
+            {namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}. Persiapkan
+            diri menghadapi Olimpiade Sains Nasional dengan pembelajaran terarah
+            bersama pengajar dari berbagai perguruan tinggi.
+          </p>
+        </div>
 
         <Swiper
           modules={[Pagination, Navigation, Autoplay, EffectCoverflow]}
@@ -277,7 +289,7 @@ const Pengajar = () => {
                     <img
                       loading="lazy"
                       src={`${imageUrlClient}/pengajar-images/${teacher.foto_pengajar}`}
-                      alt={teacher.nama_pengajar}
+                      alt={`Foto ${teacher.nama_pengajar} - Master Teacher OSN Edumatrix Indonesia${teacher.university?.trim() ? ` (${teacher.university.trim()})` : ""}`}
                       className="
                         relative
                         z-10
@@ -304,7 +316,7 @@ const Pengajar = () => {
                   </h3>
 
                   <p className="mb-5 text-center font-desc text-sm font-medium text-gray-500">
-                    Master Teacher
+                    Master Teacher Olimpiade Sains (OSN)
                   </p>
 
                   <div

@@ -1,18 +1,25 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 
-export default function TransformationOSN() {
+export default function TransformationOSN({ namaWilayah = "" }) {
+  const wilayah = namaWilayah?.trim() || "";
+  const lokasi = wilayah ? ` di ${wilayah}` : "";
+
   return (
     <section className="w-full bg-white py-16 font-poppins transition-colors duration-300 md:py-24">
       <div className="mx-auto max-w-[1240px] px-2 md:px-4">
         {/* SECTION HEADER */}
         <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
           <h2 className="mb-4 font-title text-2xl font-extrabold leading-tight text-[#03397d] md:text-4xl">
-            Transformasi Belajar Olimpiade Sains
+            Transformasi Belajar dan Persiapan OSN{lokasi}
           </h2>
 
           <p className="mx-auto mb-12 max-w-3xl px-4 font-desc text-lg leading-normal text-gray-700">
-            Kami memahami tantangan persiapan OSN. Dari kebingungan mencari
-            arah, menjadi persiapan matang yang penuh percaya diri.
+            Kami memahami tantangan siswa SD, SMP, dan SMA dalam mempersiapkan
+            Olimpiade Sains Nasional (OSN). Melalui program{" "}
+            <strong>bimbel OSN dan les privat olimpiade{lokasi}</strong>,
+            Edumatrix Indonesia membantu siswa beralih dari kebingungan memahami
+            materi dan mengerjakan soal olimpiade menuju persiapan yang lebih
+            terarah, matang, dan penuh percaya diri.
           </p>
         </div>
 
@@ -26,9 +33,11 @@ export default function TransformationOSN() {
               ">
               <img
                 src="/images/solusi/before.webp"
-                alt="Siswa bingung materi OSN"
+                alt="Ilustrasi siswa kesulitan memahami materi dan mengerjakan latihan soal Olimpiade Sains Nasional sebelum mengikuti bimbingan OSN"
                 width={500}
                 height={400}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </div>
@@ -57,12 +66,13 @@ export default function TransformationOSN() {
               />
 
               <h3 className="relative z-10 mb-2 font-title text-xl font-bold text-gray-700">
-                Belajar Tanpa Arah
+                Persiapan OSN Tanpa Arah
               </h3>
 
               <p className="relative z-10 mx-auto max-w-lg font-desc text-sm font-medium leading-relaxed text-gray-600 md:text-base">
-                &quot;Materi OSN terasa asing, bingung harus mulai dari mana,
-                dan sering terjebak saat mengerjakan soal non-rutin.&quot;
+                Materi olimpiade terasa sulit, bingung menentukan strategi
+                belajar, belum menguasai konsep dasar, dan sering mengalami
+                kesulitan saat mengerjakan latihan soal OSN non-rutin.
               </p>
             </div>
           </div>
@@ -109,9 +119,11 @@ export default function TransformationOSN() {
               ">
               <img
                 src="/images/solusi/after.webp"
-                alt="Siswa percaya diri juara OSN EduMatrix"
+                alt="Ilustrasi siswa lebih percaya diri menghadapi Olimpiade Sains Nasional melalui bimbingan intensif dan strategi belajar OSN Edumatrix Indonesia"
                 width={500}
                 height={400}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </div>
@@ -140,12 +152,14 @@ export default function TransformationOSN() {
               />
 
               <h3 className="relative z-10 mb-2 font-title text-xl font-bold text-[#00549e]">
-                Terarah & Siap Juara
+                Belajar Terarah & Siap Berkompetisi OSN
               </h3>
 
               <p className="relative z-10 mx-auto max-w-lg font-desc text-sm font-medium leading-relaxed text-gray-600 md:text-base">
-                &quot;Menguasai konsep fundamental, paham strategi pengerjaan
-                soal, dan mental siap berkompetisi di tingkat Nasional.&quot;
+                Membangun penguasaan konsep fundamental, memahami strategi
+                penyelesaian soal olimpiade, meningkatkan kemampuan berpikir
+                kritis, dan mempersiapkan mental untuk menghadapi kompetisi OSN
+                tingkat kabupaten, provinsi, hingga nasional.
               </p>
             </div>
           </div>
@@ -154,8 +168,8 @@ export default function TransformationOSN() {
         {/* OPTIONAL BOTTOM TEXT */}
         <div className="mt-16 border-t border-gray-100 pt-8 text-center">
           <p className="text-sm italic text-gray-500">
-            *Ilustrasi perjalanan siswa bimbingan Olimpiade Sains by EduMatrix
-            Indonesia
+            *Ilustrasi proses belajar siswa dalam program persiapan OSN dan les
+            privat olimpiade Edumatrix Indonesia{lokasi}.
           </p>
         </div>
       </div>

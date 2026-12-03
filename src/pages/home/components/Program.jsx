@@ -22,7 +22,7 @@ const icons = [
   <TbMessageCircleQuestion className="text-orange-500" aria-hidden="true" />,
 ];
 
-const Program = () => {
+const Program = ({ namaWilayah = "" }) => {
   const [programData, setProgramData] = useState([]);
 
   useEffect(() => {
@@ -249,7 +249,7 @@ const Program = () => {
                           <img
                             loading="lazy"
                             src={`${imageUrlClient}/programBelajar-images/${item.foto_icon}`}
-                            alt={item.judul_fitur}
+                            alt={`${item.judul_fitur} - Program bimbel OSN dan les privat olimpiade Edumatrix Indonesia${namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}`}
                             className="
                               h-[112px]
                               w-[112px]

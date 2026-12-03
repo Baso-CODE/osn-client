@@ -1,26 +1,29 @@
-const Gallery = () => {
+const Gallery = ({ namaWilayah = "" }) => {
+  const wilayah = namaWilayah?.trim() || "";
+  const lokasi = wilayah ? ` di ${wilayah}` : "";
+
   const galleryItems = [
     {
       src: "/images/gallery-belajar/gallery-offline-1.webp",
-      alt: "Kegiatan belajar offline Edumatrix Indonesia",
+      alt: `Dokumentasi kegiatan bimbel OSN offline Edumatrix Indonesia - Program bimbingan olimpiade${lokasi}`,
       label: "Offline",
       className: "md:h-80",
     },
     {
       src: "/images/gallery-belajar/gallery-offline-2.webp",
-      alt: "Pembelajaran tatap muka bersama Edumatrix Indonesia",
+      alt: `Dokumentasi pembelajaran tatap muka Edumatrix Indonesia - Layanan les privat OSN${lokasi}`,
       label: "Offline",
       className: "md:col-span-2 md:h-80",
     },
     {
       src: "/images/gallery-belajar/gallery-online-3.webp",
-      alt: "Kegiatan belajar online Edumatrix Indonesia",
+      alt: `Dokumentasi kegiatan bimbel OSN online Edumatrix Indonesia untuk siswa SD, SMP, dan SMA${lokasi}`,
       label: "Online",
       className: "md:col-span-2 md:h-80",
     },
     {
       src: "/images/gallery-belajar/gallery-online-4.webp",
-      alt: "Pembelajaran online bersama Edumatrix Indonesia",
+      alt: `Dokumentasi pembelajaran les privat olimpiade online bersama pengajar Edumatrix Indonesia - Layanan persiapan OSN${lokasi}`,
       label: "Online",
       className: "md:h-80",
     },
@@ -30,17 +33,22 @@ const Gallery = () => {
     <section className="h-full bg-white py-6 sm:py-8 lg:py-12">
       <div className="mx-auto max-w-[1240px] px-2">
         {/* HEADER */}
-        <div className="mb-4 flex items-center justify-between gap-8 sm:mb-8 md:mb-12">
-          <div className="flex items-center md:gap-6 lg:gap-14">
-            <h2 className="font-title text-3xl font-bold text-[#1e3a8a] lg:text-4xl">
-              Gallery
+        <div className="mb-6 flex items-center justify-between gap-8 sm:mb-8 md:mb-12">
+          <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6 lg:gap-14">
+            <h2 className="shrink-0 font-title text-3xl font-bold text-[#1e3a8a] md:max-w-[45%] lg:text-4xl">
+              Galeri Pembelajaran OSN
+              {lokasi}
             </h2>
 
-            <p className="hidden max-w-screen-sm font-desc font-medium leading-relaxed text-gray-700 md:block">
-              Lihatlah bagaimana kami merangkul teknologi dan inovasi. Setiap
-              gambar mewakili aspek unik dari pengalaman pendidikan dan kegiatan
-              komunitas kami. Bagaimana kami membuat pembelajaran interaktif dan
-              menyenangkan!
+            <p className="max-w-screen-sm font-desc text-sm font-medium leading-relaxed text-gray-700 md:text-base">
+              Intip berbagai kegiatan pembelajaran Edumatrix Indonesia melalui
+              program{" "}
+              <strong>
+                bimbel OSN dan les privat olimpiade online maupun offline
+              </strong>
+              {lokasi}. Kami menghadirkan pengalaman belajar yang interaktif dan
+              menyenangkan untuk membantu siswa SD, SMP, dan SMA mempersiapkan
+              diri menghadapi Olimpiade Sains Nasional (OSN).
             </p>
           </div>
         </div>
@@ -77,6 +85,7 @@ const Gallery = () => {
               <img
                 src={item.src}
                 loading="lazy"
+                decoding="async"
                 alt={item.alt}
                 className="
                   absolute

@@ -225,12 +225,12 @@ const BimbelKota = () => {
           />
         )}
 
-      <ListSiswaOSN />
+      <ListSiswaOSN namaWilayah={formattedKotaName} />
 
-      <Program />
+      <Program namaWilayah={formattedKotaName} />
       <Features />
-      <YouTubeShortEmbed />
-      <PaketBelajarOsn />
+      <YouTubeShortEmbed namaWilayah={formattedKotaName} />
+      <PaketBelajarOsn namaWilayah={formattedKotaName} />
 
       <div>
         <div className="block md:hidden">
@@ -241,15 +241,15 @@ const BimbelKota = () => {
         </div>
       </div>
 
-      <TingkatPendidikan />
-      <Pilihan />
+      <TingkatPendidikan namaWilayah={formattedKotaName} />
+      <Pilihan namaWilayah={formattedKotaName} />
       <MengapaHarusEdumatrix />
-      <Pengajar />
-      <Gallery />
-      <SuccessStoryGrid />
+      <Pengajar namaWilayah={formattedKotaName} />
+      <Gallery namaWilayah={formattedKotaName} />
+      <SuccessStoryGrid namaWilayah={formattedKotaName} />
       <TestimoniOrangTua />
 
-      <TransformationOSN />
+      <TransformationOSN namaWilayah={formattedKotaName} />
       <GoldenTicketShowcase />
       <AsalSekolahSiswaEdumatrix />
       <SekolahSiswa />

@@ -3,8 +3,44 @@
 import { useEffect, useState } from "react";
 import { getAllSuccesStorysIsDeleted } from "../request/succesStory/getAllDeletedSuccessStory";
 import { imageUrlClient } from "../utils/imageUrlClient";
+const cleanStoryValue = (value) => {
+  if (typeof value !== "string") return "";
 
-const SuccessStoryGrid = () => {
+  const cleaned = value.trim().replace(/\s+/g, " ");
+
+  return ["", "-", "null", "undefined", "n/a"].includes(cleaned.toLowerCase())
+    ? ""
+    : cleaned;
+};
+
+const generateSuccessStoryAlt = (story) => {
+  const name = cleanStoryValue(story.participantName);
+  const event = cleanStoryValue(story.eventName);
+  const rawLevel = cleanStoryValue(story.level);
+  const city = cleanStoryValue(story.city);
+
+  const level = /^(sd|smp|sma)$/i.test(rawLevel)
+    ? rawLevel.toUpperCase()
+    : rawLevel;
+
+  const isTestimonial = /testimoni/i.test(event);
+
+  const parts = [
+    isTestimonial
+      ? "Testimoni siswa Edumatrix Indonesia"
+      : "Dokumentasi prestasi siswa Edumatrix Indonesia",
+    name,
+    event,
+    level,
+    city,
+  ];
+
+  return parts.filter(Boolean).join(" - ");
+};
+const SuccessStoryGrid = ({ namaWilayah = "" }) => {
+  const wilayah = namaWilayah?.trim() || "";
+  const lokasi = wilayah ? ` di ${wilayah}` : "";
+
   const [successStories, setSuccessStories] = useState([]);
   const [visibleCount, setVisibleCount] = useState(5);
 
@@ -12,6 +48,7 @@ const SuccessStoryGrid = () => {
     const fetchSuccessStories = async () => {
       try {
         const result = await getAllSuccesStorysIsDeleted();
+
         if (Array.isArray(result.data)) {
           setSuccessStories(result.data);
         } else {
@@ -22,13 +59,13 @@ const SuccessStoryGrid = () => {
         setSuccessStories([]);
       }
     };
+
     fetchSuccessStories();
   }, []);
 
   if (successStories.length === 0) return null;
 
   const handleShowMore = () => setVisibleCount((prev) => prev + 5);
-
   return (
     <section
       style={{
@@ -96,15 +133,20 @@ const SuccessStoryGrid = () => {
         <h2
           className="text-3xl sm:text-4xl font-extrabold text-white text-center mb-4 font-title"
           style={{ textShadow: "0 2px 12px rgba(0,0,0,0.25)" }}>
-          Kisah Sukses Alumni Kami
+          Kisah Sukses Siswa Bimbel OSN Edumatrix
+          {lokasi}
         </h2>
 
         <p
           className="text-base sm:text-lg text-center mb-10 sm:mb-14 max-w-2xl mx-auto font-desc"
-          style={{ color: "rgba(255,255,255,0.72)" }}>
-          Mereka adalah bukti nyata keberhasilan program bimbingan kami.
-          Bergabunglah dengan Edumatrix Indonesia dan jadilah kisah sukses
-          berikutnya!
+          style={{ color: "rgba(255,255,255,0.82)" }}>
+          Kenali berbagai kisah prestasi dan testimoni siswa Edumatrix Indonesia
+          dalam Olimpiade Sains Nasional (OSN), kompetisi matematika, IPA, dan
+          berbagai olimpiade akademik lainnya. Persiapkan dirimu melalui program{" "}
+          <strong className="text-white">
+            bimbel OSN dan les privat olimpiade{lokasi}
+          </strong>{" "}
+          untuk siswa SD, SMP, dan SMA bersama pengajar berpengalaman.
         </p>
 
         {/* ── Grid ── */}
@@ -167,10 +209,11 @@ const SuccessStoryGrid = () => {
 
               <img
                 src={`${imageUrlClient}/succesStory-images/${story.image}`}
-                alt="Kisah Sukses Alumni Edumatrix Indonesia"
+                alt={generateSuccessStoryAlt(story)}
                 className="w-full h-full object-contain"
                 style={{ display: "block" }}
                 loading="lazy"
+                decoding="async"
               />
 
               {/* Hover shimmer overlay */}

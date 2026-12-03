@@ -1,4 +1,7 @@
-const ListSiswaOSN = () => {
+const ListSiswaOSN = ({ namaWilayah = "" }) => {
+  const altImage = namaWilayah?.trim()
+    ? `Daftar siswa berprestasi Edumatrix Indonesia dalam program bimbel OSN dan les privat olimpiade 2024-2025 untuk halaman wilayah ${namaWilayah}`
+    : "Daftar siswa berprestasi Edumatrix Indonesia dalam program bimbel OSN dan les privat olimpiade 2024-2025";
   return (
     <section className="overflow-hidden bg-linear-to-r from-[#04397D] to-[#023EA9] py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -47,7 +50,7 @@ const ListSiswaOSN = () => {
 
           <img
             src="/images/daftar-siswa-edumatrix-osn-2024-2025.webp"
-            alt="Daftar Siswa Edumatrix OSN 2024-2025"
+            alt={altImage}
             className="
               relative
               z-10

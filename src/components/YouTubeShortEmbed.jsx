@@ -1,4 +1,4 @@
-const YouTubeShortEmbed = () => {
+const YouTubeShortEmbed = ({ namaWilayah = "" }) => {
   const videoId = "Pi0jI_mvQRw";
   const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&controls=1&modestbranding=1&rel=0&showinfo=0`;
   return (
@@ -16,27 +16,35 @@ const YouTubeShortEmbed = () => {
                 <iframe
                   className="absolute top-0 left-0 w-full h-full"
                   src={embedUrl}
-                  title="Strategi Jitu Lolos OSN | Edumatrix Indonesia"
+                  title={`Strategi Jitu Lolos Olimpiade Sains Nasional (OSN) - Bimbel OSN dan Les Privat Olimpiade Edumatrix Indonesia${namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
-                  loading="lazy"></iframe>
+                  loading="lazy"
+                />
               </div>
             </div>
           </div>
 
           <div className="text-start">
-            <p className="text-sm font-semibold font-title text-[#ffffff] uppercase tracking-wide mb-2">
+            <p className="mb-2 font-title text-sm font-semibold uppercase tracking-wide text-white">
               Rahasia Juara Olimpiade Sains
             </p>
-            <h2 className="text-3xl font-extrabold text-[#ffffff] sm:text-4x font-titlel">
-              Raih Prestasi Gemilang di OSN <br className="hidden sm:inline" />{" "}
-              Bersama Edumatrix!
+
+            <h2 className="font-title text-3xl font-extrabold text-white sm:text-4xl">
+              Raih Prestasi Gemilang di OSN
+              {namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""}
+              <br className="hidden sm:inline" /> Bersama Edumatrix!
             </h2>
-            <p className="mt-4 text-lg  text-gray-200 font-desc">
-              Edumatrix Indonesia hadir dengan bimbingan les privat terbaik
-              untuk Olimpiade Sains Nasional (OSN). Kami membimbing Anda dengan
-              strategi jitu dan pengajar ahli untuk meraih medali emas impian
-              Anda!
+
+            <p className="mt-4 font-desc text-lg text-gray-200">
+              Edumatrix Indonesia hadir dengan program{" "}
+              <strong>bimbel OSN dan les privat olimpiade</strong>
+              {namaWilayah?.trim() ? ` di ${namaWilayah.trim()}` : ""} untuk
+              siswa SD, SMP, dan SMA yang ingin meraih prestasi dalam Olimpiade
+              Sains Nasional (OSN). Kami membimbing siswa melalui strategi
+              belajar yang terarah, latihan soal olimpiade, dan pendampingan
+              pengajar berpengalaman untuk mempersiapkan diri meraih medali
+              impian.
             </p>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-100 font-desc">

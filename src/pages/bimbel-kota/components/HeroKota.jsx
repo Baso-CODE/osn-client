@@ -297,7 +297,7 @@ const HeroKota = ({ kotaData }) => {
               key={heroImageUrl}
               loading="eager"
               src={heroImageUrl}
-              alt={`Bimbingan belajar OSN di ${namaKota || "Indonesia"}`}
+              alt={`Bimbel OSN dan les privat olimpiade sains untuk siswa SD, SMP, dan SMA di ${namaKota || "Indonesia"} - Edumatrix Indonesia`}
               className="h-auto w-full rounded-md object-contain"
               onError={(event) => {
                 const image = event.currentTarget;
