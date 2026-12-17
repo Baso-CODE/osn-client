@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 import detailContent from "./DetailContentPendidikan";
 
@@ -156,6 +157,10 @@ const TingkatPendidikan = ({ namaWilayah = "" }) => {
       </div>
     </section>
   );
+};
+
+TingkatPendidikan.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default TingkatPendidikan;

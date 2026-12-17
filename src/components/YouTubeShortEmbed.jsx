@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 const YouTubeShortEmbed = ({ namaWilayah = "" }) => {
   const videoId = "Pi0jI_mvQRw";
   const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=0&controls=1&modestbranding=1&rel=0&showinfo=0`;
@@ -234,6 +235,10 @@ const YouTubeShortEmbed = ({ namaWilayah = "" }) => {
       </div>
     </section>
   );
+};
+
+YouTubeShortEmbed.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default YouTubeShortEmbed;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllKotaClient } from "../../../request/kota/getAllKotaClientRequest";
 
@@ -7,36 +7,33 @@ const Kota = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchKotaData = useCallback(async () => {
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      const result = await getAllKotaClient();
-
-      if (result.status === 200 && Array.isArray(result.data)) {
-        setKotaList(result.data);
-      } else {
-        const errorMessage =
-          result.message ||
-          "Data kota tidak tersedia atau format tidak sesuai.";
-
-        console.error("API error for kota data:", errorMessage);
-        setError(errorMessage);
-        setKotaList([]);
-      }
-    } catch (err) {
-      console.error("Error fetching kota data:", err);
-      setError("Gagal memuat data kota. Silakan coba lagi nanti.");
-      setKotaList([]);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
+    const fetchKotaData = async () => {
+      try {
+        const result = await getAllKotaClient();
+
+        if (result.status === 200 && Array.isArray(result.data)) {
+          setKotaList(result.data);
+        } else {
+          const errorMessage =
+            result.message ||
+            "Data kota tidak tersedia atau format tidak sesuai.";
+
+          console.error("API error for kota data:", errorMessage);
+          setError(errorMessage);
+          setKotaList([]);
+        }
+      } catch (err) {
+        console.error("Error fetching kota data:", err);
+        setError("Gagal memuat data kota. Silakan coba lagi nanti.");
+        setKotaList([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     fetchKotaData();
-  }, [fetchKotaData]);
+  }, []);
 
   return (
     <section className="bg-gradient-to-br from-[#0a3977] to-[#104a8b] py-16 sm:py-20 lg:py-24">

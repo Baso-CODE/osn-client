@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 const ListSiswaOSN = ({ namaWilayah = "" }) => {
   const altImage = namaWilayah?.trim()
     ? `Daftar siswa berprestasi Edumatrix Indonesia dalam program bimbel OSN dan les privat olimpiade 2024-2025 untuk halaman wilayah ${namaWilayah}`
@@ -65,6 +66,10 @@ const ListSiswaOSN = ({ namaWilayah = "" }) => {
       </div>
     </section>
   );
+};
+
+ListSiswaOSN.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default ListSiswaOSN;

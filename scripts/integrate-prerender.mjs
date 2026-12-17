@@ -262,6 +262,7 @@ async function run() {
     server = spawn(
       "bunx",
       [
+        "--bun",
         "vite",
         "preview",
         "--host",

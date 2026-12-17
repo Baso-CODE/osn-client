@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 import { getAllPengajarIsDeleted } from "../../../request/pengajar/getAllIsDeletedPengajar";
 import { imageUrlClient } from "../../../utils/imageUrlClient";
@@ -379,6 +380,10 @@ const Pengajar = ({ namaWilayah = "" }) => {
       </div>
     </section>
   );
+};
+
+Pengajar.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default Pengajar;

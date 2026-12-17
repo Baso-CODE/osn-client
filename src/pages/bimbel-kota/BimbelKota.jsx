@@ -1,6 +1,6 @@
+import useSafeParams from "../../utils/useSafeParams";
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { useParams } from "react-router-dom";
 import { getImageKotaBySlug } from "../../request/kota/getImageKotaBySlugRequest";
 
 import ListSiswaOSN from "../../components/ListSiswaOSN";
@@ -33,7 +33,7 @@ import TingkatPendidikan from "../home/components/TingkatPendidikan";
 import KabupatenKota from "./components/KabupatenKota";
 
 const BimbelKota = () => {
-  const { kotaSlug } = useParams();
+  const { kotaSlug } = useSafeParams();
   const [kotaData, setKotaData] = useState(null);
   const isJakarta = kotaSlug?.trim().toLowerCase() === "jakarta";
 
@@ -57,8 +57,6 @@ const BimbelKota = () => {
 
     if (kotaSlug) {
       fetchKotaData();
-    } else {
-      setKotaData({});
     }
   }, [kotaSlug]);
 

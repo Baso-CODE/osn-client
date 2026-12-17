@@ -1,5 +1,90 @@
+import PropTypes from "prop-types";
 import React from "react";
 import { FaCheck } from "react-icons/fa";
+
+const CardSpecular = () => (
+  <span
+    aria-hidden="true"
+    style={{
+      position: "absolute",
+      top: 0,
+      left: "4%",
+      right: "4%",
+      height: "1px",
+      background:
+        "linear-gradient(90deg, transparent, rgba(255,255,255,0.50) 30%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0.50) 70%, transparent)",
+      pointerEvents: "none",
+      zIndex: 10,
+    }}
+  />
+);
+
+const ArrowSvg = () => (
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 15 15"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="h-5 w-5"
+    style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.30))" }}>
+    <path
+      d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+      fill="white"
+      fillRule="evenodd"
+      clipRule="evenodd"
+    />
+  </svg>
+);
+
+const BtnSpecular = () => (
+  <span
+    aria-hidden="true"
+    style={{
+      position: "absolute",
+      top: 0,
+      left: "5%",
+      right: "5%",
+      height: "50%",
+      borderRadius: "999px 999px 60% 60%",
+      background:
+        "linear-gradient(180deg, rgba(255,255,255,0.42) 0%, transparent 100%)",
+      pointerEvents: "none",
+      zIndex: 0,
+    }}
+  />
+);
+
+const BtnShimmer = () => (
+  <span
+    aria-hidden="true"
+    className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100"
+    style={{
+      background:
+        "linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.22) 50%, transparent 75%)",
+      transition: "opacity 0.3s ease",
+      pointerEvents: "none",
+      zIndex: 1,
+    }}
+  />
+);
+
+const ArrowPillSpecular = () => (
+  <span
+    aria-hidden="true"
+    style={{
+      position: "absolute",
+      top: 0,
+      left: "10%",
+      right: "10%",
+      height: "45%",
+      borderRadius: "50% 50% 40% 40%",
+      background:
+        "linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 100%)",
+      pointerEvents: "none",
+    }}
+  />
+);
 
 const PaketBelajarOsn = ({ namaWilayah = "" }) => {
   const waLinkUltimateMastery =
@@ -19,90 +104,6 @@ const PaketBelajarOsn = ({ namaWilayah = "" }) => {
   ];
 
   // ── Reusable sub-components ──────────────────────────────────────────────────
-
-  const CardSpecular = () => (
-    <span
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        top: 0,
-        left: "4%",
-        right: "4%",
-        height: "1px",
-        background:
-          "linear-gradient(90deg, transparent, rgba(255,255,255,0.50) 30%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0.50) 70%, transparent)",
-        pointerEvents: "none",
-        zIndex: 10,
-      }}
-    />
-  );
-
-  const ArrowSvg = () => (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 15 15"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-5 w-5"
-      style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.30))" }}>
-      <path
-        d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
-        fill="white"
-        fillRule="evenodd"
-        clipRule="evenodd"
-      />
-    </svg>
-  );
-
-  const BtnSpecular = () => (
-    <span
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        top: 0,
-        left: "5%",
-        right: "5%",
-        height: "50%",
-        borderRadius: "999px 999px 60% 60%",
-        background:
-          "linear-gradient(180deg, rgba(255,255,255,0.42) 0%, transparent 100%)",
-        pointerEvents: "none",
-        zIndex: 0,
-      }}
-    />
-  );
-
-  const BtnShimmer = () => (
-    <span
-      aria-hidden="true"
-      className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100"
-      style={{
-        background:
-          "linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.22) 50%, transparent 75%)",
-        transition: "opacity 0.3s ease",
-        pointerEvents: "none",
-        zIndex: 1,
-      }}
-    />
-  );
-
-  const ArrowPillSpecular = () => (
-    <span
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        top: 0,
-        left: "10%",
-        right: "10%",
-        height: "45%",
-        borderRadius: "50% 50% 40% 40%",
-        background:
-          "linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 100%)",
-        pointerEvents: "none",
-      }}
-    />
-  );
 
   const arrowPillStyle = {
     background:
@@ -484,6 +485,10 @@ const PaketBelajarOsn = ({ namaWilayah = "" }) => {
       </div>
     </React.Fragment>
   );
+};
+
+PaketBelajarOsn.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default PaketBelajarOsn;

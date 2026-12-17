@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig } from "vite";
@@ -28,7 +27,7 @@ export default defineConfig({
           "vendor-icons": ["react-icons"],
 
           // UI utilities
-          "vendor-ui": ["lucide-react", "clsx", "tailwind-merge"],
+          "vendor-ui": ["lucide-react"],
         },
       },
     },

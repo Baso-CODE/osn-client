@@ -2,10 +2,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
 
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 const WA_LINK =
@@ -27,8 +26,7 @@ const slides = [
 ];
 
 const CustomCarousel = () => {
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
+  const swiperRef = useRef(null);
 
   const navigationButtonClass = `
     group/nav
@@ -73,7 +71,7 @@ const CustomCarousel = () => {
     <div className="mx-auto max-w-[1240px] px-2">
       <div className="relative">
         <Swiper
-          modules={[Autoplay, Navigation, Pagination]}
+          modules={[Autoplay, Pagination]}
           loop={true}
           autoplay={{
             delay: 2600,
@@ -82,13 +80,8 @@ const CustomCarousel = () => {
           pagination={{
             clickable: true,
           }}
-          navigation={{
-            prevEl: prevRef.current,
-            nextEl: nextRef.current,
-          }}
-          onBeforeInit={(swiper) => {
-            swiper.params.navigation.prevEl = prevRef.current;
-            swiper.params.navigation.nextEl = nextRef.current;
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
           }}
           className="h-full w-full overflow-hidden rounded-[22px]">
           {slides.map((slide, index) => (
@@ -107,7 +100,7 @@ const CustomCarousel = () => {
 
         {/* PREVIOUS */}
         <button
-          ref={prevRef}
+          onClick={() => swiperRef.current?.slidePrev()}
           type="button"
           aria-label="Slide sebelumnya"
           className={`${navigationButtonClass} left-3 sm:left-4 md:left-5`}
@@ -183,7 +176,7 @@ const CustomCarousel = () => {
 
         {/* NEXT */}
         <button
-          ref={nextRef}
+          onClick={() => swiperRef.current?.slideNext()}
           type="button"
           aria-label="Slide berikutnya"
           className={`${navigationButtonClass} right-3 sm:right-4 md:right-5`}

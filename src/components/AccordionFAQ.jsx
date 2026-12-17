@@ -4,6 +4,7 @@ import { getAllFAQIsDeleted } from "../request/faq/getAllIsDeletedFAQ";
 
 const AccordionFAQ = ({ title, content, index }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [contentHeight, setContentHeight] = useState(0);
   const contentRef = useRef(null);
 
   return (
@@ -59,7 +60,10 @@ const AccordionFAQ = ({ title, content, index }) => {
 
       {/* Question button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          setContentHeight(contentRef.current?.scrollHeight ?? 0);
+          setIsOpen(!isOpen);
+        }}
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -157,7 +161,7 @@ const AccordionFAQ = ({ title, content, index }) => {
         style={{
           overflow: "hidden",
           maxHeight: isOpen
-            ? `${contentRef.current?.scrollHeight ?? 0}px`
+            ? `${contentHeight}px`
             : "0px",
           transition: "max-height 0.38s cubic-bezier(0.4,0,0.2,1)",
         }}>

@@ -1,8 +1,8 @@
+import useSafeParams from "../../utils/useSafeParams";
 import { Helmet } from "react-helmet-async";
 import ContactCs from "../home/components/ContactCs";
 
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 import Accordion from "../../components/AccordionFAQ";
 import CustomCarousel from "../../components/Carousel";
 import CarouselHight from "../../components/CarouselHight";
@@ -33,7 +33,7 @@ import HeroKabupaten from "./components/HeroKabupaten";
 import KecamatanList from "./components/ListKecamatan";
 
 const BimbelKabupaten = () => {
-  const { kotaSlug, kabupatenSlug } = useParams();
+  const { kotaSlug, kabupatenSlug } = useSafeParams();
   const isJakarta = kotaSlug?.trim().toLowerCase() === "jakarta";
   const [kotaKabupatenData, setKotaKabupatenData] = useState(null);
 
@@ -62,8 +62,6 @@ const BimbelKabupaten = () => {
 
     if (kabupatenSlug) {
       fetchKabupatenData();
-    } else {
-      setKotaKabupatenData({});
     }
   }, [kabupatenSlug]);
 
