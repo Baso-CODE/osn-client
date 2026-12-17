@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 const Gallery = ({ namaWilayah = "" }) => {
   const wilayah = namaWilayah?.trim() || "";
   const lokasi = wilayah ? ` di ${wilayah}` : "";
@@ -243,6 +244,10 @@ const Gallery = ({ namaWilayah = "" }) => {
       </div>
     </section>
   );
+};
+
+Gallery.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default Gallery;

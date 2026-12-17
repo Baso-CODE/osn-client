@@ -1,15 +1,10 @@
-import { useState } from "react";
 import Nav from "./Nav";
 
 const ResponsiveNav = () => {
-  const [showNav, setShowNavNav] = useState(false);
-
-  const showNavHandler = () => setShowNavNav(true);
-  const hideNavHandler = () => setShowNavNav(false);
   return (
     <>
-      <Nav openNav={showNavHandler} />
-      {/* <MobileNav showNav={showNav} closeNav={hideNavHandler} /> */}
+      <Nav openNav={() => {}} />
+      {/* <MobileNav /> */}
     </>
   );
 };

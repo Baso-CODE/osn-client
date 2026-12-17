@@ -48,7 +48,6 @@ export const useCountingAnimation = (
   // Effect untuk animasi
   useEffect(() => {
     if (!isVisible) {
-      setCount(startValue); // Reset count jika tidak terlihat
       cancelAnimationFrame(requestRef.current);
       return;
     }

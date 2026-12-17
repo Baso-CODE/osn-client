@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 /* eslint-disable react/jsx-key */
 
 import {
@@ -277,6 +278,10 @@ const Program = ({ namaWilayah = "" }) => {
       </div>
     </section>
   );
+};
+
+Program.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default Program;

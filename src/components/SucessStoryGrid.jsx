@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -349,6 +350,10 @@ const SuccessStoryGrid = ({ namaWilayah = "" }) => {
       </div>
     </section>
   );
+};
+
+SuccessStoryGrid.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default SuccessStoryGrid;

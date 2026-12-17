@@ -5,6 +5,7 @@ import LoadingSpinner from "../../../components/LoadingSpinner";
 import { getArticleWithQuillBySlugRequest } from "../../../request/artileWithQuill/getArtilceWithQuillRequest";
 import { formatDate } from "../../../utils/formatDateClient";
 import { imageUrlClient } from "../../../utils/imageUrlClient";
+import sanitizeHtml from "../../../utils/sanitizeHtml";
 import Breadcrumb from "./BreadCrumb";
 
 import { Helmet } from "react-helmet";
@@ -135,7 +136,7 @@ const DetailBlogArticleWithQuill = () => {
         </ReactMarkdown>
         <div
           className="leading-relaxed font-desc text-[#6B7280] text-justify prose-quill mb-12"
-          dangerouslySetInnerHTML={{ __html: post.descriptionQuill }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.descriptionQuill) }}
         />
 
         {/* --- SECTION CTA CUSTOMER SERVICE --- */}

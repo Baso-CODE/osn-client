@@ -9,3 +9,8 @@ prerender-staging
 playwright-report
 test-results
 .DS_Store
+logs
+*.log
+*.pem
+*.key
+*.local

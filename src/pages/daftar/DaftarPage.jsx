@@ -252,7 +252,7 @@ const DaftarOSN = () => {
     setWaUrl(url);
     setLoading(false);
     setSubmitted(true);
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const isComplete =

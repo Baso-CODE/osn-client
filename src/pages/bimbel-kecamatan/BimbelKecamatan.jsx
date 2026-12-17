@@ -1,5 +1,5 @@
+import useSafeParams from "../../utils/useSafeParams";
 import { Helmet } from "react-helmet-async";
-import { useParams } from "react-router-dom";
 import CarouselHight from "../../components/CarouselHight";
 import Features from "../../components/Features";
 import SekolahSiswa from "../../components/SekolahSiswa";
@@ -33,7 +33,7 @@ import HeroKecamatan from "./components/HeroKecamatan";
 import KelurahanList from "./components/ListKelurahan";
 
 const BimbelKecamatan = () => {
-  const { kotaSlug, kabupatenSlug, kecamatanSlug } = useParams();
+  const { kotaSlug, kabupatenSlug, kecamatanSlug } = useSafeParams();
   const [dataKecamatan, setDataKecamatan] = useState(null);
   const isJakarta = kotaSlug?.trim().toLowerCase() === "jakarta";
 
@@ -63,8 +63,6 @@ const BimbelKecamatan = () => {
 
     if (kecamatanSlug) {
       fetchKecamatanData();
-    } else {
-      setDataKecamatan({});
     }
   }, [kecamatanSlug]);
 

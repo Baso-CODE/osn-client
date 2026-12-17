@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 const Pilihan = ({ namaWilayah = "" }) => {
   return (
     <div className=" flex justify-center">
@@ -149,6 +150,10 @@ const Pilihan = ({ namaWilayah = "" }) => {
       </section>
     </div>
   );
+};
+
+Pilihan.propTypes = {
+  namaWilayah: PropTypes.string,
 };
 
 export default Pilihan;
